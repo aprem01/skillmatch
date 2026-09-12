@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { classifySkillCluster } from "@/lib/taxonomy";
 import { expandWithSynonyms } from "@/lib/equivalencies";
+import { expandWithAliases } from "@/lib/skill-aliases";
 
 export const dynamic = "force-dynamic";
 
@@ -116,11 +117,14 @@ async function queryRealCandidates(
   // also find candidates who wrote "Client Relations" or "Customer
   // Support". expandWithSynonyms folds each basket skill through the
   // EQUIVALENCIES map and returns the full synonym family.
+  // Caroline 9/11: both sides of the marketplace must expand skills the
+  // same way, or an employer and a jobseeker describing the same job in
+  // different words never meet. Curated aliases supplement O*NET here
+  // exactly as they do in PayRanker's match route.
   const expanded = new Set<string>();
   for (const s of basket) {
-    for (const variant of expandWithSynonyms(s)) {
-      expanded.add(variant);
-    }
+    for (const variant of expandWithSynonyms(s)) expanded.add(variant);
+    for (const variant of expandWithAliases(s)) expanded.add(variant);
   }
   const expandedLower = new Set(
     Array.from(expanded).map((s) => s.toLowerCase())
@@ -188,11 +192,11 @@ async function queryRealCandidates(
   const candidates: Candidate[] = [];
   byHandle.forEach((skillSet, handle) => {
     const matchedRequired = required.filter((s) => {
-      const variants = expandWithSynonyms(s).map((v) => v.toLowerCase());
+      const variants = [...expandWithSynonyms(s), ...expandWithAliases(s)].map((v) => v.toLowerCase());
       return variants.some((v) => skillSet.has(v));
     });
     const matchedOptional = optional.filter((s) => {
-      const variants = expandWithSynonyms(s).map((v) => v.toLowerCase());
+      const variants = [...expandWithSynonyms(s), ...expandWithAliases(s)].map((v) => v.toLowerCase());
       return variants.some((v) => skillSet.has(v));
     });
     const matchedSpecific = matchedRequired.filter((s) => !isGeneric(s));
@@ -219,11 +223,11 @@ async function queryRealCandidates(
       matchedRequired,
       matchedOptional,
       missingRequired: required.filter((s) => {
-        const variants = expandWithSynonyms(s).map((v) => v.toLowerCase());
+        const variants = [...expandWithSynonyms(s), ...expandWithAliases(s)].map((v) => v.toLowerCase());
         return !variants.some((v) => skillSet.has(v));
       }),
       missingOptional: optional.filter((s) => {
-        const variants = expandWithSynonyms(s).map((v) => v.toLowerCase());
+        const variants = [...expandWithSynonyms(s), ...expandWithAliases(s)].map((v) => v.toLowerCase());
         return !variants.some((v) => skillSet.has(v));
       }),
       totalRequired: required.length,
