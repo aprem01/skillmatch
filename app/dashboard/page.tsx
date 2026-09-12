@@ -349,6 +349,40 @@ export default function DashboardPage() {
             }
           );
           setLiveOpenJobs(mapped);
+
+          // Caroline 9/9 #7: every job showed "0 Candidates" because the
+          // dashboard rendered applicationCount (how many people APPLIED),
+          // not how many candidates MATCH. The Edgewater jobs match 24
+          // candidates between them; the recruiter saw zero and concluded
+          // the matching engine was dead. Fetch real match counts per job.
+          void Promise.all(
+            openJson.jobs.map(async (j: { id: string; requiredSkills?: string[]; optionalSkills?: string[]; title: string }) => {
+              try {
+                const r = await fetch("/api/employer/candidates", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    role: j.title,
+                    requiredSkills: j.requiredSkills || [],
+                    optionalSkills: j.optionalSkills || [],
+                  }),
+                });
+                const cj = await r.json();
+                return { id: j.id, count: (cj.candidates || []).length };
+              } catch {
+                return { id: j.id, count: null as number | null };
+              }
+            })
+          ).then((counts) => {
+            setLiveOpenJobs((prev) =>
+              prev.map((job) => {
+                const hit = counts.find((c) => c.id === job.id);
+                return hit && hit.count !== null
+                  ? { ...job, metrics: { ...job.metrics, candidates: hit.count } }
+                  : job;
+              })
+            );
+          });
         }
         const closedRes = await fetch(
           `/api/employer/jobs?email=${encodeURIComponent(recruiterEmail)}&status=closed`
