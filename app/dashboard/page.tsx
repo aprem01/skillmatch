@@ -270,6 +270,11 @@ export default function DashboardPage() {
   const isDemoDashboard =
     typeof window !== "undefined" &&
     new URLSearchParams(window.location.search).get("demo") === "1";
+  // Real per-job match counts arrive asynchronously from
+  // /api/employer/candidates. Until they land, job.metrics.candidates
+  // still holds applicationCount, so the summary must say it is counting
+  // rather than print a number that is about to change.
+  const [matchCountsLoaded, setMatchCountsLoaded] = useState(false);
   const [liveOpenJobs, setLiveOpenJobs] = useState<OpenJob[]>(
     isDemoDashboard ? OPEN_JOBS : []
   );
@@ -382,6 +387,7 @@ export default function DashboardPage() {
                   : job;
               })
             );
+            setMatchCountsLoaded(true);
           });
         }
         const closedRes = await fetch(
@@ -496,6 +502,19 @@ export default function DashboardPage() {
         j.type.toLowerCase().includes(q)
     );
   }, [search, liveOpenJobs]);
+
+  /**
+   * Total candidates matching the recruiter's open jobs.
+   *
+   * null while the per-job counts are still in flight — the summary
+   * renders "Counting…" rather than a placeholder number. Every value
+   * here comes from /api/employer/candidates, the same engine the
+   * Candidates page uses.
+   */
+  const totalMatchedCandidates = useMemo(() => {
+    if (!matchCountsLoaded) return null;
+    return filteredOpen.reduce((sum, j) => sum + (j.metrics.candidates || 0), 0);
+  }, [matchCountsLoaded, filteredOpen]);
 
   const filteredClosed = useMemo(() => {
     if (!search.trim()) return liveClosedJobs;
@@ -654,12 +673,30 @@ export default function DashboardPage() {
 
           {tab === "open" ? (
             <div>
-              {/* Status summary */}
+              {/* Status summary.
+                  These were three hardcoded numbers — "2 candidates
+                  awaiting response", "3 interviews this week", "1 offer
+                  pending" — shown to every recruiter as if they were
+                  their own pipeline. Standing rule: every displayed
+                  number must trace to a real engine output.
+
+                  What is real: the per-job match counts fetched from
+                  /api/employer/candidates, and the open-job count. There
+                  is no interview or offer model in the schema, so those
+                  two lines had no possible source and are gone until
+                  there is one. */}
               <div className="px-6 py-5 border-b border-gray-200">
                 <div className="font-bold mb-2" style={{ color: TEAL }}>
                   You have:
                 </div>
                 <div className="flex flex-col gap-1.5 text-sm">
+                  <div className="flex items-center" style={{ color: TEAL }}>
+                    <Dot color={TEAL} />
+                    <span className="font-semibold">
+                      {filteredOpen.length}{" "}
+                      {filteredOpen.length === 1 ? "open job" : "open jobs"}
+                    </span>
+                  </div>
                   <div className="flex items-center" style={{ color: TEAL }}>
                     <AlertCircle
                       className="w-4 h-4 mr-2"
@@ -668,16 +705,14 @@ export default function DashboardPage() {
                       stroke="white"
                     />
                     <span className="font-semibold">
-                      2 candidates awaiting response
+                      {totalMatchedCandidates === null
+                        ? "Counting matching candidates…"
+                        : `${totalMatchedCandidates} matching ${
+                            totalMatchedCandidates === 1
+                              ? "candidate"
+                              : "candidates"
+                          } across your open jobs`}
                     </span>
-                  </div>
-                  <div className="flex items-center" style={{ color: TEAL }}>
-                    <Dot color={YELLOW} />
-                    <span className="font-semibold">3 interviews this week</span>
-                  </div>
-                  <div className="flex items-center" style={{ color: TEAL }}>
-                    <Dot color={GREEN} />
-                    <span className="font-semibold">1 offer pending</span>
                   </div>
                 </div>
               </div>
