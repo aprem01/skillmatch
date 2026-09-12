@@ -275,6 +275,8 @@ export default function DashboardPage() {
   // still holds applicationCount, so the summary must say it is counting
   // rather than print a number that is about to change.
   const [matchCountsLoaded, setMatchCountsLoaded] = useState(false);
+  // Distinct candidate handles across all open jobs (deduped).
+  const [distinctCandidateCount, setDistinctCandidateCount] = useState(0);
   const [liveOpenJobs, setLiveOpenJobs] = useState<OpenJob[]>(
     isDemoDashboard ? OPEN_JOBS : []
   );
@@ -373,9 +375,18 @@ export default function DashboardPage() {
                   }),
                 });
                 const cj = await r.json();
-                return { id: j.id, count: (cj.candidates || []).length };
+                const list: { handle: string }[] = cj.candidates || [];
+                return {
+                  id: j.id,
+                  count: list.length,
+                  handles: list.map((c) => c.handle).filter(Boolean),
+                };
               } catch {
-                return { id: j.id, count: null as number | null };
+                return {
+                  id: j.id,
+                  count: null as number | null,
+                  handles: [] as string[],
+                };
               }
             })
           ).then((counts) => {
@@ -387,6 +398,13 @@ export default function DashboardPage() {
                   : job;
               })
             );
+            // Distinct PEOPLE, not per-job matches. One caregiver who
+            // matches all three open roles is one candidate in this
+            // summary, not three — summing the per-job counts would tell
+            // a recruiter with a 30-person pool that they have 90.
+            const distinct = new Set<string>();
+            for (const c of counts) for (const h of c.handles) distinct.add(h);
+            setDistinctCandidateCount(distinct.size);
             setMatchCountsLoaded(true);
           });
         }
@@ -513,8 +531,8 @@ export default function DashboardPage() {
    */
   const totalMatchedCandidates = useMemo(() => {
     if (!matchCountsLoaded) return null;
-    return filteredOpen.reduce((sum, j) => sum + (j.metrics.candidates || 0), 0);
-  }, [matchCountsLoaded, filteredOpen]);
+    return distinctCandidateCount;
+  }, [matchCountsLoaded, distinctCandidateCount]);
 
   const filteredClosed = useMemo(() => {
     if (!search.trim()) return liveClosedJobs;
