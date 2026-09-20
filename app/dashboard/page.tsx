@@ -932,7 +932,14 @@ export default function DashboardPage() {
                             </button>
                             <button
                               type="button"
-                              onClick={() => router.push(`/messages?jobId=${encodeURIComponent(job.id)}`)}
+                              onClick={(e) => {
+                                // The surrounding card row has its own click
+                                // handler that opens the job editor, so
+                                // without this the button navigated to
+                                // /post-job instead of the candidates list.
+                                e.stopPropagation();
+                                router.push(`/messages?jobId=${encodeURIComponent(job.id)}`);
+                              }}
                               className="bg-skTeal text-white font-semibold rounded-xl px-6 py-2.5 transition hover:opacity-90"
                             >
                               View Messages
@@ -945,7 +952,10 @@ export default function DashboardPage() {
                                 job identifier. */}
                             <button
                               type="button"
-                              onClick={() => router.push(`/candidates?jobId=${encodeURIComponent(job.id)}`)}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                router.push(`/candidates?jobId=${encodeURIComponent(job.id)}`);
+                              }}
                               className="inline-flex items-center gap-2 bg-skBlue text-white font-semibold rounded-xl px-6 py-2.5 transition hover:opacity-90"
                             >
                               View Candidates
