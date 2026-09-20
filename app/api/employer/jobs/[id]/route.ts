@@ -83,3 +83,45 @@ export async function PATCH(
     return NextResponse.json({ error: errMsg }, { status: 500 });
   }
 }
+
+/**
+ * GET /api/employer/jobs/<id>
+ *
+ * Caroline 9/20 #16/#19: the candidates page could only be entered from
+ * the post-job flow, because it read the role from localStorage and
+ * bounced to /post-job otherwise. Arriving from the Dashboard's View
+ * Candidates had no way to say which job it meant. A job id in the URL
+ * now resolves here, so a link is a sufficient entry point.
+ */
+export async function GET(
+  _req: Request,
+  { params }: { params: { id: string } }
+) {
+  try {
+    const job = await prisma.job.findUnique({
+      where: { id: params.id },
+      include: { requiredSkills: { select: { normalizedTerm: true } } },
+    });
+    if (!job) {
+      return NextResponse.json({ error: "job not found" }, { status: 404 });
+    }
+    return NextResponse.json({
+      job: {
+        id: job.id,
+        role: job.title,
+        title: job.title,
+        location: job.location,
+        payMin: job.payMin,
+        payMax: job.payMax,
+        payType: job.payType,
+        shiftType: job.shiftType,
+        requiredSkills: job.requiredSkills.map((s) => s.normalizedTerm),
+        optionalSkills: job.optionalSkills,
+      },
+    });
+  } catch (error) {
+    const msg = error instanceof Error ? error.message : "unknown";
+    console.error("job fetch error:", msg);
+    return NextResponse.json({ error: "Server error" }, { status: 500 });
+  }
+}

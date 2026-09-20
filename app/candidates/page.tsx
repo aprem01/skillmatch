@@ -178,14 +178,41 @@ function CandidatesContent() {
           runAction(a);
         }
       });
-      // Clean the param so reload doesn't re-trigger
-      router.replace("/candidates");
+      // Clean the verified param so a reload doesn't re-trigger it, but
+      // keep the job id — dropping it sent the recruiter back to
+      // /post-job on the next render.
+      {
+        const keepJob = searchParams?.get("jobId");
+        router.replace(keepJob ? `/candidates?jobId=${encodeURIComponent(keepJob)}` : "/candidates");
+      }
     }
 
     const urlRole = searchParams?.get("role");
+    const urlJobId = searchParams?.get("jobId");
     const saved = localStorage.getItem("skillmatch_job");
 
-    if (!saved && !urlRole) {
+    // Caroline 9/20 #16: arriving from the Dashboard's View Candidates
+    // used to bounce straight back to /post-job, because this page could
+    // only be entered from the posting flow that writes localStorage. A
+    // job id in the URL is now a first-class entry point: we load the job
+    // and carry its id forward so Request to Interview works from here.
+    if (urlJobId) {
+      (async () => {
+        try {
+          const r = await fetch(`/api/employer/jobs/${encodeURIComponent(urlJobId)}`);
+          if (r.ok) {
+            const { job } = await r.json();
+            if (job) {
+              localStorage.setItem("skillmatch_job", JSON.stringify(job));
+              setJobTitle(job.role || job.title || "");
+              return;
+            }
+          }
+        } catch {
+          // fall through to whatever is in storage
+        }
+      })();
+    } else if (!saved && !urlRole) {
       router.push("/post-job");
       return;
     }
