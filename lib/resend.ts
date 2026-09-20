@@ -1,20 +1,12 @@
-import { Resend } from "resend";
-
 /**
- * Server-side Resend client singleton.
+ * Compatibility shim.
  *
- * Required env vars:
- *   RESEND_API_KEY   — re_... from resend.com/api-keys
- *   RESEND_FROM      — e.g. "Skilmatch <hello@skilmatch.io>" (must be a
- *                      verified sender / verified domain on Resend)
- *   NEXT_PUBLIC_APP_URL — used to build verification-link URLs
+ * Sending moved to lib/email.ts on 2026-09-20 when we switched from
+ * Resend to SendGrid — Resend needs an MX record, and adding one on
+ * Namecheap means switching Mail Settings off "Email Forwarding", which
+ * would have broken forwarding for hello@skilmatch.io.
  *
- * When env isn't configured, `isResendConfigured()` returns false and
- * the verification flow falls back to the localStorage demo path so
- * the modal keeps working pre-key.
+ * Kept so existing imports do not break. New code should import
+ * lib/email.ts directly.
  */
-export const resend = new Resend(process.env.RESEND_API_KEY || "re_missing");
-
-export function isResendConfigured(): boolean {
-  return !!process.env.RESEND_API_KEY && !!process.env.RESEND_FROM;
-}
+export { isEmailConfigured as isResendConfigured } from "./email";

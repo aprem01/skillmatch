@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { randomBytes } from "crypto";
-import { resend, isResendConfigured } from "@/lib/resend";
+import { sendEmail, isEmailConfigured } from "@/lib/email";
 import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
  * by lowercased work email, creates a one-use VerificationToken, and
  * sends a magic-link email via Resend.
  *
- * When RESEND_API_KEY isn't set, the route returns `{ fallback: true }`
+ * When no email provider is configured, the route returns `{ fallback: true }`
  * and the modal keeps using its localStorage-only demo path so the
  * flow stays unblocked.
  *
@@ -73,7 +73,7 @@ export async function POST(req: Request) {
     });
 
     // Demo fallback when Resend isn't wired.
-    if (!isResendConfigured()) {
+    if (!isEmailConfigured()) {
       return NextResponse.json({
         ok: true,
         fallback: true,
@@ -93,9 +93,7 @@ export async function POST(req: Request) {
       `https://${req.headers.get("host")}`;
     const verifyUrl = `${baseUrl}/api/recruiter/verify?token=${encodeURIComponent(token)}`;
 
-    const from = process.env.RESEND_FROM!;
-    await resend.emails.send({
-      from,
+    const result = await sendEmail({
       to: email,
       subject: "Verify your Skilmatch account",
       text:
@@ -133,6 +131,14 @@ export async function POST(req: Request) {
         </p>
       `,
     });
+
+    if (!result.sent) {
+      console.error("recruiter verification email failed:", result.error);
+      return NextResponse.json(
+        { error: "could not send verification email" },
+        { status: 502 }
+      );
+    }
 
     return NextResponse.json({ ok: true });
   } catch (error) {
