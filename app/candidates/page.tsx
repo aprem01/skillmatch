@@ -97,6 +97,8 @@ function CandidatesContent() {
   // legacy arrays are kept only for ?demo=1 preview URLs.
   const [liveTop, setLiveTop] = useState<CandidateRow[]>([]);
   const [liveClose, setLiveClose] = useState<CandidateRow[]>([]);
+  // Incremented when a job loaded via ?jobId= reaches localStorage.
+  const [jobReadyTick, setJobReadyTick] = useState(0);
   const [candidatesLoaded, setCandidatesLoaded] = useState(false);
   const [candidateFetchFailed, setCandidateFetchFailed] = useState(false);
   const demoMode = searchParams?.get("demo") === "1";
@@ -211,6 +213,8 @@ function CandidatesContent() {
             if (job) {
               localStorage.setItem("skillmatch_job", JSON.stringify(job));
               setJobTitle(job.role || job.title || "");
+              // Now that the job is in storage, let the candidate fetch run.
+              setJobReadyTick((t) => t + 1);
               return;
             }
           }
@@ -245,6 +249,10 @@ function CandidatesContent() {
   // pool. Empty result → explicit empty state (never FPO). The mapping
   // below squashes API's Candidate into CandidateRow so the existing
   // renderRow function works unchanged.
+  // Bumped once the job named by ?jobId= has been written to storage.
+  // The candidate fetch below reads that storage synchronously, so
+  // without this it ran BEFORE the job arrived, found nothing and showed
+  // an empty list for a job with 15 real matches.
   useEffect(() => {
     if (typeof window === "undefined") return;
     let cancelled = false;
@@ -308,7 +316,7 @@ function CandidatesContent() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [jobReadyTick]);
 
   // Rows to render — live pool by default, FPO arrays only in ?demo=1.
   const topRows = demoMode ? TOP_CANDIDATES : liveTop;
