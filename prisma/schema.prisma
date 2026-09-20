@@ -122,8 +122,12 @@ model Job {
   location        String
   vertical        String
   description     String        @db.Text
-  payMin          Int           // hourly cents
-  payMax          Int           // hourly cents
+  // Nullable on purpose. A posting with no stated wage must read as
+  // "not specified", never as an invented range: the API used to default
+  // missing pay to $15-$25 and to spread a single figure into +/-15%, so
+  // a $24/hour job was shown to jobseekers as $23.80-$32.20.
+  payMin          Int?          // hourly cents
+  payMax          Int?          // hourly cents
   payType         String        // "hourly" | "salary" | "contract"
   shiftType       String        @default("full_time") // "full_time" | "part_time" | "contract" | "per_diem"
   isActive        Boolean       @default(true)

@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { ChevronDown, Check, ArrowRight, X, Star } from "lucide-react";
 import SkillmatchHeader from "@/components/SkillmatchHeader";
+import { readRecruiterIdentity, readActiveJobId } from "@/lib/recruiter-identity";
 import RecruiterVerificationModal, {
   isRecruiterVerified,
   refreshRecruiterVerification,
@@ -808,17 +809,26 @@ function CandidatesContent() {
                     // complete their verified profile before accepting.
                     if (!inviteCandidate) return;
                     try {
-                      let recruiterEmail = "";
-                      try {
-                        const raw = localStorage.getItem("skillmatch_verification");
-                        if (raw) recruiterEmail = JSON.parse(raw).workEmail || "";
-                      } catch {}
-                      const savedJob = localStorage.getItem("skillmatch_job");
-                      const jobObj = savedJob ? JSON.parse(savedJob) : {};
-                      const jobId = jobObj.id || jobObj.jobId || "";
-                      if (!recruiterEmail || !jobId) {
+                      // Caroline 9/20 #19: this failed with "Missing
+                      // recruiter email or job identifier" on a job she had
+                      // just created, because the job id was read only from
+                      // a localStorage key that the post-job flow writes.
+                      // Arriving from the Dashboard's View Candidates (#16)
+                      // left it empty. The job now comes from the URL first,
+                      // so a link is enough, and the two failures are told
+                      // apart instead of sharing one cryptic alert.
+                      const identity = readRecruiterIdentity();
+                      const recruiterEmail = identity.email;
+                      const jobId = readActiveJobId();
+                      if (!identity.known) {
                         alert(
-                          "Missing recruiter email or job identifier. Post the job first, then try again."
+                          "Please log in first — we can't tell which company this invitation is from."
+                        );
+                        return;
+                      }
+                      if (!jobId) {
+                        alert(
+                          "Open this candidate from the job on your Dashboard, so we know which role you're inviting them to."
                         );
                         return;
                       }

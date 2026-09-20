@@ -1,8 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import SkillmatchHeader from "@/components/SkillmatchHeader";
+import { readRecruiterIdentity } from "@/lib/recruiter-identity";
 import {
   AlertCircle,
   Check,
@@ -283,25 +285,30 @@ export default function DashboardPage() {
   const [liveClosedJobs, setLiveClosedJobs] = useState<ClosedJob[]>(
     isDemoDashboard ? CLOSED_JOBS : []
   );
+  const router = useRouter();
   const [dashboardLoaded, setDashboardLoaded] = useState(false);
+  // True when we cannot tell who this recruiter is. We show a prompt to
+  // log in rather than guessing and showing someone else's jobs.
+  const [needsLogin, setNeedsLogin] = useState(false);
   // Caroline 7/28 Round 7: recruiters using Skilmatch for multiple
   // companies need to see which company they're currently posting for.
   const [companyName, setCompanyName] = useState<string>("");
 
   useEffect(() => {
-    let recruiterEmail = "";
-    let resolvedCompany = "";
-    try {
-      const raw = localStorage.getItem("skillmatch_verification");
-      if (raw) {
-        const v = JSON.parse(raw);
-        recruiterEmail = v.workEmail || "";
-        resolvedCompany = v.companyName || v.company || "";
-      }
-    } catch {}
-    // Fallback to a demo recruiter so the dashboard isn't empty when
-    // demo-browsing without a verified login.
-    if (!recruiterEmail) recruiterEmail = "sarah@demo.attendhomecare.com";
+    // Caroline 9/20 #15: this used to fall back to a demo recruiter when
+    // identity was missing, so she was shown two jobs that were not hers
+    // ($24/hr CNA and $21/hr HHA, both the demo account's) while her own
+    // four jobs sat in the database. Showing one recruiter another's
+    // postings is the same failure as inventing numbers: it looks real and
+    // it is not. An unidentified session now says so.
+    const identity = readRecruiterIdentity();
+    const recruiterEmail = identity.email;
+    let resolvedCompany = identity.companyName;
+    if (!identity.known) {
+      setNeedsLogin(true);
+      setDashboardLoaded(true);
+      return;
+    }
     if (!resolvedCompany) {
       // Derive from email domain as a reasonable default
       const domain = recruiterEmail.split("@")[1]?.split(".")[0];
@@ -547,58 +554,32 @@ export default function DashboardPage() {
 
   return (
     <div className="min-h-screen bg-[#F5F5F5]">
-      {/* Top header */}
-      <header className="bg-white border-b border-gray-200">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
-          <Link href="/" className="flex items-center">
-            <Image
-              src="/skillmatch-logo.png"
-              alt="Skillmatch"
-              width={180}
-              height={42}
-              priority
-              className="italic"
-            />
-          </Link>
-          <nav className="flex items-center gap-6 sm:gap-8">
-            <Link
-              href="/dashboard"
-              className="relative font-semibold pb-1"
-              style={{ color: TEAL }}
-            >
-              Dashboard
-              <span
-                className="absolute left-0 right-0 -bottom-0.5 h-0.5 rounded-full"
-                style={{ background: TEAL }}
-              />
-            </Link>
-            <Link
-              href="/messages"
-              className="flex items-center gap-2 text-gray-600 hover:text-gray-800"
-            >
-              <span>Messages</span>
-              <span className="bg-gray-200 text-gray-700 rounded-full px-2 py-0.5 text-xs font-semibold">
-                21
-              </span>
-            </Link>
-            <button
-              type="button"
-              aria-label="Profile"
-              className="w-9 h-9 rounded-full bg-gray-200 flex items-center justify-center text-gray-500 hover:bg-gray-300"
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                <circle cx="12" cy="8" r="4" stroke="currentColor" strokeWidth="2" />
-                <path
-                  d="M4 20c0-4 4-6 8-6s8 2 8 6"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </button>
-          </nav>
+      {/* Caroline 9/20 #14: the Dashboard rendered its own header with no
+          user menu, so there was no way to see which account you were in,
+          reach Account, or log out. It now uses the same header as every
+          other authenticated page. */}
+      <SkillmatchHeader />
+
+      {/* Caroline 9/20 #15: an unidentified session used to be shown the
+          demo recruiter's jobs. Now it says what is wrong and offers the
+          way out, rather than presenting someone else's data as yours. */}
+      {needsLogin && (
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-16 text-center">
+          <h1 className="text-2xl font-bold text-gray-900 mb-2">
+            We can&apos;t tell which account you&apos;re in
+          </h1>
+          <p className="text-base text-gray-600 max-w-md mx-auto mb-6 leading-relaxed">
+            Log in to see your own jobs and candidates. We won&apos;t show you
+            another company&apos;s postings in the meantime.
+          </p>
+          <a
+            href="/login"
+            className="inline-flex items-center justify-center rounded-xl bg-skTeal px-6 py-3 font-semibold text-white hover:opacity-90"
+          >
+            Log in
+          </a>
         </div>
-      </header>
+      )}
 
       {/* Body */}
       <main className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
@@ -689,7 +670,7 @@ export default function DashboardPage() {
             </button>
           </div>
 
-          {tab === "open" ? (
+          {!needsLogin && tab === "open" ? (
             <div>
               {/* Status summary.
                   These were three hardcoded numbers — "2 candidates
@@ -951,12 +932,20 @@ export default function DashboardPage() {
                             </button>
                             <button
                               type="button"
+                              onClick={() => router.push(`/messages?jobId=${encodeURIComponent(job.id)}`)}
                               className="bg-skTeal text-white font-semibold rounded-xl px-6 py-2.5 transition hover:opacity-90"
                             >
                               View Messages
                             </button>
+                            {/* Caroline 9/20 #16: this button had no click
+                                handler at all, so nothing happened. It now
+                                carries the job id in the URL, which is also
+                                what lets Request to Interview work from
+                                here (#19) instead of failing on a missing
+                                job identifier. */}
                             <button
                               type="button"
+                              onClick={() => router.push(`/candidates?jobId=${encodeURIComponent(job.id)}`)}
                               className="inline-flex items-center gap-2 bg-skBlue text-white font-semibold rounded-xl px-6 py-2.5 transition hover:opacity-90"
                             >
                               View Candidates

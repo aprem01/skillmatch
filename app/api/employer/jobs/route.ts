@@ -155,8 +155,11 @@ export async function POST(req: Request) {
         location,
         vertical: vertical || "other",
         description: description || "",
-        payMin: typeof payMin === "number" ? payMin : 1500,
-        payMax: typeof payMax === "number" ? payMax : 2500,
+        // No invented wages. A missing figure stays null and renders as
+        // "Pay not specified"; defaulting to $15-$25 told jobseekers a
+        // number the employer never gave.
+        payMin: typeof payMin === "number" && payMin > 0 ? payMin : null,
+        payMax: typeof payMax === "number" && payMax > 0 ? payMax : null,
         payType: payType || "hourly",
         shiftType: shiftType || "full_time",
         isActive: true,

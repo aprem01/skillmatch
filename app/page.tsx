@@ -94,6 +94,15 @@ export default function Home() {
               />
             </Link>
           </div>
+          {/* Caroline 9/20 #13: logging out landed here with no way back in.
+              A recruiter who already has an account needs an obvious route
+              to their dashboard, not just the post-a-job CTA. */}
+          <p className="mt-4 text-sm text-skGray">
+            Already have an account?{" "}
+            <Link href="/login" className="font-semibold text-skTeal underline underline-offset-2 hover:opacity-80">
+              Log in
+            </Link>
+          </p>
           <p className="mt-3 text-skGray-desc text-sm">
             Takes less than 30 seconds.
           </p>

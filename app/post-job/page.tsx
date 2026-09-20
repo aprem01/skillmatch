@@ -4,6 +4,7 @@ import { Suspense, useState, useRef, useEffect, useCallback } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ChevronDown, Share2, ArrowRight } from "lucide-react";
 import SkillmatchHeader from "@/components/SkillmatchHeader";
+import { rememberActiveJob } from "@/lib/recruiter-identity";
 
 /* ------------------------------------------------------------------ */
 /*  Mock data — role variants with pre-populated skills               */
@@ -256,6 +257,16 @@ function PostJobContent() {
   const dropdownRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Caroline 9/20 #10: typing "p1mp" fired a request per keystroke with no
+  // sequencing, so whichever response ARRIVED last painted the banner —
+  // not the one for what is actually in the box. Every partial ("p1", "p1m")
+  // returns CLARIFY from the AI classifier in ~6s, while the complete term
+  // blocks instantly on the fastpath in ~200ms. So the BLOCK landed first
+  // and the stale CLARIFY overwrote it, showing "we need a little more
+  // detail" for a term the server had refused. These refs make a response
+  // paint only if it is still the newest request.
+  const roleReqSeq = useRef(0);
+  const roleAbortRef = useRef<AbortController | null>(null);
 
   // --- prefill from share-link query params on mount ---
   useEffect(() => {
@@ -347,7 +358,11 @@ function PostJobContent() {
 
     if (debounceRef.current) clearTimeout(debounceRef.current);
 
+    // Any in-flight lookup is now stale; stop it landing on the new input.
+    roleAbortRef.current?.abort();
+
     if (value.trim().length < 2) {
+      roleReqSeq.current++;
       setRoleVariants([]);
       setShowDropdown(false);
       setRoleSafety(null);
@@ -356,15 +371,22 @@ function PostJobContent() {
 
     setRoleSafety(null);
     setIsLoadingRoles(true);
+    const seq = ++roleReqSeq.current;
     debounceRef.current = setTimeout(async () => {
+      const controller = new AbortController();
+      roleAbortRef.current = controller;
       // Try live AI API first, fall back to mock data
       try {
         const res = await fetch("/api/employer/roles", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ query: value.trim() }),
+          signal: controller.signal,
         });
         const data = await res.json();
+        // A newer keystroke has been sent — this answer describes text the
+        // recruiter has already changed. Dropping it is the whole fix.
+        if (seq !== roleReqSeq.current) return;
         // Caroline 9/4 Round 9 P0: never fall through to the mock list on a
         // safety verdict — that would resurrect the exact bug where "Hitman"
         // got Problem Solving / Teamwork attached.
@@ -398,7 +420,12 @@ function PostJobContent() {
           setIsLoadingRoles(false);
           return;
         }
-      } catch {}
+      } catch {
+        // An aborted request is expected, not an error: a newer keystroke
+        // superseded it. Never let it fall through to the mock list.
+        return;
+      }
+      if (seq !== roleReqSeq.current) return;
       // Fallback to mock
       const results = findRoleVariants(value);
       setRoleVariants(results);
@@ -520,7 +547,7 @@ function PostJobContent() {
   const hourlyHigh = payPeriod === "hour" ? payNum * 1.2 : payPeriod === "month" ? (payNum / 160) * 1.2 : (payNum / 2080) * 1.2;
 
   // --- submit ---
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     // Caroline 8/26 Round 8: Job Location is a required field for
     // on-site + hybrid roles. Remote falls back to the geographic
     // eligibility (US-wide by default, or the specific list typed).
@@ -572,23 +599,45 @@ function PostJobContent() {
           ? payNum / 160
           : payNum / 2080;
       const cents = Math.round(hourly * 100);
-      fetch("/api/employer/jobs", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          recruiterEmail,
-          role: jobData.role,
-          location: resolvedJobLocation || "Chicago, IL",
-          shiftType: employment,
-          payType: payPeriod === "hour" ? "hourly" : "salary",
-          payMin: cents > 0 ? Math.round(cents * 0.85) : 1500,
-          payMax: cents > 0 ? Math.round(cents * 1.15) : 2500,
-          requiredSkills,
-          optionalSkills,
-        }),
-      }).catch(() => {
-        // Non-blocking — dashboard still has prior fixture data
-      });
+      try {
+        const res = await fetch("/api/employer/jobs", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            recruiterEmail,
+            role: jobData.role,
+            location: resolvedJobLocation || "Chicago, IL",
+            shiftType: employment,
+            payType: payPeriod === "hour" ? "hourly" : "salary",
+            // Caroline 9/20: she entered $24/hour and the job was stored as
+            // $23.80-$32.20, a range spread +/-15% around her number that
+            // she never typed. A wage is the single most consequential
+            // figure on a posting for this audience. One number in, one
+            // number out.
+            payMin: cents > 0 ? cents : null,
+            payMax: cents > 0 ? cents : null,
+            requiredSkills,
+            optionalSkills,
+          }),
+        });
+        const created = await res.json().catch(() => ({}));
+        const newId = created?.jobId || created?.job?.id || created?.id || "";
+        if (newId) {
+          // Carry the real job id forward. Previously this POST was
+          // fire-and-forget, so the id was thrown away and the next screen
+          // had no idea which role it was showing candidates for — which is
+          // what broke Request to Interview (#19).
+          rememberActiveJob({ id: newId });
+          localStorage.setItem(
+            "skillmatch_job",
+            JSON.stringify({ ...jobData, id: newId })
+          );
+          router.push(`/candidates?jobId=${encodeURIComponent(newId)}`);
+          return;
+        }
+      } catch {
+        // Fall through to the un-scoped candidates view below.
+      }
     }
 
     // Existing analytics log of the candidate-search intent.

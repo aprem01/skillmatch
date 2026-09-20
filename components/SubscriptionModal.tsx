@@ -6,6 +6,14 @@ import { ArrowRight, Check, Loader2 } from "lucide-react";
 const STORAGE_KEY = "skillmatch_subscription";
 const VERIFICATION_KEY = "skillmatch_verification";
 
+/**
+ * Beta runs until 30 October 2026. After that date the banner disappears
+ * on its own and the paid tiers below are untouched.
+ */
+const BETA_ENDS = new Date("2026-10-30T23:59:59Z");
+const BETA_ENDS_LABEL = "October 30, 2026";
+const BETA_ACTIVE = Date.now() < BETA_ENDS.getTime();
+
 interface SubscriptionData {
   plan: "starter" | "growth" | "scale";
   status: "active";
@@ -133,6 +141,9 @@ interface Props {
  * usable before live keys land.
  */
 export default function SubscriptionModal({ open, onClose, onSubscribed }: Props) {
+  // Taking the Beta unlocks the same gated actions a paid plan does, so it
+  // resolves through the existing onSubscribed path. No caller changes.
+  const onBetaStart = () => onSubscribed();
   const [chosen, setChosen] = useState<"starter" | "growth" | "scale">("growth");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -194,10 +205,31 @@ export default function SubscriptionModal({ open, onClose, onSubscribed }: Props
         <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-1">
           Start your Skilmatch subscription
         </h2>
-        <p className="text-sm text-gray-600 mb-6">
+        <p className="text-sm text-gray-600 mb-4">
           Picking a plan unlocks candidate messaging, interviews, and hiring.
           You can switch tiers any time.
         </p>
+
+        {/* Caroline 9/20 #18: a temporary Beta tier above the paid plans.
+            Dated so it can simply be deleted after it expires without
+            touching the plan structure underneath. */}
+        {BETA_ACTIVE && (
+          <button
+            type="button"
+            onClick={() => onBetaStart?.()}
+            className="w-full text-left mb-6 rounded-xl border-2 border-skTeal bg-skBeta-bg px-5 py-4 hover:opacity-95 transition"
+          >
+            <span className="inline-flex items-center rounded-full bg-skTeal px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white">
+              Beta
+            </span>
+            <p className="mt-2 text-base font-bold text-gray-900">
+              Try us for free until {BETA_ENDS_LABEL}
+            </p>
+            <p className="text-sm text-gray-600">
+              Full access to messaging, interviews and hiring. No card needed.
+            </p>
+          </button>
+        )}
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
           {PLANS.map((p) => {
@@ -272,7 +304,9 @@ export default function SubscriptionModal({ open, onClose, onSubscribed }: Props
           </button>
         </div>
 
-        <p className="text-[11px] text-gray-400 italic mt-4 text-center">
+        {/* Caroline 9/20 #18: this was 11px light grey italic and hard to
+            read. Bumped to 13px at a readable contrast. */}
+        <p className="text-[13px] text-gray-600 mt-4 text-center">
           Secure payment via Stripe. Cancel any time from your dashboard.
         </p>
       </div>
