@@ -290,6 +290,8 @@ export default function DashboardPage() {
   // True when we cannot tell who this recruiter is. We show a prompt to
   // log in rather than guessing and showing someone else's jobs.
   const [needsLogin, setNeedsLogin] = useState(false);
+  // Distinguishes "you have no jobs" from "we could not load them".
+  const [loadFailed, setLoadFailed] = useState(false);
   // Kept in state because the close/reopen handlers run outside the loader
   // and must send the owning email with every write.
   const [recruiterEmail, setRecruiterEmail] = useState("");
@@ -325,6 +327,7 @@ export default function DashboardPage() {
         const openRes = await fetch(
           `/api/employer/jobs?email=${encodeURIComponent(recruiterEmail)}&status=open`
         );
+        if (!openRes.ok) throw new Error(`open jobs ${openRes.status}`);
         const openJson = await openRes.json();
         if (Array.isArray(openJson.jobs) && openJson.jobs.length > 0) {
           const mapped: OpenJob[] = openJson.jobs.map(
@@ -454,7 +457,10 @@ export default function DashboardPage() {
         }
         setDashboardLoaded(true);
       } catch {
-        // network failure → leave state as-is; empty state renders
+        // A failed load must not render as "No jobs yet". That told a
+        // recruiter their postings were gone when we simply could not
+        // reach them.
+        setLoadFailed(true);
         setDashboardLoaded(true);
       }
     }
@@ -567,6 +573,25 @@ export default function DashboardPage() {
       {/* Caroline 9/20 #15: an unidentified session used to be shown the
           demo recruiter's jobs. Now it says what is wrong and offers the
           way out, rather than presenting someone else's data as yours. */}
+      {loadFailed && !needsLogin && (
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 text-center">
+          <h1 className="text-xl font-bold text-gray-900 mb-2">
+            We couldn&apos;t load your jobs
+          </h1>
+          <p className="text-base text-gray-600 max-w-md mx-auto mb-6 leading-relaxed">
+            Your postings are safe. Something went wrong fetching them, so
+            we&apos;re not going to pretend the list is empty.
+          </p>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="inline-flex items-center justify-center rounded-xl bg-skTeal px-6 py-3 font-semibold text-white hover:opacity-90"
+          >
+            Try again
+          </button>
+        </div>
+      )}
+
       {needsLogin && (
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-16 text-center">
           <h1 className="text-2xl font-bold text-gray-900 mb-2">
@@ -674,7 +699,7 @@ export default function DashboardPage() {
             </button>
           </div>
 
-          {!needsLogin && tab === "open" ? (
+          {!needsLogin && !loadFailed && tab === "open" ? (
             <div>
               {/* Status summary.
                   These were three hardcoded numbers — "2 candidates

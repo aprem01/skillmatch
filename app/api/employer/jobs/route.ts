@@ -55,7 +55,14 @@ export async function GET(req: Request) {
   } catch (error) {
     const errMsg = error instanceof Error ? error.message : "unknown";
     console.error("list jobs error:", errMsg);
-    return NextResponse.json({ jobs: [], count: 0, error: errMsg });
+    // Never answer a failed lookup with an empty list and a 200. The
+    // dashboard renders that as "No jobs yet", which tells a recruiter
+    // their postings are gone when the truth is we could not look. An
+    // empty array is a factual claim; a failure has to look like one.
+    return NextResponse.json(
+      { error: "could not load jobs", detail: errMsg },
+      { status: 503 }
+    );
   }
 }
 
