@@ -231,6 +231,8 @@ function PostJobContent() {
   // states/cities).
   const [jobLocation, setJobLocation] = useState(""); // city or ZIP for on_site/hybrid
   const [remoteEligibility, setRemoteEligibility] = useState("United States");
+  // Working hours, kept separate from where the person may live (#11).
+  const [remoteTimeZone, setRemoteTimeZone] = useState("");
   const [pay, setPay] = useState("");
   const [payPeriod, setPayPeriod] = useState<"year" | "month" | "hour">("year");
   const [isLoadingRoles, setIsLoadingRoles] = useState(false);
@@ -303,6 +305,7 @@ function PostJobContent() {
           if (job.location) setLocation(job.location);
           if (typeof job.jobLocation === "string") setJobLocation(job.jobLocation);
           if (typeof job.remoteEligibility === "string") setRemoteEligibility(job.remoteEligibility);
+          if (typeof job.remoteTimeZone === "string") setRemoteTimeZone(job.remoteTimeZone);
           if (job.pay) setPay(job.pay);
           if (job.payPeriod) setPayPeriod(job.payPeriod);
         }
@@ -575,6 +578,7 @@ function PostJobContent() {
       location,
       jobLocation: resolvedJobLocation,
       remoteEligibility,
+      remoteTimeZone,
       pay,
       payPeriod,
     };
@@ -970,6 +974,28 @@ function PostJobContent() {
                 )}
                 <p className="mt-1.5 text-xs text-skGray-desc">
                   Some remote roles are restricted geographically for payroll or licensing.
+                </p>
+
+                {/* Caroline 9/20 #11: where someone may LIVE and which hours
+                    they must work are different constraints. A worker can
+                    travel and still keep Central hours, so time zone is asked
+                    separately rather than inferred from the location above. */}
+                <label className="block mt-4 text-sm font-semibold text-skGray mb-2">
+                  Which working hours must they keep?
+                </label>
+                <select
+                  value={remoteTimeZone}
+                  onChange={(e) => setRemoteTimeZone(e.target.value)}
+                  className="w-full px-4 py-2.5 rounded-xl border-2 border-skTeal-bright focus:border-[3px] focus:border-skTeal-bright focus:outline-none text-gray-900 bg-white"
+                >
+                  <option value="">Any time zone</option>
+                  <option value="PT">Pacific Time</option>
+                  <option value="MT">Mountain Time</option>
+                  <option value="CT">Central Time</option>
+                  <option value="ET">Eastern Time</option>
+                </select>
+                <p className="mt-1.5 text-xs text-skGray-desc">
+                  Leave as “Any time zone” if the hours don&apos;t matter.
                 </p>
               </fieldset>
             )}
