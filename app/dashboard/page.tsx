@@ -290,6 +290,9 @@ export default function DashboardPage() {
   // True when we cannot tell who this recruiter is. We show a prompt to
   // log in rather than guessing and showing someone else's jobs.
   const [needsLogin, setNeedsLogin] = useState(false);
+  // Kept in state because the close/reopen handlers run outside the loader
+  // and must send the owning email with every write.
+  const [recruiterEmail, setRecruiterEmail] = useState("");
   // Caroline 7/28 Round 7: recruiters using Skilmatch for multiple
   // companies need to see which company they're currently posting for.
   const [companyName, setCompanyName] = useState<string>("");
@@ -303,6 +306,7 @@ export default function DashboardPage() {
     // it is not. An unidentified session now says so.
     const identity = readRecruiterIdentity();
     const recruiterEmail = identity.email;
+    setRecruiterEmail(recruiterEmail);
     let resolvedCompany = identity.companyName;
     if (!identity.known) {
       setNeedsLogin(true);
@@ -1096,7 +1100,7 @@ export default function DashboardPage() {
                                     {
                                       method: "PATCH",
                                       headers: { "Content-Type": "application/json" },
-                                      body: JSON.stringify({ action: "reopen" }),
+                                      body: JSON.stringify({ action: "reopen", recruiterEmail }),
                                     }
                                   );
                                   if (!res.ok) throw new Error(`status ${res.status}`);
@@ -1410,7 +1414,7 @@ export default function DashboardPage() {
                   fetch(`/api/employer/jobs/${id}`, {
                     method: "PATCH",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ action: "close", reason }),
+                    body: JSON.stringify({ action: "close", reason, recruiterEmail }),
                   }).catch(() => {});
                   // Optimistic UI: move from open → closed locally.
                   setLiveOpenJobs((prev) => prev.filter((j) => j.id !== id));

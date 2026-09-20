@@ -199,7 +199,13 @@ function CandidatesContent() {
     if (urlJobId) {
       (async () => {
         try {
-          const r = await fetch(`/api/employer/jobs/${encodeURIComponent(urlJobId)}`);
+          // The endpoint is scoped to the owning recruiter, so a job can
+          // only be loaded by the employer who posted it.
+          const who = readRecruiterIdentity();
+          if (!who.known) return;
+          const r = await fetch(
+            `/api/employer/jobs/${encodeURIComponent(urlJobId)}?email=${encodeURIComponent(who.email)}`
+          );
           if (r.ok) {
             const { job } = await r.json();
             if (job) {

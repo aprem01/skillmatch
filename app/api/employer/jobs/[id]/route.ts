@@ -20,7 +20,25 @@ export async function PATCH(
 ) {
   try {
     const body = await req.json();
-    const { action, reason, ...rest } = body;
+    const { action, reason, recruiterEmail, ...rest } = body;
+
+    // Pre-existing IDOR, found while fixing the GET above: this closed and
+    // edited jobs by id with no ownership check at all, so anyone could
+    // close another employer's posting. Every write is now scoped to the
+    // owner, and a non-owner gets the same 404 as a missing job.
+    const owner = (typeof recruiterEmail === "string" ? recruiterEmail : "")
+      .toLowerCase()
+      .trim();
+    if (!owner) {
+      return NextResponse.json({ error: "recruiterEmail required" }, { status: 400 });
+    }
+    const owned = await prisma.job.findFirst({
+      where: { id: params.id, recruiterEmail: owner },
+      select: { id: true },
+    });
+    if (!owned) {
+      return NextResponse.json({ error: "job not found" }, { status: 404 });
+    }
 
     if (action === "close") {
       if (!reason || typeof reason !== "string") {
@@ -94,15 +112,32 @@ export async function PATCH(
  * now resolves here, so a link is a sufficient entry point.
  */
 export async function GET(
-  _req: Request,
+  req: Request,
   { params }: { params: { id: string } }
 ) {
   try {
-    const job = await prisma.job.findUnique({
-      where: { id: params.id },
+    // Scoped to the owning recruiter. Without this, any job id returned
+    // another employer's posting — pay, location and full skill
+    // requirements — to anyone who asked, and ids are enumerable.
+    //
+    // NOTE: the email is supplied by the client, which matches the
+    // pattern already used by /api/employer/interview-request, but it is
+    // scoping, not authentication. Skilmatch has no signed session (unlike
+    // PayRanker's HMAC cookie). Real sessions are the actual fix and are
+    // flagged separately; this stops casual enumeration today.
+    const email = (new URL(req.url).searchParams.get("email") || "")
+      .toLowerCase()
+      .trim();
+    if (!email) {
+      return NextResponse.json({ error: "email required" }, { status: 400 });
+    }
+    const job = await prisma.job.findFirst({
+      where: { id: params.id, recruiterEmail: email },
       include: { requiredSkills: { select: { normalizedTerm: true } } },
     });
     if (!job) {
+      // Same response whether the job is absent or owned by someone else,
+      // so this cannot be used to probe which ids exist.
       return NextResponse.json({ error: "job not found" }, { status: 404 });
     }
     return NextResponse.json({
