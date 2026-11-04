@@ -142,8 +142,19 @@ async function queryRealCandidates(
         in: Array.from(expanded),
         mode: "insensitive",
       },
+      // Caroline / pre-launch integrity, 2026-11-04: this used to require
+      // only an anonymousHandle, so 92 of 100 "candidates" shown to
+      // employers were seeded fixtures with no email address — handles
+      // like demoloori137 and test_anna_60660. An employer paying to
+      // contact one would be contacting nobody.
+      //
+      // profileComplete is NOT a usable filter: the fixtures were seeded
+      // with it set to true. Reachability is the real test — an email to
+      // send to, and a password, meaning a person actually registered.
       user: {
         anonymousHandle: { not: null },
+        email: { not: null },
+        passwordHash: { not: null },
       },
     },
     select: {
