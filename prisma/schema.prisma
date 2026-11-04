@@ -61,6 +61,10 @@ model User {
   veteranStatus   String?       // "veteran" | "not_veteran" | "prefer_not_to_say"
   disabilityAccom String?       // "yes" | "no" | "prefer_not_to_say"
   profileComplete Boolean       @default(false)
+  // Shared database with PayRanker. Declared here so Skilmatch can tell a
+  // registered person from a seeded fixture: a candidate with no password
+  // never signed up and cannot be contacted.
+  passwordHash    String?
   createdAt       DateTime      @default(now())
   skills          UserSkill[]
   applications    Application[]
