@@ -155,6 +155,17 @@ async function queryRealCandidates(
         anonymousHandle: { not: null },
         email: { not: null },
         passwordHash: { not: null },
+        // example.com / .invalid / .test are IANA-reserved and can never
+        // belong to a real person, so a seeded fixture that happens to
+        // carry credentials still cannot reach an employer. Belt and
+        // braces: one such row (test_r8_hha_top_60660) survived the
+        // reachability filter because it had both an email and a hash.
+        NOT: [
+          { email: { endsWith: "@example.com" } },
+          { email: { endsWith: "@example.org" } },
+          { email: { endsWith: ".invalid" } },
+          { email: { endsWith: ".test" } },
+        ],
       },
     },
     select: {
