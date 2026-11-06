@@ -7,11 +7,17 @@ const STORAGE_KEY = "skillmatch_subscription";
 const VERIFICATION_KEY = "skillmatch_verification";
 
 /**
- * Beta runs until 30 October 2026. After that date the banner disappears
- * on its own and the paid tiers below are untouched.
+ * The free Beta tier disappears on its own after BETA_ENDS; the paid
+ * tiers below are untouched either way.
+ *
+ * Originally dated 30 October 2026, which passed before launch, so the
+ * free option silently stopped rendering on 31 October — an employer
+ * reaching the paywall would have seen only paid plans. Extended to
+ * 31 January 2027. Move this date, don't delete the block, when the beta
+ * actually ends.
  */
-const BETA_ENDS = new Date("2026-10-30T23:59:59Z");
-const BETA_ENDS_LABEL = "October 30, 2026";
+const BETA_ENDS = new Date("2027-01-31T23:59:59Z");
+const BETA_ENDS_LABEL = "January 31, 2027";
 const BETA_ACTIVE = Date.now() < BETA_ENDS.getTime();
 
 interface SubscriptionData {
