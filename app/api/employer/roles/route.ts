@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { classifySkillCluster } from "@/lib/taxonomy";
 import { screenInput, BLOCK_MESSAGE_EMPLOYER } from "@/lib/safety";
+import { responseText } from "@/lib/anthropic-text";
 
 export const dynamic = "force-dynamic";
 
@@ -102,7 +103,7 @@ Rules:
       ],
     });
 
-    let text = (message.content[0] as { type: string; text: string }).text;
+    let text = responseText(message);
     text = text
       .replace(/^```(?:json)?\s*\n?/i, "")
       .replace(/\n?```\s*$/i, "")
