@@ -2,8 +2,13 @@
 
 /**
  * Caroline 9/20: the user menu linked to /contact, which 404'd.
- * Submissions post to the same endpoint PayRanker's contact form uses, so
- * messages land in one place.
+ *
+ * 2026-11-11: this form posted to /api/contact on the assumption that the
+ * endpoint was shared with PayRanker's. It is not — the two apps are
+ * separate deployments on separate domains, so skilmatch.io/api/contact
+ * was a 404 and every employer message was lost. The route now exists in
+ * this repo. Name and company are collected because an inbound employer
+ * lead with neither is almost impossible to follow up.
  */
 
 import { useState } from "react";
@@ -12,6 +17,8 @@ import { readRecruiterIdentity } from "@/lib/recruiter-identity";
 
 export default function ContactPage() {
   const [email, setEmail] = useState(() => readRecruiterIdentity().email);
+  const [name, setName] = useState("");
+  const [company, setCompany] = useState("");
   const [message, setMessage] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
@@ -22,7 +29,7 @@ export default function ContactPage() {
       const r = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, message, source: "skilmatch" }),
+        body: JSON.stringify({ name, email, company, message }),
       });
       setState(r.ok ? "sent" : "error");
     } catch {
@@ -48,6 +55,26 @@ export default function ContactPage() {
           </div>
         ) : (
           <form onSubmit={submit} className="space-y-5">
+            <div>
+              <label className="block text-sm font-semibold text-gray-700 mb-1.5">Your name</label>
+              <input
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className="w-full rounded-xl border-2 border-gray-200 px-4 py-3 focus:border-skTeal focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+                Agency or company
+              </label>
+              <input
+                type="text"
+                value={company}
+                onChange={(e) => setCompany(e.target.value)}
+                className="w-full rounded-xl border-2 border-gray-200 px-4 py-3 focus:border-skTeal focus:outline-none"
+              />
+            </div>
             <div>
               <label className="block text-sm font-semibold text-gray-700 mb-1.5">Your email</label>
               <input
