@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "Ranked Candidates — Skill Match Results",
   description:
     "See candidates ranked by skill match percentage. Expand any candidate to see which required and optional skills they have. Unlock to contact.",
-  alternates: { canonical: "https://skillmatch-red.vercel.app/candidates" },
+  alternates: { canonical: "https://skilmatch.io/candidates" },
 };
 
 export default function CandidatesLayout({ children }: { children: React.ReactNode }) {

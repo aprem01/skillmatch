@@ -9,7 +9,7 @@ const inter = Inter({
   display: "swap",
 });
 
-const BASE_URL = "https://skillmatch-red.vercel.app";
+const BASE_URL = "https://skilmatch.io";
 
 export const viewport: Viewport = {
   themeColor: "#00BFA5",
@@ -103,7 +103,7 @@ const jsonLd = {
       },
       description:
         "Skill-based employer hiring platform. Find candidates by real skills, not resumes. Anonymous candidate handles reduce bias.",
-      sameAs: ["https://workpath-iota.vercel.app"],
+      sameAs: ["https://payranker.io"],
     },
     {
       "@type": "WebSite",

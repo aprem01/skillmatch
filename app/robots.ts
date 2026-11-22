@@ -18,7 +18,7 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: "Applebot-Extended", allow: "/", disallow: ["/api/"] },
       { userAgent: "Bytespider", allow: "/", disallow: ["/api/"] },
     ],
-    sitemap: "https://skillmatch-red.vercel.app/sitemap.xml",
-    host: "https://skillmatch-red.vercel.app",
+    sitemap: "https://skilmatch.io/sitemap.xml",
+    host: "https://skilmatch.io",
   };
 }

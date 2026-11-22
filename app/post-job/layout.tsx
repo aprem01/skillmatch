@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "Post a Job — Find Candidates by Skills",
   description:
     "Enter a job title, AI auto-generates the required skills for that role. Set employment type, shift, pay, and location. See qualified candidates in seconds.",
-  alternates: { canonical: "https://skillmatch-red.vercel.app/post-job" },
+  alternates: { canonical: "https://skilmatch.io/post-job" },
 };
 
 export default function PostJobLayout({ children }: { children: React.ReactNode }) {

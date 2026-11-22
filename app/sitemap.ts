@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const BASE = "https://skillmatch-red.vercel.app";
+const BASE = "https://skilmatch.io";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
