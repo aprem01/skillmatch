@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { sendEmail, isEmailConfigured } from "@/lib/email";
 import { attributionFromCookieHeader, describeAttribution } from "@/lib/attribution";
+import { escapeHtml, singleLine } from "@/lib/utils";
 
 /**
  * Employer contact / inbound lead.
@@ -79,16 +80,19 @@ export async function POST(req: Request) {
         const via = describeAttribution(attr);
         const result = await sendEmail({
           to,
-          subject: `Skilmatch employer lead: ${cleanCompany || cleanEmail || "unknown"}`,
+          subject: singleLine(`Skilmatch employer lead: ${cleanCompany || cleanEmail || "unknown"}`),
           text:
             `From: ${cleanName || "(no name)"} <${cleanEmail || "no email"}>\n` +
             `Company: ${cleanCompany || "(not given)"}\n` +
             `Came via: ${via}\n\n${cleanMessage}`,
+          // Escape everything. Name, company and message come from form
+          // fields and the campaign comes from the landing URL's query
+          // string, so each is an injection vector into the mail we read.
           html:
-            `<p><strong>From:</strong> ${cleanName || "(no name)"} &lt;${cleanEmail || "no email"}&gt;</p>` +
-            `<p><strong>Company:</strong> ${cleanCompany || "(not given)"}</p>` +
-            `<p><strong>Came via:</strong> ${via}</p>` +
-            `<hr/><p style="white-space:pre-wrap">${cleanMessage}</p>`,
+            `<p><strong>From:</strong> ${escapeHtml(cleanName || "(no name)")} &lt;${escapeHtml(cleanEmail || "no email")}&gt;</p>` +
+            `<p><strong>Company:</strong> ${escapeHtml(cleanCompany || "(not given)")}</p>` +
+            `<p><strong>Came via:</strong> ${escapeHtml(via)}</p>` +
+            `<hr/><p style="white-space:pre-wrap">${escapeHtml(cleanMessage)}</p>`,
         });
         if (!result.sent) {
           // Never fail the user's submission because our ping failed.
