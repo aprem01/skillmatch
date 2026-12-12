@@ -91,10 +91,15 @@ export async function POST(req: Request) {
     // would be an email-bombing primitive that burns our sending
     // reputation along with the victim's inbox.
     //
-    // VerificationToken has no createdAt, so issue time is derived from
-    // `expires` minus the TTL. Reusing a still-valid token also makes
+    // VerificationToken has no createdAt and no lastSentAt, so `expires`
+    // is used as a renewable lease and doubles as the last-sent marker
+    // (see the claim below). Reusing a still-valid token also makes
     // resend idempotent: a recruiter who clicks twice gets the same
     // link, not two live ones.
+    //
+    // Residual: the limit is per-address, not per-IP. Protecting the
+    // recipient's inbox is what matters here, and a per-IP limit needs a
+    // shared store this deployment does not have yet.
     const TOKEN_TTL_MS = 24 * 60 * 60 * 1000;
     const RESEND_COOLDOWN_MS = 60 * 1000;
     const now = Date.now();
@@ -105,18 +110,36 @@ export async function POST(req: Request) {
     });
 
     if (existing) {
-      // A token minted by scripts/admin-verify-link.mjs can carry a
-      // longer TTL, which puts the derived issue time in the future and
-      // would otherwise throttle every resend for days. Only trust the
-      // derivation for tokens that look like this route's own.
-      const issuedAt = existing.expires.getTime() - TOKEN_TTL_MS;
-      const plausiblyOurs = issuedAt <= now;
-      if (plausiblyOurs && now - issuedAt < RESEND_COOLDOWN_MS) {
-        // Report success: the caller asked us to send a link, and a link
-        // they can use was sent moments ago. Saying "throttled" would
-        // also confirm this address has a pending application.
+      // Claim the right to send, atomically.
+      //
+      // Deriving the last-send time from `expires` alone is not enough:
+      // `expires` does not move when a token is reused, so a cooldown
+      // measured against it only covers the first minute of the token's
+      // 24h life and every later call sends again unthrottled. Treating
+      // `expires` as a renewable lease fixes that — each send pushes it
+      // to now + TTL, so it doubles as the last-sent marker.
+      //
+      // The guard lives in the WHERE clause so the check and the update
+      // are one statement. Two concurrent requests cannot both see a
+      // stale `expires` and both send; exactly one row is updated.
+      const cutoff = new Date(now + TOKEN_TTL_MS - RESEND_COOLDOWN_MS);
+      const claimed = await prisma.verificationToken.updateMany({
+        where: { token: existing.token, expires: { lt: cutoff } },
+        data: { expires: new Date(now + TOKEN_TTL_MS) },
+      });
+      if (claimed.count === 0) {
+        // Report plain success. The caller asked us to send a link, and
+        // a link they can use went out moments ago. Saying "throttled"
+        // would confirm this address has a pending application, which
+        // this unauthenticated route must not reveal.
         return NextResponse.json({ ok: true, throttled: true });
       }
+      // Known interaction: a token from scripts/admin-verify-link.mjs
+      // carries a longer TTL, so its `expires` sits past the cutoff and
+      // this route will decline to resend until it lapses. That fails
+      // closed, which is the right direction, and the admin path is only
+      // used while email is off — when the modal shows its no-provider
+      // copy and offers no Resend button at all.
     }
 
     // Drop anything stale for this address so only one link is ever live.
@@ -125,7 +148,7 @@ export async function POST(req: Request) {
     });
 
     const token = existing?.token ?? randomBytes(24).toString("hex");
-    const expires = existing?.expires ?? new Date(now + TOKEN_TTL_MS);
+    const expires = new Date(now + TOKEN_TTL_MS);
     if (!existing) {
       await prisma.verificationToken.create({
         data: { identifier: email, token, expires },
