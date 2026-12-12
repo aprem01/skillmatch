@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { randomBytes } from "crypto";
 import { sendEmail, isEmailConfigured } from "@/lib/email";
+import { escapeHtml } from "@/lib/utils";
 import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
@@ -81,12 +82,55 @@ export async function POST(req: Request) {
       });
     }
 
-    // Create a one-use token. 24h validity.
-    const token = randomBytes(24).toString("hex");
-    const expires = new Date(Date.now() + 24 * 60 * 60 * 1000);
-    await prisma.verificationToken.create({
-      data: { identifier: email, token, expires },
+    // One live token per address, plus a cooldown.
+    //
+    // This route is unauthenticated and the recipient is whatever the
+    // caller typed, so each call is a send to an address of their
+    // choosing. Before the Resend button worked it minted a token per
+    // click and piled them up; now that it delivers, unbounded calls
+    // would be an email-bombing primitive that burns our sending
+    // reputation along with the victim's inbox.
+    //
+    // VerificationToken has no createdAt, so issue time is derived from
+    // `expires` minus the TTL. Reusing a still-valid token also makes
+    // resend idempotent: a recruiter who clicks twice gets the same
+    // link, not two live ones.
+    const TOKEN_TTL_MS = 24 * 60 * 60 * 1000;
+    const RESEND_COOLDOWN_MS = 60 * 1000;
+    const now = Date.now();
+
+    const existing = await prisma.verificationToken.findFirst({
+      where: { identifier: email, expires: { gt: new Date(now) } },
+      orderBy: { expires: "desc" },
     });
+
+    if (existing) {
+      // A token minted by scripts/admin-verify-link.mjs can carry a
+      // longer TTL, which puts the derived issue time in the future and
+      // would otherwise throttle every resend for days. Only trust the
+      // derivation for tokens that look like this route's own.
+      const issuedAt = existing.expires.getTime() - TOKEN_TTL_MS;
+      const plausiblyOurs = issuedAt <= now;
+      if (plausiblyOurs && now - issuedAt < RESEND_COOLDOWN_MS) {
+        // Report success: the caller asked us to send a link, and a link
+        // they can use was sent moments ago. Saying "throttled" would
+        // also confirm this address has a pending application.
+        return NextResponse.json({ ok: true, throttled: true });
+      }
+    }
+
+    // Drop anything stale for this address so only one link is ever live.
+    await prisma.verificationToken.deleteMany({
+      where: { identifier: email, expires: { lte: new Date(now) } },
+    });
+
+    const token = existing?.token ?? randomBytes(24).toString("hex");
+    const expires = existing?.expires ?? new Date(now + TOKEN_TTL_MS);
+    if (!existing) {
+      await prisma.verificationToken.create({
+        data: { identifier: email, token, expires },
+      });
+    }
 
     const baseUrl =
       process.env.NEXT_PUBLIC_APP_URL ||
@@ -104,11 +148,16 @@ export async function POST(req: Request) {
         `This link is valid for 24 hours. If you didn't request this, you ` +
         `can safely ignore this email.\n\n` +
         `— Skilmatch`,
+      // recruiterName and companyName are free-text form fields from an
+      // unauthenticated caller. Unescaped, they let that caller put
+      // arbitrary markup — including their own links — into mail sent
+      // from our verified sending domain, which is a phishing relay with
+      // our deliverability behind it.
       html: `
-        <p>Hi ${recruiterName.trim()},</p>
+        <p>Hi ${escapeHtml(recruiterName.trim())},</p>
         <p>
           Click the button below to verify your Skilmatch account so you can
-          contact candidates at <strong>${companyName.trim()}</strong>:
+          contact candidates at <strong>${escapeHtml(companyName.trim())}</strong>:
         </p>
         <p>
           <a href="${verifyUrl}" style="
