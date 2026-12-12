@@ -232,6 +232,11 @@ model RecruiterVerification {
   companyWebsite  String?
   status          String    // "pending" | "verified"
   verifiedAt      DateTime?
+  // Last time a verification email was claimed for this address. The
+  // send throttle claims it with a conditional updateMany, which is why
+  // it lives here and not on VerificationToken — see
+  // prisma/migrations/20261211_recruiter_last_sent.
+  lastVerificationSentAt DateTime?
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
 

@@ -82,84 +82,70 @@ export async function POST(req: Request) {
       });
     }
 
-    // One live token per address, rotated on each send, with a cooldown.
+    // Per-address send throttle, claimed atomically.
     //
-    // This route is unauthenticated and the recipient is whatever the
-    // caller typed, so each call sends to an address of their choosing.
-    // Before the Resend button worked it minted a token per click and
-    // piled them up; now that it delivers, unbounded calls would be an
-    // email-bombing primitive that burns our sending reputation along
-    // with the victim's inbox.
+    // This route is unauthenticated and mails whatever address the
+    // caller typed, so each call is a send to an address of their
+    // choosing. Without a throttle it is an email-bombing primitive
+    // that burns our sending reputation along with the victim's inbox.
     //
-    // The row has no createdAt or lastSentAt column, so `expires` is the
-    // only clock available. Three earlier attempts got this wrong:
-    // deriving a send time from `expires` without moving it throttled
-    // only the token's first minute; moving it on every send gave a
-    // single magic link an unbounded lifetime; and deleting then
-    // recreating left a window with no valid token and could strand the
-    // address with none at all if the insert failed. Swapping the token
-    // value and expiry together fixes all three — every link dies 24h
-    // after its own issue, a leaked or forwarded link stops working at
-    // the next send, and one usable link exists throughout.
+    // The clock lives on RecruiterVerification, not on
+    // VerificationToken.expires as four earlier attempts did. That table
+    // is shared with PayRanker's password-reset tokens and legitimately
+    // holds several rows per identifier, so it cannot take the UNIQUE
+    // constraint an atomic upsert would need — and a first send has no
+    // token to measure against at all, which left concurrent first
+    // requests for a fresh address all passing the gate.
     //
-    // Accepted residual: a caller who knows an address applied can
-    // rotate its pending link once per cooldown. They cannot read the
-    // new token, and the same request mails a working link to that same
-    // address, so the applicant always has a live link in their inbox.
-    //
-    // Residual: the limit is per-address, not per-IP. The recipient's
-    // inbox is what needs protecting here, and per-IP would need a
-    // shared store this deployment does not have.
+    // RecruiterVerification has exactly one row per workEmail (upserted
+    // above, so it always exists by now), which makes this conditional
+    // UPDATE a real claim: of two concurrent requests the second blocks
+    // on the row lock, re-evaluates the WHERE against the committed
+    // value, matches nothing and does not send. First send and resend go
+    // through the identical path.
     const TOKEN_TTL_MS = 24 * 60 * 60 * 1000;
     const RESEND_COOLDOWN_MS = 60 * 1000;
     const now = Date.now();
 
-    const existing = await prisma.verificationToken.findFirst({
-      where: { identifier: email, expires: { gt: new Date(now) } },
-      orderBy: { expires: "desc" },
+    const claimed = await prisma.recruiterVerification.updateMany({
+      where: {
+        workEmail: email,
+        OR: [
+          { lastVerificationSentAt: null },
+          {
+            lastVerificationSentAt: {
+              lt: new Date(now - RESEND_COOLDOWN_MS),
+            },
+          },
+        ],
+      },
+      data: { lastVerificationSentAt: new Date(now) },
     });
 
-    const newToken = randomBytes(24).toString("hex");
-    const newExpires = new Date(now + TOKEN_TTL_MS);
-
-    if (existing) {
-      // Claim the send and rotate the secret in one statement.
-      //
-      // The guard sits in the WHERE clause, so of two concurrent
-      // requests exactly one row is updated and only that caller sends.
-      // Swapping rather than delete-then-create matters twice over: a
-      // usable token exists at every instant, and the address is never
-      // left with no live link if the insert or the send then fails.
-      const cutoff = new Date(now + TOKEN_TTL_MS - RESEND_COOLDOWN_MS);
-      const claimed = await prisma.verificationToken.updateMany({
-        where: { token: existing.token, expires: { lt: cutoff } },
-        data: { token: newToken, expires: newExpires },
-      });
-      if (claimed.count === 0) {
-        // Report plain success. The caller asked us to send a link, and
-        // a link they can use went out moments ago. Saying "throttled"
-        // would confirm this address has a pending application, which
-        // this unauthenticated route must not reveal.
-        return NextResponse.json({ ok: true, throttled: true });
-      }
-      // Known interaction: a token from scripts/admin-verify-link.mjs
-      // carries a longer TTL, so its `expires` sits past the cutoff and
-      // this route declines to resend until it lapses. That fails closed
-      // and stops a hand-issued link being rotated out from under the
-      // person waiting on it.
-    } else {
-      await prisma.verificationToken.create({
-        data: { identifier: email, token: newToken, expires: newExpires },
-      });
+    if (claimed.count === 0) {
+      // Report plain success. The caller asked us to send a link, and a
+      // link they can use went out moments ago. Saying "throttled" would
+      // confirm this address has a pending application, which this
+      // unauthenticated route must not reveal.
+      return NextResponse.json({ ok: true, throttled: true });
     }
 
-    // Leave exactly one live link per address. Rows predating the
-    // rotation logic could otherwise sit here until their own expiry.
+    // Past the claim we are the only sender for this address in this
+    // window, so the token write needs no further guarding. Rotate to a
+    // fresh secret and leave exactly one live link: every link then dies
+    // 24h after its own issue, and a leaked or forwarded one stops
+    // working at the next send instead of outliving it.
+    const token = randomBytes(24).toString("hex");
     await prisma.verificationToken.deleteMany({
-      where: { identifier: email, token: { not: newToken } },
+      where: { identifier: email },
     });
-
-    const token = newToken;
+    await prisma.verificationToken.create({
+      data: {
+        identifier: email,
+        token,
+        expires: new Date(now + TOKEN_TTL_MS),
+      },
+    });
 
     const baseUrl =
       process.env.NEXT_PUBLIC_APP_URL ||
