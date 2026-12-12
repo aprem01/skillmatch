@@ -106,9 +106,15 @@ const PLANS: {
   {
     id: "starter",
     name: "Starter",
-    price: "$199/mo",
+    // Caroline 12/11: $39 undercuts LinkedIn Recruiter Lite ($69/mo),
+    // which is the price employers compare against when they shortlist
+    // tools. "Anonymous handles" came out of this list in the same pass:
+    // candidate anonymity is a jobseeker benefit on PayRanker, and
+    // listing it as something an employer is paying for reads as a
+    // restriction rather than a feature.
+    price: "$39/mo",
     blurb: "1 open role, up to 5 candidate unlocks.",
-    features: ["1 open job", "5 unlocks / mo", "Anonymous handles"],
+    features: ["1 open job", "5 unlocks / mo", "Skill-match ranking"],
   },
   {
     id: "growth",

@@ -116,6 +116,16 @@ export default function RecruiterVerificationModal({
   // Flow state
   const [step, setStep] = useState<"form" | "email-sent" | "verifying">("form");
   const [error, setError] = useState<string | null>(null);
+  // Caroline 12/11: the modal said "Check your email" unconditionally.
+  // /api/recruiter/send-verification answers `fallback: true` when no
+  // provider is configured, meaning it never even created a token — so
+  // claiming an email is on its way sends people to an empty inbox and
+  // then to a Resend button that cannot help. Track what the server
+  // actually did and show that instead.
+  const [emailConfigured, setEmailConfigured] = useState(true);
+  const [resendState, setResendState] = useState<"idle" | "sending" | "sent">(
+    "idle"
+  );
 
   // Reset state when modal opens
   useEffect(() => {
@@ -165,8 +175,25 @@ export default function RecruiterVerificationModal({
     };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
 
-    // Real send via Resend (server falls back to demo path if RESEND_API_KEY
-    // isn't set — see /api/recruiter/send-verification).
+    const sent = await postVerification(data);
+    if (sent === "error") return;
+
+    setStep("email-sent");
+  }
+
+  /**
+   * POST the verification request. Shared by first submit and Resend so
+   * the two can never drift — the original Resend button was a no-op
+   * stub, which is why "Resend" did nothing at all for Caroline 12/11.
+   *
+   * Returns "error" only for a failure worth stopping on; a configured
+   * provider that refused is surfaced through setError, while an
+   * unconfigured one is recorded via setEmailConfigured(false) and still
+   * lets the flow continue to the (honest) waiting step.
+   */
+  async function postVerification(
+    data: VerificationData
+  ): Promise<"sent" | "unconfigured" | "error"> {
     try {
       const res = await fetch("/api/recruiter/send-verification", {
         method: "POST",
@@ -179,22 +206,39 @@ export default function RecruiterVerificationModal({
           companyWebsite: data.companyWebsite,
         }),
       });
-      const json = await res.json();
-      if (!res.ok && json.error) {
-        setError(json.error);
-        return;
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setError(json.error || "Could not send the verification email.");
+        return "error";
       }
+      if (json.fallback) {
+        setEmailConfigured(false);
+        return "unconfigured";
+      }
+      setEmailConfigured(true);
+      return "sent";
     } catch {
-      // Network error — modal still proceeds to email-sent step so the
-      // user can fall back to the demo button.
+      // Network failure. Don't claim delivery; let the waiting step show
+      // the unconfigured copy, which offers a path that works.
+      setEmailConfigured(false);
+      return "unconfigured";
     }
-
-    setStep("email-sent");
   }
 
-  function handleResendEmail() {
+  async function handleResendEmail() {
     setError(null);
-    // No-op for MVP — would re-trigger backend email
+    setResendState("sending");
+    const data: VerificationData = {
+      companyName: companyName.trim(),
+      recruiterName: recruiterName.trim(),
+      workEmail: workEmail.trim().toLowerCase(),
+      jobTitle,
+      companyWebsite: companyWebsite.trim() || undefined,
+      status: "pending",
+      submittedAt: new Date().toISOString(),
+    };
+    await postVerification(data);
+    setResendState("sent");
   }
 
   function handleEditEmail() {
@@ -356,29 +400,70 @@ export default function RecruiterVerificationModal({
               <Mail size={28} className="text-teal" strokeWidth={2} />
             </div>
 
-            <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">
-              Check your email to verify
-            </h2>
-            <p className="text-sm text-gray-600">We sent a verification link to:</p>
-            <p className="text-sm font-bold text-gray-900 mb-4 break-all">
-              {workEmail}
-            </p>
-            <p className="text-xs text-gray-500 italic mb-6">
-              Once verified, this page will update automatically.
-            </p>
+            {emailConfigured ? (
+              <>
+                <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">
+                  Check your email to verify
+                </h2>
+                <p className="text-sm text-gray-600">
+                  We sent a verification link to:
+                </p>
+                <p className="text-sm font-bold text-gray-900 mb-4 break-all">
+                  {workEmail}
+                </p>
+                <p className="text-xs text-gray-500 italic mb-6">
+                  Once verified, this page will update automatically.
+                </p>
+              </>
+            ) : (
+              <>
+                <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">
+                  We can&apos;t email your link yet
+                </h2>
+                <p className="text-sm text-gray-600 mb-4">
+                  Your request is saved for{" "}
+                  <span className="font-bold text-gray-900 break-all">
+                    {workEmail}
+                  </span>
+                  , but automatic verification emails aren&apos;t switched on
+                  yet &mdash; nothing will arrive in your inbox.
+                </p>
+                <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-left mb-6">
+                  <p className="text-xs text-amber-800">
+                    Email us from this address and we&apos;ll verify you by
+                    hand, usually the same day.
+                  </p>
+                  <a
+                    href={`mailto:hello@skilmatch.io?subject=${encodeURIComponent(
+                      "Verify my Skilmatch account"
+                    )}&body=${encodeURIComponent(
+                      `Please verify my Skilmatch account.\n\nWork email: ${workEmail}\nCompany: ${companyName}\n`
+                    )}`}
+                    className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-amber-900 px-3 py-2 text-xs font-semibold text-white hover:bg-amber-800"
+                  >
+                    Email hello@skilmatch.io <ArrowRight size={13} />
+                  </a>
+                </div>
+              </>
+            )}
 
             <div className="space-y-3 text-left">
-              <div className="flex items-center justify-between bg-gray-50 rounded-xl p-3">
-                <span className="text-sm text-gray-600">
-                  Did not receive an email?
-                </span>
-                <button
-                  onClick={handleResendEmail}
-                  className="text-sm font-bold text-teal hover:underline"
-                >
-                  Resend
-                </button>
-              </div>
+              {emailConfigured && (
+                <div className="flex items-center justify-between bg-gray-50 rounded-xl p-3">
+                  <span className="text-sm text-gray-600">
+                    {resendState === "sent"
+                      ? "Sent again — check your inbox."
+                      : "Did not receive an email?"}
+                  </span>
+                  <button
+                    onClick={handleResendEmail}
+                    disabled={resendState === "sending"}
+                    className="text-sm font-bold text-teal hover:underline disabled:opacity-50"
+                  >
+                    {resendState === "sending" ? "Sending…" : "Resend"}
+                  </button>
+                </div>
+              )}
 
               <div className="flex items-center justify-between bg-gray-50 rounded-xl p-3">
                 <span className="text-sm text-gray-600">Wrong email?</span>

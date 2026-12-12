@@ -139,7 +139,6 @@ const jsonLd = {
         "AI role classification",
         "Auto-generated skill taxonomy",
         "Candidates ranked by skill match",
-        "Anonymous handles (bias reduction)",
         "Required vs optional skill toggle",
         "Auto pay-period conversion (year/month/hour)",
       ],
