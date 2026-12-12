@@ -22,6 +22,7 @@ function CompleteInner() {
   const { isLoaded, isSignedIn } = useAuth();
   const [step, setStep] = useState<Step>("working");
   const [email, setEmail] = useState("");
+  const [initial, setInitial] = useState<Record<string, string> | null>(null);
   const [attempt, setAttempt] = useState(0);
   const dest = safeReturnTo(searchParams.get("returnTo")) || "/dashboard";
 
@@ -44,6 +45,7 @@ function CompleteInner() {
         writeRecruiterBlob(data.email, data.profile);
         if (cancelled) return;
         setEmail(data.email);
+        setInitial(data.profile);
         if (data.needsProfile) setStep("profile");
         else router.replace(dest);
       } catch {
@@ -71,7 +73,7 @@ function CompleteInner() {
             <p className="text-sm text-gray-600 mb-6">
               Candidates see your company name when you contact them. One time only.
             </p>
-            <RecruiterProfileForm email={email} onSaved={() => router.replace(dest)} />
+            <RecruiterProfileForm email={email} initial={initial} onSaved={() => router.replace(dest)} />
           </>
         )}
         {step === "not-signed-in" && (

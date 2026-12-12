@@ -12,9 +12,11 @@ export const dynamic = "force-dynamic";
  * Clerk proved the recruiter owns the email (6-digit code). That is exactly
  * what the old emailed verification link was for — and that link never
  * sent, because there is no email provider. So: a Clerk-verified address
- * IS a verified recruiter address. If a RecruiterVerification row already
- * exists for it (pending or verified), it is marked verified now. If not,
- * the client asks for company details next (/api/auth/profile).
+ * IS a verified recruiter address. But a PENDING row's company details
+ * were typed by whoever submitted the address before anyone proved they
+ * owned it, so they are never promoted here: the signed-in owner sees them
+ * pre-filled and must confirm through /api/auth/profile, the only place a
+ * row becomes verified.
  *
  * This is the ONLY place the skilmatch_session cookie is minted.
  */
@@ -39,12 +41,6 @@ export async function POST() {
       );
     }
 
-    // Promote an existing application. updateMany so a missing row is a
-    // no-op rather than a throw.
-    await prisma.recruiterVerification.updateMany({
-      where: { workEmail: email, status: { not: "verified" } },
-      data: { status: "verified", verifiedAt: new Date() },
-    });
     const row = await prisma.recruiterVerification.findUnique({
       where: { workEmail: email },
       select: { companyName: true, recruiterName: true, jobTitle: true, companyWebsite: true, status: true },
@@ -55,7 +51,7 @@ export async function POST() {
       ok: true,
       email,
       profile: row,
-      needsProfile: !row,
+      needsProfile: row?.status !== "verified",
     });
     res.cookies.set(SESSION_COOKIE, value, { ...SESSION_COOKIE_OPTIONS, expires });
     return res;
