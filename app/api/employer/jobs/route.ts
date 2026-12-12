@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { requireRecruiter, isAuthError } from "@/lib/recruiter-session";
 import { screenInput, BLOCK_MESSAGE_EMPLOYER } from "@/lib/safety";
 
 export const dynamic = "force-dynamic";
@@ -15,9 +16,11 @@ export const dynamic = "force-dynamic";
  */
 export async function GET(req: Request) {
   const url = new URL(req.url);
-  const email = (url.searchParams.get("email") || "sarah@demo.attendhomecare.com")
-    .toLowerCase()
-    .trim();
+  // Identity is the session, never the query string. The old default to a
+  // demo recruiter showed Caroline another company's jobs (9/20 #15).
+  const who = requireRecruiter(req, url.searchParams.get("email"));
+  if (isAuthError(who)) return who;
+  const email = who.email;
   const status = url.searchParams.get("status") === "closed" ? "closed" : "open";
 
   try {
@@ -105,9 +108,11 @@ export async function POST(req: Request) {
       optionalSkills,
     } = body;
 
-    if (!recruiterEmail || !role || !location) {
+    const who = requireRecruiter(req, recruiterEmail);
+    if (isAuthError(who)) return who;
+    if (!role || !location) {
       return NextResponse.json(
-        { error: "recruiterEmail, role, location required" },
+        { error: "role, location required" },
         { status: 400 }
       );
     }
@@ -170,7 +175,7 @@ export async function POST(req: Request) {
         payType: payType || "hourly",
         shiftType: shiftType || "full_time",
         isActive: true,
-        recruiterEmail: recruiterEmail.toLowerCase().trim(),
+        recruiterEmail: who.email,
         optionalSkills: Array.isArray(optionalSkills) ? optionalSkills : [],
       },
     });

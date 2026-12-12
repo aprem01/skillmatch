@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { stripe, PRICE_BY_PLAN, isStripeConfigured, type Plan } from "@/lib/stripe";
 import { prisma } from "@/lib/prisma";
+import { requireRecruiter, isAuthError } from "@/lib/recruiter-session";
 
 export const dynamic = "force-dynamic";
 
@@ -20,13 +21,13 @@ export const dynamic = "force-dynamic";
  */
 export async function POST(req: Request) {
   try {
-    const { plan, email } = (await req.json()) as { plan: Plan; email: string };
+    const { plan, email: claimed } = (await req.json()) as { plan: Plan; email?: string };
+    const who = requireRecruiter(req, claimed);
+    if (isAuthError(who)) return who;
+    const email = who.email;
 
     if (!plan || !["starter", "growth", "scale"].includes(plan)) {
       return NextResponse.json({ error: "Invalid plan" }, { status: 400 });
-    }
-    if (!email || !email.includes("@")) {
-      return NextResponse.json({ error: "Recruiter email is required" }, { status: 400 });
     }
 
     // Graceful fallback when Stripe isn't wired yet — keep the demo working.

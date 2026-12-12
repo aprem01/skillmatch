@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { requireRecruiter, isAuthError } from "@/lib/recruiter-session";
 
 export const dynamic = "force-dynamic";
 
@@ -16,9 +17,10 @@ export const dynamic = "force-dynamic";
  */
 export async function PATCH(
   req: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params;
     const body = await req.json();
     const { action, reason, recruiterEmail, ...rest } = body;
 
@@ -26,14 +28,11 @@ export async function PATCH(
     // edited jobs by id with no ownership check at all, so anyone could
     // close another employer's posting. Every write is now scoped to the
     // owner, and a non-owner gets the same 404 as a missing job.
-    const owner = (typeof recruiterEmail === "string" ? recruiterEmail : "")
-      .toLowerCase()
-      .trim();
-    if (!owner) {
-      return NextResponse.json({ error: "recruiterEmail required" }, { status: 400 });
-    }
+    const who = requireRecruiter(req, recruiterEmail);
+    if (isAuthError(who)) return who;
+    const owner = who.email;
     const owned = await prisma.job.findFirst({
-      where: { id: params.id, recruiterEmail: owner },
+      where: { id, recruiterEmail: owner },
       select: { id: true },
     });
     if (!owned) {
@@ -48,7 +47,7 @@ export async function PATCH(
         );
       }
       await prisma.job.update({
-        where: { id: params.id },
+        where: { id: id },
         data: {
           isActive: false,
           closedAt: new Date(),
@@ -61,7 +60,7 @@ export async function PATCH(
           data: {
             event: "employer_job_closed",
             metadata: JSON.stringify({
-              jobId: params.id,
+              jobId: id,
               reason,
             }),
           },
@@ -72,7 +71,7 @@ export async function PATCH(
 
     if (action === "reopen") {
       await prisma.job.update({
-        where: { id: params.id },
+        where: { id: id },
         data: { isActive: true, closedAt: null, closedReason: null },
       });
       return NextResponse.json({ ok: true });
@@ -93,7 +92,7 @@ export async function PATCH(
     if (Object.keys(allowed).length === 0) {
       return NextResponse.json({ error: "no editable fields" }, { status: 400 });
     }
-    await prisma.job.update({ where: { id: params.id }, data: allowed });
+    await prisma.job.update({ where: { id: id }, data: allowed });
     return NextResponse.json({ ok: true });
   } catch (error) {
     const errMsg = error instanceof Error ? error.message : "unknown";
@@ -113,9 +112,10 @@ export async function PATCH(
  */
 export async function GET(
   req: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params;
     // Scoped to the owning recruiter. Without this, any job id returned
     // another employer's posting — pay, location and full skill
     // requirements — to anyone who asked, and ids are enumerable.
@@ -125,14 +125,10 @@ export async function GET(
     // scoping, not authentication. Skilmatch has no signed session (unlike
     // PayRanker's HMAC cookie). Real sessions are the actual fix and are
     // flagged separately; this stops casual enumeration today.
-    const email = (new URL(req.url).searchParams.get("email") || "")
-      .toLowerCase()
-      .trim();
-    if (!email) {
-      return NextResponse.json({ error: "email required" }, { status: 400 });
-    }
+    const who = requireRecruiter(req, new URL(req.url).searchParams.get("email"));
+    if (isAuthError(who)) return who;
     const job = await prisma.job.findFirst({
-      where: { id: params.id, recruiterEmail: email },
+      where: { id, recruiterEmail: who.email },
       include: { requiredSkills: { select: { normalizedTerm: true } } },
     });
     if (!job) {

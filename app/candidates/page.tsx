@@ -149,25 +149,8 @@ function CandidatesContent() {
   // handling below).
   useEffect(() => {
 
-    // Returning from the Resend magic-link → refresh verified state.
-    const verifiedParam = searchParams?.get("verified");
-    const verifiedEmail = searchParams?.get("email");
-    if (verifiedParam === "1") {
-      void refreshRecruiterVerification(verifiedEmail || undefined).then(
-        (ok) => {
-          if (ok && pendingAction) {
-            // Verification cleared — next gate is subscription, which the
-            // existing handleVerified flow will trigger when the action
-            // re-runs.
-            const a = pendingAction;
-            setPendingAction(null);
-            handleVerified();
-            void a; // referenced — handleVerified replays via state
-          }
-        }
-      );
-      router.replace("/candidates");
-    }
+    // Back from /login: the session is new, so re-read who we are.
+    void refreshRecruiterVerification();
 
     // Returning from Stripe Checkout — refresh the cached subscription
     // state from the webhook-backed Subscription table.

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { requireRecruiter, isAuthError } from "@/lib/recruiter-session";
 
 export const dynamic = "force-dynamic";
 
@@ -22,17 +23,20 @@ export const dynamic = "force-dynamic";
  */
 export async function POST(req: Request) {
   try {
-    const { recruiterEmail, handle, jobId, message } = await req.json();
-    if (!recruiterEmail || !handle || !jobId) {
+    const { recruiterEmail: claimed, handle, jobId, message } = await req.json();
+    const who = requireRecruiter(req, claimed);
+    if (isAuthError(who)) return who;
+    const recruiterEmail = who.email;
+    if (!handle || !jobId) {
       return NextResponse.json(
-        { error: "recruiterEmail, handle, jobId required" },
+        { error: "handle, jobId required" },
         { status: 400 }
       );
     }
     const job = await prisma.job.findFirst({
       where: {
         id: jobId,
-        recruiterEmail: (recruiterEmail as string).toLowerCase().trim(),
+        recruiterEmail,
       },
     });
     if (!job) {

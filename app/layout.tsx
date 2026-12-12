@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
+import { ClerkProvider } from "@clerk/nextjs";
 import "./globals.css";
 import AttributionCapture from "@/components/AttributionCapture";
 
@@ -160,7 +161,9 @@ export default function RootLayout({
         />
       </head>
       <body className="font-sans antialiased bg-coolgray-50 text-gray-900">
-        {children}
+        <ClerkProvider appearance={{ variables: { colorPrimary: "#00BFA5" } }}>
+          {children}
+        </ClerkProvider>
         <AttributionCapture />
       </body>
     </html>

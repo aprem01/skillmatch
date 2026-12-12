@@ -327,6 +327,14 @@ export default function DashboardPage() {
         const openRes = await fetch(
           `/api/employer/jobs?email=${encodeURIComponent(recruiterEmail)}&status=open`
         );
+        if (openRes.status === 401 || openRes.status === 403) {
+          // Identity in localStorage but no (or a different) session —
+          // e.g. a browser from before sign-in codes. Ask them to log in.
+          try { localStorage.removeItem("skillmatch_verification"); } catch {}
+          setNeedsLogin(true);
+          setDashboardLoaded(true);
+          return;
+        }
         if (!openRes.ok) throw new Error(`open jobs ${openRes.status}`);
         const openJson = await openRes.json();
         if (Array.isArray(openJson.jobs) && openJson.jobs.length > 0) {

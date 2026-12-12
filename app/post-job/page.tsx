@@ -624,6 +624,13 @@ function PostJobContent() {
             optionalSkills,
           }),
         });
+        if (res.status === 401 || res.status === 403) {
+          // Not signed in (or signed in as someone else): the job would
+          // not be saved. Send them to log in and back to this form.
+          try { localStorage.removeItem("skillmatch_verification"); } catch {}
+          router.push(`/login?returnTo=${encodeURIComponent("/post-job")}`);
+          return;
+        }
         const created = await res.json().catch(() => ({}));
         const newId = created?.jobId || created?.job?.id || created?.id || "";
         if (newId) {

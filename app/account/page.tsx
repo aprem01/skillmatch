@@ -31,7 +31,7 @@ export default function AccountPage() {
     }
     (async () => {
       try {
-        const r = await fetch(`/api/recruiter/status?email=${encodeURIComponent(id.email)}`);
+        const r = await fetch("/api/recruiter/status", { credentials: "include" });
         if (r.ok) setRemote(await r.json());
       } catch {
         // Non-fatal: we still show what we know locally.

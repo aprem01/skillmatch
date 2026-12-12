@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { stripe, isStripeConfigured } from "@/lib/stripe";
 import { prisma } from "@/lib/prisma";
+import { requireRecruiter, isAuthError } from "@/lib/recruiter-session";
 
 export const dynamic = "force-dynamic";
 
@@ -17,10 +18,10 @@ export const dynamic = "force-dynamic";
  */
 export async function POST(req: Request) {
   try {
-    const { email } = (await req.json()) as { email: string };
-    if (!email || !email.includes("@")) {
-      return NextResponse.json({ error: "Recruiter email required" }, { status: 400 });
-    }
+    const { email: claimed } = (await req.json().catch(() => ({}))) as { email?: string };
+    const who = requireRecruiter(req, claimed);
+    if (isAuthError(who)) return who;
+    const email = who.email;
     if (!isStripeConfigured()) {
       return NextResponse.json(
         { error: "Stripe not configured" },

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { requireRecruiter, isAuthError } from "@/lib/recruiter-session";
 
 export const dynamic = "force-dynamic";
 
@@ -18,10 +19,9 @@ export const dynamic = "force-dynamic";
  */
 export async function GET(req: Request) {
   const url = new URL(req.url);
-  const email = (url.searchParams.get("email") || "").toLowerCase().trim();
-  if (!email || !email.includes("@")) {
-    return NextResponse.json({ subscribed: false });
-  }
+  const who = requireRecruiter(req, url.searchParams.get("email"));
+  if (isAuthError(who)) return who;
+  const email = who.email;
 
   try {
     const sub = await prisma.subscription.findUnique({

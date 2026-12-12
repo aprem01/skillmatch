@@ -32,3 +32,6 @@ npm-debug.log*
 out/
 yarn-debug.log*
 yarn-error.log*
+
+# gstack browser-walk reports (screenshots)
+.gstack/
