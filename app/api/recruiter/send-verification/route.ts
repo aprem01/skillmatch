@@ -4,7 +4,7 @@ import { sendEmail, isEmailConfigured } from "@/lib/email";
 import { escapeHtml } from "@/lib/utils";
 import {
   recruiterIdentifier,
-  recruiterIdentifiers,
+  isValidWorkEmail,
 } from "@/lib/recruiter-tokens";
 import { prisma } from "@/lib/prisma";
 
@@ -45,7 +45,7 @@ export async function POST(req: Request) {
     if (
       !companyName?.trim() ||
       !recruiterName?.trim() ||
-      !workEmail?.includes("@") ||
+      !isValidWorkEmail(workEmail) ||
       !jobTitle
     ) {
       return NextResponse.json(
@@ -140,13 +140,19 @@ export async function POST(req: Request) {
     // 24h after its own issue, and a leaked or forwarded one stops
     // working at the next send instead of outliving it.
     //
-    // The identifier is namespaced (`recruiter:<address>`) so this
-    // cleanup can only ever reach rows this flow created. VerificationToken
-    // is shared with PayRanker over the same database — see
-    // lib/recruiter-tokens.ts for why a bare address was unsafe here.
+    // The identifier is namespaced (`recruiter:<address>`) and the
+    // address is validated to hold no `:`, so this cleanup cannot reach
+    // another flow's rows. Both halves are needed — without the
+    // validation the prefix is decoration, since a submitted
+    // `reset:victim@example.com` would concatenate straight past it.
+    //
+    // Legacy bare-identifier rows are deliberately NOT deleted here.
+    // Matching them would mean deleting by an unprefixed, caller-derived
+    // key, which is the escape itself; they lapse on their own instead.
+    // See lib/recruiter-tokens.ts.
     const token = randomBytes(24).toString("hex");
     await prisma.verificationToken.deleteMany({
-      where: { identifier: { in: recruiterIdentifiers(email) } },
+      where: { identifier: recruiterIdentifier(email) },
     });
     await prisma.verificationToken.create({
       data: {

@@ -1,49 +1,77 @@
 /**
- * Namespacing for recruiter verification tokens.
+ * Namespacing and address validation for recruiter verification tokens.
  *
  * `VerificationToken` is shared: PayRanker and Skilmatch are separate
  * deployments over one Neon database, and both write to this table.
- * PayRanker uses `reset:<address>` for password resets; Skilmatch's
- * recruiter links historically used the bare address.
+ * PayRanker stores password resets as `reset:<address>`; Skilmatch's
+ * recruiter links are `recruiter:<address>`.
  *
- * That made /api/recruiter/send-verification's cleanup
- * (`deleteMany where identifier = <address>`) safe only by accident — it
- * depended on a prefix convention held in a different repository. It is
- * not exploitable across the two flows today, but PayRanker's
- * /api/auth/send-verification already generates an email-verification
- * token and carries a TODO to persist it; stored under the bare address,
- * as is the obvious choice, an unauthenticated call to the Skilmatch
- * route would have silently deleted it.
+ * Two things keep one flow out of the other's rows, and both are
+ * necessary — the namespace alone is not enough:
  *
- * Recruiter tokens are now explicitly namespaced so the cleanup can
- * never reach another flow's rows.
+ *  1. Recruiter rows are written and deleted under the `recruiter:`
+ *     prefix only.
+ *  2. The address is validated to contain no `:` before it is ever
+ *     concatenated into an identifier.
+ *
+ * Without (2) the prefix is decoration. `/api/recruiter/send-verification`
+ * is unauthenticated and its only check was `workEmail.includes("@")`,
+ * which `reset:victim@example.com` satisfies. Interpolated into a
+ * delete-by-identifier, that address reached PayRanker's reset row and
+ * let any caller wipe any user's pending password-reset token. The same
+ * trick with a `recruiter:` prefix revoked another recruiter's live link.
+ *
+ * Prefixing a value into a namespaced key is string concatenation, and
+ * an unvalidated separator in the value escapes the namespace. Treat it
+ * the way you would any other injection.
  */
 const PREFIX = "recruiter:";
 
-/** Namespaced identifier to store against a recruiter token. */
+/**
+ * A deliberately narrow work-address check.
+ *
+ * Rejects `:` so no address can reach another flow's namespace, plus
+ * whitespace and a second `@`. Not RFC 5322 — it does not need to be,
+ * because every address here is also something a person has to receive
+ * mail at. Erring strict costs a rare exotic address a signup; erring
+ * loose cost us an unauthenticated delete primitive.
+ */
+export function isValidWorkEmail(raw: unknown): raw is string {
+  if (typeof raw !== "string") return false;
+  const addr = raw.toLowerCase().trim();
+  if (addr.length < 6 || addr.length > 254) return false;
+  return /^[^\s:@]+@[^\s:@]+\.[^\s:@]+$/.test(addr);
+}
+
+/**
+ * Namespaced identifier to store a recruiter token against.
+ *
+ * Throws rather than returning a bad key: a caller that skipped
+ * validation should fail loudly here, not write a row that a later
+ * delete can use to escape the namespace.
+ */
 export function recruiterIdentifier(email: string): string {
-  return `${PREFIX}${email.toLowerCase().trim()}`;
+  const addr = email.toLowerCase().trim();
+  if (!isValidWorkEmail(addr)) {
+    throw new Error("refusing to build an identifier from an invalid address");
+  }
+  return `${PREFIX}${addr}`;
 }
 
 /**
  * Recover the address from a stored identifier.
  *
- * Accepts the bare form too: links issued before this namespacing exist
- * in production and must keep working until they lapse, rather than
- * being invalidated under whoever is holding one.
+ * Accepts the bare form too: recruiter links issued before the
+ * namespacing exist in production and must keep working until they
+ * lapse rather than being invalidated under whoever holds one.
+ *
+ * Safe where the write path is not, because this is reached only after
+ * a lookup by the token's own unique value — the identifier is read out
+ * of our row, never taken from the caller.
  */
 export function addressFromIdentifier(identifier: string): string {
   const raw = identifier.startsWith(PREFIX)
     ? identifier.slice(PREFIX.length)
     : identifier;
   return raw.toLowerCase().trim();
-}
-
-/**
- * Every identifier shape a given recruiter's tokens may be stored under.
- * Used to revoke prior links without touching other flows' rows.
- */
-export function recruiterIdentifiers(email: string): string[] {
-  const addr = email.toLowerCase().trim();
-  return [`${PREFIX}${addr}`, addr];
 }

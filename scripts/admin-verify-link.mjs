@@ -72,10 +72,16 @@ if (wantsList) {
   process.exit(0);
 }
 
-if (!email || !email.includes("@")) {
+// Same narrow check as lib/recruiter-tokens.ts isValidWorkEmail. A `:`
+// in the address would escape the token namespace once concatenated
+// into an identifier and could revoke another flow's rows. Operator-run
+// or not, the address still comes from a keyboard.
+const VALID_WORK_EMAIL = /^[^\s:@]+@[^\s:@]+\.[^\s:@]+$/;
+if (!email || !VALID_WORK_EMAIL.test(email)) {
   console.error(
     "Usage: node scripts/admin-verify-link.mjs <email> [--hours=N]\n" +
-      "       node scripts/admin-verify-link.mjs --list"
+      "       node scripts/admin-verify-link.mjs --list\n" +
+      "\n<email> must be a plain address with no ':'."
   );
   process.exit(1);
 }
@@ -115,10 +121,12 @@ if (!row) {
 // handed out last week should stop working once a new one is issued.
 //
 // Identifiers are namespaced `recruiter:<address>` because
-// VerificationToken is shared with PayRanker over the same database;
-// both shapes are revoked because bare ones predate the namespacing.
-// Kept in step with lib/recruiter-tokens.ts by hand — this is a .mjs
-// script and cannot import the TypeScript helper.
+// VerificationToken is shared with PayRanker over the same database.
+// Both shapes are revoked here, unlike in the HTTP route: the address
+// has passed the no-`:` check above and was typed by an operator, so a
+// bare match cannot be steered onto another flow's rows. Kept in step
+// with lib/recruiter-tokens.ts by hand — this is a .mjs script and
+// cannot import the TypeScript helper.
 const RECRUITER_PREFIX = "recruiter:";
 const { count: revoked } = await prisma.verificationToken.deleteMany({
   where: { identifier: { in: [`${RECRUITER_PREFIX}${email}`, email] } },
