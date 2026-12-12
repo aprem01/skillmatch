@@ -82,24 +82,27 @@ export async function POST(req: Request) {
       });
     }
 
-    // One live token per address, plus a cooldown.
+    // One live token per address, rotated on each send, with a cooldown.
     //
     // This route is unauthenticated and the recipient is whatever the
-    // caller typed, so each call is a send to an address of their
-    // choosing. Before the Resend button worked it minted a token per
-    // click and piled them up; now that it delivers, unbounded calls
-    // would be an email-bombing primitive that burns our sending
-    // reputation along with the victim's inbox.
+    // caller typed, so each call sends to an address of their choosing.
+    // Before the Resend button worked it minted a token per click and
+    // piled them up; now that it delivers, unbounded calls would be an
+    // email-bombing primitive that burns our sending reputation along
+    // with the victim's inbox.
     //
-    // VerificationToken has no createdAt and no lastSentAt, so `expires`
-    // is used as a renewable lease and doubles as the last-sent marker
-    // (see the claim below). Reusing a still-valid token also makes
-    // resend idempotent: a recruiter who clicks twice gets the same
-    // link, not two live ones.
+    // The row has no createdAt or lastSentAt column, so `expires` is the
+    // only clock available. Two earlier attempts got this wrong:
+    // deriving a send time from `expires` without moving it throttled
+    // only the token's first minute, and then moving it on every send
+    // gave a single magic link an unbounded lifetime. Rotating avoids
+    // both — each send destroys the previous token and issues a fresh
+    // one, so every link dies 24h after its own issue and a leaked or
+    // forwarded link stops working at the next send.
     //
-    // Residual: the limit is per-address, not per-IP. Protecting the
-    // recipient's inbox is what matters here, and a per-IP limit needs a
-    // shared store this deployment does not have yet.
+    // Residual: the limit is per-address, not per-IP. The recipient's
+    // inbox is what needs protecting here, and per-IP would need a
+    // shared store this deployment does not have.
     const TOKEN_TTL_MS = 24 * 60 * 60 * 1000;
     const RESEND_COOLDOWN_MS = 60 * 1000;
     const now = Date.now();
@@ -110,22 +113,13 @@ export async function POST(req: Request) {
     });
 
     if (existing) {
-      // Claim the right to send, atomically.
-      //
-      // Deriving the last-send time from `expires` alone is not enough:
-      // `expires` does not move when a token is reused, so a cooldown
-      // measured against it only covers the first minute of the token's
-      // 24h life and every later call sends again unthrottled. Treating
-      // `expires` as a renewable lease fixes that — each send pushes it
-      // to now + TTL, so it doubles as the last-sent marker.
-      //
-      // The guard lives in the WHERE clause so the check and the update
-      // are one statement. Two concurrent requests cannot both see a
-      // stale `expires` and both send; exactly one row is updated.
+      // Claim the right to send by deleting the live token, but only if
+      // it was issued outside the cooldown. The guard is in the WHERE
+      // clause, so check and claim are one statement: of two concurrent
+      // requests exactly one deletes a row, and only that one sends.
       const cutoff = new Date(now + TOKEN_TTL_MS - RESEND_COOLDOWN_MS);
-      const claimed = await prisma.verificationToken.updateMany({
+      const claimed = await prisma.verificationToken.deleteMany({
         where: { token: existing.token, expires: { lt: cutoff } },
-        data: { expires: new Date(now + TOKEN_TTL_MS) },
       });
       if (claimed.count === 0) {
         // Report plain success. The caller asked us to send a link, and
@@ -136,24 +130,21 @@ export async function POST(req: Request) {
       }
       // Known interaction: a token from scripts/admin-verify-link.mjs
       // carries a longer TTL, so its `expires` sits past the cutoff and
-      // this route will decline to resend until it lapses. That fails
-      // closed, which is the right direction, and the admin path is only
-      // used while email is off — when the modal shows its no-provider
-      // copy and offers no Resend button at all.
+      // this route declines to resend until it lapses. That fails closed
+      // and protects the hand-issued link from being rotated out from
+      // under the person waiting on it.
     }
 
-    // Drop anything stale for this address so only one link is ever live.
+    // Drop anything already lapsed for this address.
     await prisma.verificationToken.deleteMany({
       where: { identifier: email, expires: { lte: new Date(now) } },
     });
 
-    const token = existing?.token ?? randomBytes(24).toString("hex");
+    const token = randomBytes(24).toString("hex");
     const expires = new Date(now + TOKEN_TTL_MS);
-    if (!existing) {
-      await prisma.verificationToken.create({
-        data: { identifier: email, token, expires },
-      });
-    }
+    await prisma.verificationToken.create({
+      data: { identifier: email, token, expires },
+    });
 
     const baseUrl =
       process.env.NEXT_PUBLIC_APP_URL ||
