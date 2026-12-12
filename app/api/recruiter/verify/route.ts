@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { addressFromIdentifier } from "@/lib/recruiter-tokens";
 
 export const dynamic = "force-dynamic";
 
@@ -42,7 +43,9 @@ export async function GET(req: Request) {
       );
     }
 
-    const email = row.identifier.toLowerCase().trim();
+    // Identifiers are namespaced `recruiter:<address>`; bare addresses
+    // predate that and must keep working until they lapse.
+    const email = addressFromIdentifier(row.identifier);
     await prisma.recruiterVerification.update({
       where: { workEmail: email },
       data: { status: "verified", verifiedAt: new Date() },

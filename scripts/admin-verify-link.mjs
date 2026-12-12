@@ -113,14 +113,21 @@ if (!row) {
 
 // One live token per address, same reasoning as the reset script: a link
 // handed out last week should stop working once a new one is issued.
+//
+// Identifiers are namespaced `recruiter:<address>` because
+// VerificationToken is shared with PayRanker over the same database;
+// both shapes are revoked because bare ones predate the namespacing.
+// Kept in step with lib/recruiter-tokens.ts by hand — this is a .mjs
+// script and cannot import the TypeScript helper.
+const RECRUITER_PREFIX = "recruiter:";
 const { count: revoked } = await prisma.verificationToken.deleteMany({
-  where: { identifier: email },
+  where: { identifier: { in: [`${RECRUITER_PREFIX}${email}`, email] } },
 });
 
 const token = crypto.randomBytes(32).toString("hex");
 const expires = new Date(Date.now() + hours * 3600_000);
 await prisma.verificationToken.create({
-  data: { identifier: email, token, expires },
+  data: { identifier: `${RECRUITER_PREFIX}${email}`, token, expires },
 });
 
 const link = `${BASE}/api/recruiter/verify?token=${encodeURIComponent(token)}`;

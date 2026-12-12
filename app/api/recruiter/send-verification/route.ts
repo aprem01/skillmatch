@@ -2,6 +2,10 @@ import { NextResponse } from "next/server";
 import { randomBytes } from "crypto";
 import { sendEmail, isEmailConfigured } from "@/lib/email";
 import { escapeHtml } from "@/lib/utils";
+import {
+  recruiterIdentifier,
+  recruiterIdentifiers,
+} from "@/lib/recruiter-tokens";
 import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
@@ -135,13 +139,18 @@ export async function POST(req: Request) {
     // fresh secret and leave exactly one live link: every link then dies
     // 24h after its own issue, and a leaked or forwarded one stops
     // working at the next send instead of outliving it.
+    //
+    // The identifier is namespaced (`recruiter:<address>`) so this
+    // cleanup can only ever reach rows this flow created. VerificationToken
+    // is shared with PayRanker over the same database — see
+    // lib/recruiter-tokens.ts for why a bare address was unsafe here.
     const token = randomBytes(24).toString("hex");
     await prisma.verificationToken.deleteMany({
-      where: { identifier: email },
+      where: { identifier: { in: recruiterIdentifiers(email) } },
     });
     await prisma.verificationToken.create({
       data: {
-        identifier: email,
+        identifier: recruiterIdentifier(email),
         token,
         expires: new Date(now + TOKEN_TTL_MS),
       },
