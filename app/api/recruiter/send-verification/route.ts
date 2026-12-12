@@ -92,13 +92,20 @@ export async function POST(req: Request) {
     // with the victim's inbox.
     //
     // The row has no createdAt or lastSentAt column, so `expires` is the
-    // only clock available. Two earlier attempts got this wrong:
+    // only clock available. Three earlier attempts got this wrong:
     // deriving a send time from `expires` without moving it throttled
-    // only the token's first minute, and then moving it on every send
-    // gave a single magic link an unbounded lifetime. Rotating avoids
-    // both — each send destroys the previous token and issues a fresh
-    // one, so every link dies 24h after its own issue and a leaked or
-    // forwarded link stops working at the next send.
+    // only the token's first minute; moving it on every send gave a
+    // single magic link an unbounded lifetime; and deleting then
+    // recreating left a window with no valid token and could strand the
+    // address with none at all if the insert failed. Swapping the token
+    // value and expiry together fixes all three — every link dies 24h
+    // after its own issue, a leaked or forwarded link stops working at
+    // the next send, and one usable link exists throughout.
+    //
+    // Accepted residual: a caller who knows an address applied can
+    // rotate its pending link once per cooldown. They cannot read the
+    // new token, and the same request mails a working link to that same
+    // address, so the applicant always has a live link in their inbox.
     //
     // Residual: the limit is per-address, not per-IP. The recipient's
     // inbox is what needs protecting here, and per-IP would need a
@@ -112,14 +119,21 @@ export async function POST(req: Request) {
       orderBy: { expires: "desc" },
     });
 
+    const newToken = randomBytes(24).toString("hex");
+    const newExpires = new Date(now + TOKEN_TTL_MS);
+
     if (existing) {
-      // Claim the right to send by deleting the live token, but only if
-      // it was issued outside the cooldown. The guard is in the WHERE
-      // clause, so check and claim are one statement: of two concurrent
-      // requests exactly one deletes a row, and only that one sends.
+      // Claim the send and rotate the secret in one statement.
+      //
+      // The guard sits in the WHERE clause, so of two concurrent
+      // requests exactly one row is updated and only that caller sends.
+      // Swapping rather than delete-then-create matters twice over: a
+      // usable token exists at every instant, and the address is never
+      // left with no live link if the insert or the send then fails.
       const cutoff = new Date(now + TOKEN_TTL_MS - RESEND_COOLDOWN_MS);
-      const claimed = await prisma.verificationToken.deleteMany({
+      const claimed = await prisma.verificationToken.updateMany({
         where: { token: existing.token, expires: { lt: cutoff } },
+        data: { token: newToken, expires: newExpires },
       });
       if (claimed.count === 0) {
         // Report plain success. The caller asked us to send a link, and
@@ -131,20 +145,21 @@ export async function POST(req: Request) {
       // Known interaction: a token from scripts/admin-verify-link.mjs
       // carries a longer TTL, so its `expires` sits past the cutoff and
       // this route declines to resend until it lapses. That fails closed
-      // and protects the hand-issued link from being rotated out from
-      // under the person waiting on it.
+      // and stops a hand-issued link being rotated out from under the
+      // person waiting on it.
+    } else {
+      await prisma.verificationToken.create({
+        data: { identifier: email, token: newToken, expires: newExpires },
+      });
     }
 
-    // Drop anything already lapsed for this address.
+    // Leave exactly one live link per address. Rows predating the
+    // rotation logic could otherwise sit here until their own expiry.
     await prisma.verificationToken.deleteMany({
-      where: { identifier: email, expires: { lte: new Date(now) } },
+      where: { identifier: email, token: { not: newToken } },
     });
 
-    const token = randomBytes(24).toString("hex");
-    const expires = new Date(now + TOKEN_TTL_MS);
-    await prisma.verificationToken.create({
-      data: { identifier: email, token, expires },
-    });
+    const token = newToken;
 
     const baseUrl =
       process.env.NEXT_PUBLIC_APP_URL ||
