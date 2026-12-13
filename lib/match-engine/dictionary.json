@@ -870,6 +870,23 @@
    "related": []
   },
   {
+   "id": "childcare",
+   "name": "Childcare",
+   "kind": "skill",
+   "aliases": [
+    "au pair",
+    "baby sitter",
+    "babysitter",
+    "babysitting",
+    "caring for children",
+    "child care",
+    "child care provider",
+    "childcare",
+    "nanny"
+   ],
+   "related": []
+  },
+  {
    "id": "claims-processing",
    "name": "Claims Processing",
    "kind": "skill",
