@@ -132,15 +132,16 @@ describe("queryCandidatesV2 (db stubbed)", () => {
     user: { anonymousHandle: handle, createdAt: day(1) },
   });
 
-  it("uses the job's verified tags when it has them", async () => {
+  it("keeps the employer's skills authoritative and adds verified tags only as preferred", async () => {
     const { db } = stubDb({
       jobRows: [{ skillId: "cash-handling", importance: "required", evidence: "Must handle cash", isRequired: true }],
       skillRows: [row("a", "Cash Handling (Retail)"), row("b", "Forklift Operation")],
     });
     const r = await queryCandidatesV2(db, { required: ["Forklift Operation"], optional: [], jobId: "job1" });
-    expect(r.tagSource).toBe("job");
-    expect(r.candidates.map((c) => c.handle)).toEqual(["a"]);
-    expect(r.candidates[0].matchedRequired).toEqual(["Cash Handling"]);
+    expect(r.tagSource).toBe("both");
+    // b has the employer's required skill; a only the AI-noticed, now-preferred one.
+    expect(r.candidates[0].handle).toBe("b");
+    expect(r.candidates[0].missingRequired).toEqual([]);
   });
 
   it("falls back to the employer's strings, maps rawInput too, and uses only eligible users", async () => {
@@ -161,5 +162,21 @@ describe("queryCandidatesV2 (db stubbed)", () => {
     expect(r.candidates).toEqual([]);
     expect($queryRaw).not.toHaveBeenCalled();
     expect(findMany).not.toHaveBeenCalled();
+  });
+});
+
+describe("mergeEmployerAndJobTags", () => {
+  it("keeps every employer skill with its importance and adds unlisted verified tags as preferred", async () => {
+    const { mergeEmployerAndJobTags } = await import("../v2");
+    const employer = { tags: [{ skillId: "forklift-operation", importance: "required" as const, evidence: "Forklift" }], labels: new Map([["forklift-operation", "Forklift"]]) };
+    const merged = mergeEmployerAndJobTags(employer, [
+      { skillId: "forklift-operation", importance: "preferred", evidence: "x" },
+      { skillId: "pallet-jack-operation", importance: "required", evidence: "pallet jack" },
+    ]);
+    expect(merged.tags).toEqual([
+      { skillId: "forklift-operation", importance: "required", evidence: "Forklift" },
+      { skillId: "pallet-jack-operation", importance: "preferred", evidence: "pallet jack" },
+    ]);
+    expect(merged.labels.get("forklift-operation")).toBe("Forklift");
   });
 });

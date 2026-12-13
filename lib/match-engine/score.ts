@@ -89,13 +89,40 @@ export interface ScoredTerm {
 }
 
 const TERMS = new WeakMap<FitResult, ScoredTerm[]>();
+const OPTS = new WeakMap<FitResult, ScoreOptions>();
+
+/** The options a result was scored with (so re-scoring stays consistent). */
+export function scoreOptionsOf(result: FitResult): ScoreOptions {
+  return OPTS.get(result) ?? {};
+}
 
 /** The per-tag breakdown behind a result produced by scoreFit in this process. */
 export function scoredTerms(result: FitResult): ScoredTerm[] | undefined {
   return TERMS.get(result);
 }
 
-export function fitFromTerms(terms: ScoredTerm[]): Pick<FitResult, "fit" | "tier"> & { licenseGaps: string[] } {
+/**
+ * Evidence prior: weight added to the denominator as if the job had
+ * unlisted requirements the person may not meet. 0 = pure coverage (spec
+ * §7 as written). Found on live data 2026-12-13: 4,039 jobs carry a single
+ * tag, so matching that one tag scored a "perfect" fit and pay then
+ * floated an Optometrist to the top of a cashier's results ("You have 1
+ * of 1 skill"). With a prior, one common skill (rarity weight ~0.5) can no
+ * longer make a job Strong, while a job covered on 3–4 skills still is.
+ * The services pass RECOMMENDED_EVIDENCE_PRIOR; its value is chosen on the
+ * gold set (scripts/match-eval), not guessed.
+ */
+export const RECOMMENDED_EVIDENCE_PRIOR = 0.5;
+
+export interface ScoreOptions {
+  evidencePrior?: number;
+}
+
+export function fitFromTerms(
+  terms: ScoredTerm[],
+  opts: ScoreOptions = {},
+): Pick<FitResult, "fit" | "tier"> & { licenseGaps: string[] } {
+  const prior = Math.max(0, opts.evidencePrior ?? 0);
   let num = 0;
   let den = 0;
   let requiredGaps = 0;
@@ -108,7 +135,7 @@ export function fitFromTerms(terms: ScoredTerm[]): Pick<FitResult, "fit" | "tier
       if (t.license) licenseGaps.push(t.skillId);
     }
   }
-  const fit = den > 0 ? Math.min(Math.max(num / den, 0), 1) : 0;
+  const fit = den > 0 ? Math.min(Math.max(num / (den + prior), 0), 1) : 0;
   return { fit, tier: tierFor(fit, licenseGaps.length, requiredGaps, terms.length), licenseGaps };
 }
 
@@ -124,6 +151,7 @@ export function scoreFit(
   tags: JobTag[],
   idx: ScoreIndex,
   weights?: RarityWeights,
+  opts: ScoreOptions = {},
 ): FitResult {
   const person = new Set(personSkillIds);
   const matched: MatchedSkill[] = [];
@@ -143,9 +171,10 @@ export function scoreFit(
     if (credit < 1) missing.push({ skillId: t.skillId, importance: t.importance, evidence: t.evidence ?? null });
   }
 
-  const { fit, tier, licenseGaps } = fitFromTerms(terms);
+  const { fit, tier, licenseGaps } = fitFromTerms(terms, opts);
   const result: FitResult = { fit, tier, matched, missing, licenseGaps };
   TERMS.set(result, terms);
+  OPTS.set(result, opts);
   return result;
 }
 
@@ -153,8 +182,10 @@ const TIER_RANK: Readonly<Record<Tier, number>> = { strong: 0, stretch: 1, hidde
 
 /**
  * PayRanker order: tier (strong first), then fit rounded to one decimal
- * (descending), then payMax descending with null last, then postedAt
- * descending. Hidden results are dropped. Returns a new array.
+ * (descending), then how many of the job's skills the person brings
+ * (descending — a job that uses four of your skills beats one that uses
+ * one), then payMax descending with null last, then postedAt descending.
+ * Hidden results are dropped. Returns a new array.
  */
 export function rankJobs<T extends { payMax: number | null; postedAt: Date }>(
   items: Array<{ job: T; result: FitResult }>,
@@ -166,6 +197,8 @@ export function rankJobs<T extends { payMax: number | null; postedAt: Date }>(
       if (tier !== 0) return tier;
       const fit = Math.round(b.result.fit * 10) - Math.round(a.result.fit * 10);
       if (fit !== 0) return fit;
+      const used = b.result.matched.length - a.result.matched.length;
+      if (used !== 0) return used;
       const pa = a.job.payMax;
       const pb = b.job.payMax;
       if (pa !== pb) {
@@ -243,7 +276,7 @@ export function upskillHints(
     const candidates = new Set(it.result.missing.map((m) => m.skillId));
     for (const id of candidates) {
       const lifted = terms.map((t) => (t.skillId === id ? { ...t, credit: 1 } : t));
-      if (fitFromTerms(lifted).tier !== "strong") continue;
+      if (fitFromTerms(lifted, scoreOptionsOf(it.result)).tier !== "strong") continue;
       const list = unlocked.get(id) ?? [];
       list.push(it.job.payMax);
       unlocked.set(id, list);

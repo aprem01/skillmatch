@@ -3,9 +3,17 @@
  * synced from PayRanker). Used by /api/employer/candidates when
  * MATCH_ENGINE=v2; the v1 ranker in that route is untouched otherwise.
  *
- * Job side: the job's own verified tags (JobSkill rows with skillId set) when
- * it has any; otherwise the employer's required/optional strings, mapped to
- * dictionary skills. Candidate side: every UserSkill normalizedTerm and
+ * Job side: the employer's own required/optional strings, mapped to
+ * dictionary skills — the employer wrote them, so they are authoritative and
+ * keep their required/optional split. The job's verified v2 tags (JobSkill
+ * rows with skillId set) are added only for skills the employer didn't
+ * list, and only as "preferred": the AI may notice a skill, but it never
+ * decides what an employer requires. (One live job had 16 employer skills
+ * and 1 verified tag; letting tags replace the list would have dropped 15.)
+ *
+ * No evidence prior here (unlike PayRanker's job search): employer lists
+ * are complete by construction, so "1 of 2 required" is a real near-miss a
+ * recruiter should see, not thin evidence. Candidate side: every UserSkill normalizedTerm and
  * rawInput, mapped the same way (so "Forklift Operation (Logistics)" meets
  * "Forklift Operation"). Rarity weights come from SkillStat; none → 1.
  */
@@ -231,8 +239,8 @@ export interface CandidatesV2Result {
   candidates: V2Candidate[];
   /** Employer skills the dictionary can't name yet, so they weren't used for matching. */
   notUsedForMatching: string[];
-  /** "job" = the job's verified tags; "employer-skills" = the strings sent in the request. */
-  tagSource: "job" | "employer-skills";
+  /** Where the job's skills came from: the employer's strings, verified tags, or both. */
+  tagSource: "job" | "employer-skills" | "both";
 }
 
 export async function queryCandidatesV2(
@@ -247,17 +255,30 @@ export async function queryCandidatesV2(
   }
 
   const jobTags = jobId ? await loadJobTags(db, jobId) : [];
-  const useJob = jobTags.length > 0;
-  const tagSet: JobTagSet = useJob ? { tags: jobTags, labels: new Map() } : fromStrings;
-  const notUsedForMatching = useJob ? [] : fromStrings.unmapped;
+  const tagSet = mergeEmployerAndJobTags(fromStrings, jobTags);
+  const notUsedForMatching = fromStrings.unmapped;
+  const hasEmployer = fromStrings.tags.length > 0;
+  const hasExtra = tagSet.tags.length > fromStrings.tags.length;
+  const tagSource = hasEmployer && hasExtra ? "both" : hasEmployer ? "employer-skills" : "job";
   if (tagSet.tags.length === 0) {
-    return { candidates: [], notUsedForMatching, tagSource: useJob ? "job" : "employer-skills" };
+    return { candidates: [], notUsedForMatching, tagSource };
   }
 
   const [weights, candidates] = await Promise.all([loadRarityWeights(db), loadEligibleCandidates(db)]);
   return {
     candidates: rankCandidatesV2({ ...tagSet, candidates, idx, weights }),
     notUsedForMatching,
-    tagSource: useJob ? "job" : "employer-skills",
+    tagSource,
   };
+}
+
+/** Employer strings win; verified tags fill in unlisted skills as preferred. */
+export function mergeEmployerAndJobTags(employer: JobTagSet, jobTags: JobTag[]): JobTagSet {
+  const listed = new Set(employer.tags.map((t) => t.skillId));
+  const extra = jobTags
+    .filter((t) => !listed.has(t.skillId))
+    .map((t) => ({ ...t, importance: "preferred" as const }));
+  const seen = new Set<string>();
+  const dedupedExtra = extra.filter((t) => (seen.has(t.skillId) ? false : (seen.add(t.skillId), true)));
+  return { tags: [...employer.tags, ...dedupedExtra], labels: employer.labels };
 }
