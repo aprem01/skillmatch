@@ -1,0 +1,740 @@
+[
+ {
+  "occupation": "home health aide",
+  "titles": [
+   "home health aide",
+   "hha",
+   "home health assistant"
+  ],
+  "skills": [
+   "personal-care",
+   "home-health-aide",
+   "mobility-assistance",
+   "vital-signs-monitoring",
+   "medication-management",
+   "meal-preparation",
+   "light-housekeeping",
+   "companionship"
+  ]
+ },
+ {
+  "occupation": "caregiver",
+  "titles": [
+   "caregiver",
+   "care giver",
+   "caregivers",
+   "care partner",
+   "companion caregiver"
+  ],
+  "skills": [
+   "personal-care",
+   "companionship",
+   "meal-preparation",
+   "light-housekeeping",
+   "mobility-assistance",
+   "medication-management",
+   "dementia-care",
+   "transportation-assistance"
+  ]
+ },
+ {
+  "occupation": "certified nursing assistant",
+  "titles": [
+   "cna",
+   "certified nursing assistant",
+   "nursing assistant",
+   "nurse aide",
+   "nursing aide",
+   "resident care assistant"
+  ],
+  "skills": [
+   "personal-care",
+   "vital-signs-monitoring",
+   "patient-transfer",
+   "infection-control",
+   "care-documentation",
+   "feeding-assistance"
+  ]
+ },
+ {
+  "occupation": "personal care aide",
+  "titles": [
+   "personal care aide",
+   "personal care assistant",
+   "pca",
+   "personal support worker"
+  ],
+  "skills": [
+   "personal-care",
+   "bathing-assistance",
+   "companionship",
+   "meal-preparation",
+   "light-housekeeping",
+   "mobility-assistance",
+   "medication-management",
+   "transportation-assistance"
+  ]
+ },
+ {
+  "occupation": "direct support professional",
+  "titles": [
+   "direct support professional",
+   "dsp",
+   "direct care worker",
+   "direct care staff",
+   "residential counselor"
+  ],
+  "skills": [
+   "developmental-disabilities-support",
+   "personal-care",
+   "behavioral-support",
+   "de-escalation",
+   "medication-management",
+   "care-documentation",
+   "incident-reporting",
+   "transportation-assistance"
+  ]
+ },
+ {
+  "occupation": "medical assistant",
+  "titles": [
+   "medical assistant",
+   "certified medical assistant",
+   "clinical assistant"
+  ],
+  "skills": [
+   "vital-signs-monitoring",
+   "phlebotomy",
+   "electronic-health-records",
+   "patient-intake",
+   "injection-administration",
+   "ekg",
+   "medical-terminology",
+   "appointment-scheduling"
+  ]
+ },
+ {
+  "occupation": "patient care technician",
+  "titles": [
+   "patient care technician",
+   "patient care tech",
+   "pct",
+   "patient care assistant"
+  ],
+  "skills": [
+   "vital-signs-monitoring",
+   "phlebotomy",
+   "ekg",
+   "personal-care",
+   "patient-transfer",
+   "infection-control",
+   "care-documentation"
+  ]
+ },
+ {
+  "occupation": "phlebotomist",
+  "titles": [
+   "phlebotomist",
+   "phlebotomy technician",
+   "phlebotomy tech"
+  ],
+  "skills": [
+   "phlebotomy",
+   "specimen-collection-and-handling",
+   "infection-control",
+   "medical-terminology",
+   "electronic-health-records"
+  ]
+ },
+ {
+  "occupation": "dietary aide",
+  "titles": [
+   "dietary aide",
+   "dietary assistant",
+   "dietary worker",
+   "nutrition aide"
+  ],
+  "skills": [
+   "meal-preparation",
+   "therapeutic-diets",
+   "food-portioning",
+   "meal-tray-service",
+   "food-safety",
+   "kitchen-sanitation",
+   "dishwashing"
+  ]
+ },
+ {
+  "occupation": "medical receptionist",
+  "titles": [
+   "medical receptionist",
+   "medical front desk",
+   "patient service representative",
+   "patient services representative",
+   "patient access representative"
+  ],
+  "skills": [
+   "appointment-scheduling",
+   "patient-check-in",
+   "insurance-verification",
+   "electronic-health-records",
+   "medical-terminology",
+   "phone-handling",
+   "medical-billing",
+   "hipaa-compliance",
+   "customer-service"
+  ]
+ },
+ {
+  "occupation": "warehouse associate",
+  "titles": [
+   "warehouse associate",
+   "warehouse worker",
+   "warehouse team member",
+   "warehouse clerk",
+   "warehouse helper",
+   "picker packer",
+   "order picker",
+   "fulfillment associate"
+  ],
+  "skills": [
+   "warehouse",
+   "order-picking-and-packing",
+   "rf-scanner-operation",
+   "pallet-jack-operation",
+   "shipping-and-receiving",
+   "material-handling",
+   "inventory-management",
+   "forklift-operation",
+   "osha-compliance"
+  ]
+ },
+ {
+  "occupation": "forklift operator",
+  "titles": [
+   "forklift operator",
+   "forklift driver",
+   "reach truck operator",
+   "lift truck operator"
+  ],
+  "skills": [
+   "forklift-operation",
+   "pallet-jack-operation",
+   "shipping-and-receiving",
+   "material-handling",
+   "inventory-management",
+   "osha-compliance"
+  ]
+ },
+ {
+  "occupation": "delivery driver",
+  "titles": [
+   "delivery driver",
+   "courier driver",
+   "route driver",
+   "van driver",
+   "delivery associate"
+  ],
+  "skills": [
+   "driving",
+   "route-planning",
+   "gps-navigation",
+   "package-handling",
+   "load-securing",
+   "customer-service"
+  ]
+ },
+ {
+  "occupation": "cdl driver",
+  "titles": [
+   "cdl driver",
+   "truck driver",
+   "class a driver",
+   "class b driver",
+   "otr driver",
+   "regional driver",
+   "tractor trailer driver"
+  ],
+  "skills": [
+   "dot-compliance",
+   "pre-trip-inspection",
+   "hours-of-service-logs",
+   "load-securing",
+   "route-planning"
+  ]
+ },
+ {
+  "occupation": "package handler",
+  "titles": [
+   "package handler",
+   "parcel handler",
+   "sorter",
+   "loader",
+   "unloader"
+  ],
+  "skills": [
+   "package-handling",
+   "material-handling",
+   "loading-and-unloading",
+   "conveyor-operation",
+   "rf-scanner-operation",
+   "warehouse",
+   "osha-compliance"
+  ]
+ },
+ {
+  "occupation": "material handler",
+  "titles": [
+   "material handler",
+   "materials handler",
+   "material handling associate"
+  ],
+  "skills": [
+   "material-handling",
+   "forklift-operation",
+   "pallet-jack-operation",
+   "loading-and-unloading",
+   "shipping-and-receiving",
+   "inventory-management",
+   "rf-scanner-operation"
+  ]
+ },
+ {
+  "occupation": "shipping receiving",
+  "titles": [
+   "shipping clerk",
+   "receiving clerk",
+   "shipping and receiving",
+   "shipper receiver",
+   "receiving associate"
+  ],
+  "skills": [
+   "shipping-and-receiving",
+   "shipping-documentation",
+   "inventory-management",
+   "data-entry",
+   "forklift-operation",
+   "pallet-jack-operation",
+   "rf-scanner-operation",
+   "order-picking-and-packing",
+   "loading-and-unloading"
+  ]
+ },
+ {
+  "occupation": "retail sales associate",
+  "titles": [
+   "retail sales associate",
+   "sales associate",
+   "retail associate",
+   "store associate",
+   "seasonal associate",
+   "retail team member"
+  ],
+  "skills": [
+   "retail-sales",
+   "customer-service",
+   "point-of-sale",
+   "cash-handling",
+   "product-knowledge",
+   "upselling",
+   "visual-merchandising",
+   "shelf-stocking"
+  ]
+ },
+ {
+  "occupation": "cashier",
+  "titles": [
+   "cashier",
+   "front end associate"
+  ],
+  "skills": [
+   "cash-handling",
+   "point-of-sale",
+   "customer-service",
+   "returns-and-exchanges",
+   "shelf-stocking"
+  ]
+ },
+ {
+  "occupation": "stock associate",
+  "titles": [
+   "stock associate",
+   "stocker",
+   "stock clerk",
+   "overnight stocker",
+   "inventory associate",
+   "replenishment associate"
+  ],
+  "skills": [
+   "shelf-stocking",
+   "inventory-management",
+   "planogram-compliance",
+   "loading-and-unloading",
+   "pallet-jack-operation",
+   "rf-scanner-operation",
+   "customer-service"
+  ]
+ },
+ {
+  "occupation": "store manager",
+  "titles": [
+   "store manager",
+   "assistant store manager",
+   "retail store manager"
+  ],
+  "skills": [
+   "retail-operations",
+   "staff-supervision",
+   "team-leadership",
+   "staff-training",
+   "scheduling",
+   "inventory-management",
+   "loss-prevention",
+   "customer-service",
+   "visual-merchandising"
+  ]
+ },
+ {
+  "occupation": "merchandiser",
+  "titles": [
+   "merchandiser",
+   "retail merchandiser",
+   "merchandising associate"
+  ],
+  "skills": [
+   "visual-merchandising",
+   "planogram-compliance",
+   "shelf-stocking",
+   "inventory-management",
+   "route-planning"
+  ]
+ },
+ {
+  "occupation": "line cook",
+  "titles": [
+   "line cook",
+   "cook",
+   "short order cook",
+   "grill cook",
+   "kitchen cook"
+  ],
+  "skills": [
+   "line-cooking",
+   "knife-skills",
+   "meal-preparation",
+   "food-safety",
+   "commercial-kitchen-equipment",
+   "recipe-adherence",
+   "plating-and-presentation"
+  ]
+ },
+ {
+  "occupation": "prep cook",
+  "titles": [
+   "prep cook",
+   "kitchen prep",
+   "food prep"
+  ],
+  "skills": [
+   "prep-cooking",
+   "knife-skills",
+   "meal-preparation",
+   "food-safety",
+   "recipe-adherence",
+   "batch-cooking",
+   "kitchen-sanitation"
+  ]
+ },
+ {
+  "occupation": "server restaurant",
+  "titles": [
+   "restaurant server",
+   "waiter",
+   "waitress",
+   "food server",
+   "banquet server",
+   "busser",
+   "food runner"
+  ],
+  "skills": [
+   "table-service",
+   "order-taking",
+   "menu-knowledge",
+   "customer-service",
+   "point-of-sale",
+   "cash-handling",
+   "upselling",
+   "beverage-knowledge"
+  ]
+ },
+ {
+  "occupation": "dishwasher",
+  "titles": [
+   "dishwasher",
+   "dish washer",
+   "steward",
+   "utility worker kitchen"
+  ],
+  "skills": [
+   "dishwashing",
+   "kitchen-sanitation",
+   "commercial-kitchen-equipment",
+   "food-safety"
+  ]
+ },
+ {
+  "occupation": "barista",
+  "titles": [
+   "barista",
+   "coffee barista"
+  ],
+  "skills": [
+   "espresso-drink-preparation",
+   "customer-service",
+   "cash-handling",
+   "point-of-sale",
+   "order-taking",
+   "food-safety",
+   "beverage-knowledge"
+  ]
+ },
+ {
+  "occupation": "food service worker",
+  "titles": [
+   "food service worker",
+   "food service associate",
+   "cafeteria worker",
+   "food service aide",
+   "kitchen helper",
+   "crew member",
+   "crewmember"
+  ],
+  "skills": [
+   "meal-preparation",
+   "food-portioning",
+   "food-safety",
+   "kitchen-sanitation",
+   "dishwashing",
+   "customer-service",
+   "cash-handling"
+  ]
+ },
+ {
+  "occupation": "customer service representative",
+  "titles": [
+   "customer service representative",
+   "customer service rep",
+   "customer service associate",
+   "customer care representative"
+  ],
+  "skills": [
+   "customer-service",
+   "phone-handling",
+   "data-entry",
+   "crm-software",
+   "conflict-resolution",
+   "problem-solving",
+   "typing",
+   "active-listening"
+  ]
+ },
+ {
+  "occupation": "administrative assistant",
+  "titles": [
+   "administrative assistant",
+   "admin assistant",
+   "office assistant",
+   "office administrator",
+   "administrative coordinator",
+   "executive assistant"
+  ],
+  "skills": [
+   "calendar-management",
+   "meeting-coordination",
+   "travel-coordination",
+   "data-entry",
+   "microsoft-office",
+   "excel",
+   "phone-handling",
+   "filing-and-records-management",
+   "written-communication",
+   "typing"
+  ]
+ },
+ {
+  "occupation": "data entry clerk",
+  "titles": [
+   "data entry clerk",
+   "data entry specialist",
+   "data entry operator",
+   "data entry"
+  ],
+  "skills": [
+   "data-entry",
+   "typing",
+   "10-key-data-entry",
+   "data-verification",
+   "excel",
+   "microsoft-office",
+   "filing-and-records-management",
+   "confidentiality"
+  ]
+ },
+ {
+  "occupation": "receptionist",
+  "titles": [
+   "receptionist",
+   "front desk associate",
+   "front desk agent",
+   "front desk coordinator"
+  ],
+  "skills": [
+   "front-desk-operations",
+   "phone-handling",
+   "appointment-scheduling",
+   "customer-service",
+   "calendar-management",
+   "microsoft-office",
+   "data-entry",
+   "filing-and-records-management"
+  ]
+ },
+ {
+  "occupation": "call center",
+  "titles": [
+   "call center representative",
+   "call center agent",
+   "contact center agent",
+   "call center associate",
+   "phone representative"
+  ],
+  "skills": [
+   "call-center-operations",
+   "phone-handling",
+   "customer-service",
+   "crm-software",
+   "data-entry",
+   "typing",
+   "conflict-resolution",
+   "active-listening"
+  ]
+ },
+ {
+  "occupation": "maintenance technician",
+  "titles": [
+   "maintenance technician",
+   "maintenance tech",
+   "maintenance mechanic",
+   "building maintenance technician",
+   "facilities technician",
+   "maintenance worker"
+  ],
+  "skills": [
+   "preventive-maintenance",
+   "building-maintenance",
+   "electrical-troubleshooting",
+   "plumbing",
+   "hvac-repair",
+   "work-order-management",
+   "hand-tool-operation",
+   "basic-carpentry",
+   "drywall-repair"
+  ]
+ },
+ {
+  "occupation": "janitor custodian",
+  "titles": [
+   "janitor",
+   "custodian",
+   "custodial worker",
+   "cleaner",
+   "porter",
+   "environmental services"
+  ],
+  "skills": [
+   "janitorial-cleaning",
+   "cleaning-and-sanitizing",
+   "floor-care",
+   "waste-removal",
+   "chemical-safety",
+   "snow-removal",
+   "building-maintenance"
+  ]
+ },
+ {
+  "occupation": "security guard",
+  "titles": [
+   "security guard",
+   "security officer",
+   "unarmed security",
+   "armed security",
+   "security agent"
+  ],
+  "skills": [
+   "security-patrol",
+   "access-control",
+   "cctv-monitoring",
+   "incident-reporting",
+   "de-escalation",
+   "emergency-response"
+  ]
+ },
+ {
+  "occupation": "housekeeper",
+  "titles": [
+   "housekeeper",
+   "room attendant",
+   "housekeeping attendant",
+   "housekeeping aide",
+   "evs technician"
+  ],
+  "skills": [
+   "room-cleaning",
+   "cleaning-and-sanitizing",
+   "laundry",
+   "light-housekeeping",
+   "floor-care",
+   "chemical-safety"
+  ]
+ },
+ {
+  "occupation": "landscaper",
+  "titles": [
+   "landscaper",
+   "landscape laborer",
+   "groundskeeper",
+   "lawn care technician",
+   "landscape technician"
+  ],
+  "skills": [
+   "lawn-care",
+   "landscaping",
+   "landscaping-equipment-operation",
+   "irrigation-systems",
+   "tree-and-shrub-trimming",
+   "snow-removal"
+  ]
+ },
+ {
+  "occupation": "field sales representative",
+  "titles": [
+   "lead generator",
+   "lead generators",
+   "solar sales advisor",
+   "solar sales associate",
+   "solar energy advisor",
+   "solar energy consultant",
+   "solar advisor",
+   "home energy advisor",
+   "home energy specialist",
+   "door to door sales"
+  ],
+  "skills": [
+   "lead-generation",
+   "outside-sales",
+   "sales-prospecting",
+   "cold-calling",
+   "customer-service"
+  ]
+ }
+]

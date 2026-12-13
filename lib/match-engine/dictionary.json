@@ -1,0 +1,5292 @@
+{
+ "version": 1,
+ "skills": [
+  {
+   "id": "10-key-data-entry",
+   "name": "10-Key Data Entry",
+   "kind": "skill",
+   "aliases": [
+    "10 key",
+    "10 key data entry",
+    "10 key typing",
+    "ten key",
+    "ten key data entry"
+   ],
+   "related": [
+    {
+     "id": "data-entry",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "access-control",
+   "name": "Access Control",
+   "kind": "skill",
+   "aliases": [
+    "access control",
+    "badge checks",
+    "checking ids",
+    "entry control",
+    "id checks",
+    "visitor screening"
+   ],
+   "related": []
+  },
+  {
+   "id": "active-directory",
+   "name": "Active Directory",
+   "kind": "skill",
+   "aliases": [
+    "active directory",
+    "active directory management"
+   ],
+   "related": []
+  },
+  {
+   "id": "active-listening",
+   "name": "Active Listening",
+   "kind": "skill",
+   "aliases": [
+    "active listening"
+   ],
+   "related": []
+  },
+  {
+   "id": "angular",
+   "name": "Angular",
+   "kind": "skill",
+   "aliases": [
+    "angular",
+    "angularjs"
+   ],
+   "related": []
+  },
+  {
+   "id": "animal-care",
+   "name": "Animal Care",
+   "kind": "skill",
+   "aliases": [
+    "animal care",
+    "animal care knowledge"
+   ],
+   "related": []
+  },
+  {
+   "id": "appointment-scheduling",
+   "name": "Appointment Scheduling",
+   "kind": "skill",
+   "aliases": [
+    "appointment scheduling",
+    "booking appointments",
+    "patient scheduling",
+    "scheduling appointments"
+   ],
+   "related": [
+    {
+     "id": "calendar-management",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "arabic",
+   "name": "Arabic",
+   "kind": "skill",
+   "aliases": [
+    "arabic",
+    "arabic fluency",
+    "arabic language",
+    "arabic speaker",
+    "arabic speaking",
+    "bilingual arabic",
+    "fluent in arabic"
+   ],
+   "related": []
+  },
+  {
+   "id": "ase-certification",
+   "name": "ASE Certification",
+   "kind": "license",
+   "aliases": [
+    "ase certificate",
+    "ase certification",
+    "ase certifications",
+    "ase certified"
+   ],
+   "related": []
+  },
+  {
+   "id": "automotive-service-writing",
+   "name": "Automotive Service Writing",
+   "kind": "skill",
+   "aliases": [
+    "automotive service writing",
+    "service advisor",
+    "service writer",
+    "service writing"
+   ],
+   "related": []
+  },
+  {
+   "id": "backend-development",
+   "name": "Backend Development",
+   "kind": "skill",
+   "aliases": [
+    "back end development",
+    "backend development"
+   ],
+   "related": [
+    {
+     "id": "full-stack-development",
+     "credit": 0.8
+    }
+   ]
+  },
+  {
+   "id": "backup-and-disaster-recovery",
+   "name": "Backup and Disaster Recovery",
+   "kind": "skill",
+   "aliases": [
+    "backup & disaster recovery",
+    "backup & disaster recovery planning",
+    "backup and disaster recovery",
+    "disaster recovery planning"
+   ],
+   "related": []
+  },
+  {
+   "id": "banquet-service",
+   "name": "Banquet Service",
+   "kind": "skill",
+   "aliases": [
+    "banquet service",
+    "banquet service management"
+   ],
+   "related": [
+    {
+     "id": "table-service",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "banquet-setup",
+   "name": "Banquet Setup",
+   "kind": "skill",
+   "aliases": [
+    "banquet setup",
+    "banquet setup and breakdown"
+   ],
+   "related": []
+  },
+  {
+   "id": "bar-inventory-management",
+   "name": "Bar Inventory Management",
+   "kind": "skill",
+   "aliases": [
+    "bar inventory and cost control",
+    "bar inventory management"
+   ],
+   "related": []
+  },
+  {
+   "id": "barista-training",
+   "name": "Barista Training",
+   "kind": "skill",
+   "aliases": [
+    "barista training",
+    "barista training coaching"
+   ],
+   "related": []
+  },
+  {
+   "id": "basic-carpentry",
+   "name": "Basic Carpentry",
+   "kind": "skill",
+   "aliases": [
+    "basic carpentry",
+    "carpentry",
+    "general carpentry",
+    "rough carpentry"
+   ],
+   "related": []
+  },
+  {
+   "id": "basset-certification",
+   "name": "BASSET Certification",
+   "kind": "license",
+   "aliases": [
+    "basset",
+    "basset card",
+    "basset certification",
+    "basset certified",
+    "illinois basset"
+   ],
+   "related": []
+  },
+  {
+   "id": "batch-cooking",
+   "name": "Batch Cooking",
+   "kind": "skill",
+   "aliases": [
+    "batch cooking",
+    "high volume batch cooking",
+    "large batch cooking"
+   ],
+   "related": []
+  },
+  {
+   "id": "bathing-assistance",
+   "name": "Bathing Assistance",
+   "kind": "skill",
+   "aliases": [
+    "bathing assistance",
+    "dressing assistance",
+    "grooming assistance",
+    "hygiene assistance",
+    "personal hygiene",
+    "toileting assistance"
+   ],
+   "related": [
+    {
+     "id": "personal-care",
+     "credit": 0.8
+    }
+   ]
+  },
+  {
+   "id": "behavioral-intervention",
+   "name": "Behavioral Intervention",
+   "kind": "skill",
+   "aliases": [
+    "behavioral intervention",
+    "behavioral intervention techniques"
+   ],
+   "related": [
+    {
+     "id": "behavioral-support",
+     "credit": 0.8
+    }
+   ]
+  },
+  {
+   "id": "behavioral-redirection",
+   "name": "Behavioral Redirection",
+   "kind": "skill",
+   "aliases": [
+    "behavioral redirection",
+    "behavioral redirection techniques"
+   ],
+   "related": [
+    {
+     "id": "behavioral-support",
+     "credit": 0.8
+    }
+   ]
+  },
+  {
+   "id": "behavioral-support",
+   "name": "Behavioral Support",
+   "kind": "skill",
+   "aliases": [
+    "behavioral support",
+    "behavioral support techniques"
+   ],
+   "related": [
+    {
+     "id": "behavioral-intervention",
+     "credit": 0.8
+    },
+    {
+     "id": "behavioral-redirection",
+     "credit": 0.8
+    }
+   ]
+  },
+  {
+   "id": "bengali",
+   "name": "Bengali",
+   "kind": "skill",
+   "aliases": [
+    "bengali",
+    "bengali fluency",
+    "bengali language",
+    "bengali speaker",
+    "bengali speaking",
+    "bilingual bengali",
+    "fluent in bengali"
+   ],
+   "related": []
+  },
+  {
+   "id": "beverage-knowledge",
+   "name": "Beverage Knowledge",
+   "kind": "skill",
+   "aliases": [
+    "beverage knowledge",
+    "spirits and beverage knowledge"
+   ],
+   "related": []
+  },
+  {
+   "id": "bilingual-chinese",
+   "name": "Chinese",
+   "kind": "skill",
+   "aliases": [
+    "bilingual chinese",
+    "chinese",
+    "chinese fluency",
+    "chinese language",
+    "chinese mandarin",
+    "chinese speaker",
+    "chinese speaking",
+    "fluent in chinese"
+   ],
+   "related": []
+  },
+  {
+   "id": "bilingual-english",
+   "name": "English",
+   "kind": "skill",
+   "aliases": [
+    "bilingual english",
+    "english",
+    "english fluency",
+    "english language",
+    "english speaker",
+    "english speaking",
+    "fluent in english"
+   ],
+   "related": []
+  },
+  {
+   "id": "bilingual-french",
+   "name": "French",
+   "kind": "skill",
+   "aliases": [
+    "bilingual french",
+    "fluent in french",
+    "french",
+    "french fluency",
+    "french language",
+    "french speaker",
+    "french speaking"
+   ],
+   "related": []
+  },
+  {
+   "id": "bilingual-german",
+   "name": "German",
+   "kind": "skill",
+   "aliases": [
+    "bilingual german",
+    "fluent in german",
+    "german",
+    "german fluency",
+    "german language",
+    "german speaker",
+    "german speaking"
+   ],
+   "related": []
+  },
+  {
+   "id": "bilingual-haitian-creole",
+   "name": "Haitian Creole",
+   "kind": "skill",
+   "aliases": [
+    "bilingual haitian creole",
+    "fluent in haitian creole",
+    "haitian creole",
+    "haitian creole fluency",
+    "haitian creole language",
+    "haitian creole speaker",
+    "haitian creole speaking"
+   ],
+   "related": []
+  },
+  {
+   "id": "bilingual-hindi",
+   "name": "Hindi",
+   "kind": "skill",
+   "aliases": [
+    "bilingual hindi",
+    "fluent in hindi",
+    "hindi",
+    "hindi fluency",
+    "hindi language",
+    "hindi speaker",
+    "hindi speaking"
+   ],
+   "related": []
+  },
+  {
+   "id": "bilingual-italian",
+   "name": "Italian",
+   "kind": "skill",
+   "aliases": [
+    "bilingual italian",
+    "fluent in italian",
+    "italian",
+    "italian fluency",
+    "italian language",
+    "italian speaker",
+    "italian speaking"
+   ],
+   "related": []
+  },
+  {
+   "id": "bilingual-korean",
+   "name": "Korean",
+   "kind": "skill",
+   "aliases": [
+    "bilingual korean",
+    "fluent in korean",
+    "korean",
+    "korean fluency",
+    "korean language",
+    "korean speaker",
+    "korean speaking"
+   ],
+   "related": []
+  },
+  {
+   "id": "bilingual-mandarin",
+   "name": "Mandarin",
+   "kind": "skill",
+   "aliases": [
+    "bilingual mandarin",
+    "fluent in mandarin",
+    "mandarin",
+    "mandarin fluency",
+    "mandarin language",
+    "mandarin speaker",
+    "mandarin speaking"
+   ],
+   "related": []
+  },
+  {
+   "id": "bilingual-polish",
+   "name": "Polish",
+   "kind": "skill",
+   "aliases": [
+    "bilingual polish",
+    "fluent in polish",
+    "polish",
+    "polish fluency",
+    "polish language",
+    "polish speaker",
+    "polish speaking"
+   ],
+   "related": []
+  },
+  {
+   "id": "bilingual-portuguese",
+   "name": "Portuguese",
+   "kind": "skill",
+   "aliases": [
+    "bilingual portuguese",
+    "fluent in portuguese",
+    "portuguese",
+    "portuguese fluency",
+    "portuguese language",
+    "portuguese speaker",
+    "portuguese speaking"
+   ],
+   "related": []
+  },
+  {
+   "id": "bilingual-russian",
+   "name": "Russian",
+   "kind": "skill",
+   "aliases": [
+    "bilingual russian",
+    "fluent in russian",
+    "russian",
+    "russian fluency",
+    "russian language",
+    "russian speaker",
+    "russian speaking"
+   ],
+   "related": []
+  },
+  {
+   "id": "bilingual-somali",
+   "name": "Somali",
+   "kind": "skill",
+   "aliases": [
+    "bilingual somali",
+    "fluent in somali",
+    "somali",
+    "somali fluency",
+    "somali language",
+    "somali speaker",
+    "somali speaking"
+   ],
+   "related": []
+  },
+  {
+   "id": "bilingual-tagalog",
+   "name": "Tagalog",
+   "kind": "skill",
+   "aliases": [
+    "bilingual tagalog",
+    "fluent in tagalog",
+    "tagalog",
+    "tagalog fluency",
+    "tagalog language",
+    "tagalog speaker",
+    "tagalog speaking"
+   ],
+   "related": []
+  },
+  {
+   "id": "bilingual-urdu",
+   "name": "Urdu",
+   "kind": "skill",
+   "aliases": [
+    "bilingual urdu",
+    "fluent in urdu",
+    "urdu",
+    "urdu fluency",
+    "urdu language",
+    "urdu speaker",
+    "urdu speaking"
+   ],
+   "related": []
+  },
+  {
+   "id": "bilingual-vietnamese",
+   "name": "Vietnamese",
+   "kind": "skill",
+   "aliases": [
+    "bilingual vietnamese",
+    "fluent in vietnamese",
+    "vietnamese",
+    "vietnamese fluency",
+    "vietnamese language",
+    "vietnamese speaker",
+    "vietnamese speaking"
+   ],
+   "related": []
+  },
+  {
+   "id": "bls-certification",
+   "name": "BLS Certification",
+   "kind": "license",
+   "aliases": [
+    "basic life support",
+    "basic life support certification",
+    "bls",
+    "bls certification",
+    "bls certified",
+    "bls for healthcare providers"
+   ],
+   "related": []
+  },
+  {
+   "id": "blueprint-reading",
+   "name": "Blueprint Reading",
+   "kind": "skill",
+   "aliases": [
+    "blueprint and drawing reading",
+    "blueprint and fabrication drawing reading",
+    "blueprint and structural drawing reading",
+    "blueprint reading",
+    "blueprints reading",
+    "reading blueprints",
+    "structural blueprint reading"
+   ],
+   "related": []
+  },
+  {
+   "id": "bookkeeping",
+   "name": "Bookkeeping",
+   "kind": "skill",
+   "aliases": [
+    "bookkeeping"
+   ],
+   "related": []
+  },
+  {
+   "id": "brake-repair",
+   "name": "Brake Repair",
+   "kind": "skill",
+   "aliases": [
+    "brake repair",
+    "brake service",
+    "brake systems repair"
+   ],
+   "related": []
+  },
+  {
+   "id": "building-automation",
+   "name": "Building Automation",
+   "kind": "skill",
+   "aliases": [
+    "building automation",
+    "building automation controls",
+    "building automation systems"
+   ],
+   "related": []
+  },
+  {
+   "id": "building-maintenance",
+   "name": "Building Maintenance",
+   "kind": "skill",
+   "aliases": [
+    "building maintenance",
+    "facilities maintenance",
+    "facility maintenance",
+    "general maintenance",
+    "maintenance and repair",
+    "property maintenance"
+   ],
+   "related": [
+    {
+     "id": "handyman-services",
+     "credit": 0.8
+    },
+    {
+     "id": "preventive-maintenance",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "cabinet-hardware-installation",
+   "name": "Cabinet Hardware Installation",
+   "kind": "skill",
+   "aliases": [
+    "cabinet hardware installation",
+    "cabinet hardware replacement"
+   ],
+   "related": []
+  },
+  {
+   "id": "calendar-management",
+   "name": "Calendar Management",
+   "kind": "skill",
+   "aliases": [
+    "calendar management",
+    "executive calendar management"
+   ],
+   "related": [
+    {
+     "id": "appointment-scheduling",
+     "credit": 0.7
+    },
+    {
+     "id": "meeting-coordination",
+     "credit": 0.7
+    },
+    {
+     "id": "schedule-management",
+     "credit": 0.9
+    },
+    {
+     "id": "scheduling-management",
+     "credit": 0.9
+    }
+   ]
+  },
+  {
+   "id": "call-center-operations",
+   "name": "Call Center Operations",
+   "kind": "skill",
+   "aliases": [
+    "call center",
+    "call center experience",
+    "call center operations",
+    "call centre",
+    "contact center",
+    "inbound calls",
+    "outbound calls"
+   ],
+   "related": [
+    {
+     "id": "customer-service",
+     "credit": 0.7
+    },
+    {
+     "id": "phone-handling",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "care-documentation",
+   "name": "Care Documentation",
+   "kind": "skill",
+   "aliases": [
+    "care documentation",
+    "care documentation and reporting",
+    "care plan documentation",
+    "charting",
+    "documentation and care logging",
+    "emr charting",
+    "progress notes"
+   ],
+   "related": [
+    {
+     "id": "medical-charting",
+     "credit": 0.8
+    }
+   ]
+  },
+  {
+   "id": "cargo-inspection",
+   "name": "Cargo Inspection",
+   "kind": "skill",
+   "aliases": [
+    "cargo inspection",
+    "cargo inspection procedures"
+   ],
+   "related": []
+  },
+  {
+   "id": "cash-handling",
+   "name": "Cash Handling",
+   "kind": "skill",
+   "aliases": [
+    "balancing cash drawer",
+    "cash drawer balancing",
+    "cash drawer reconciliation",
+    "cash handling",
+    "cashier",
+    "cashiering",
+    "counting money",
+    "handling cash",
+    "making change"
+   ],
+   "related": [
+    {
+     "id": "point-of-sale",
+     "credit": 0.6
+    }
+   ]
+  },
+  {
+   "id": "catheter-care",
+   "name": "Catheter Care",
+   "kind": "skill",
+   "aliases": [
+    "catheter care",
+    "catheter care observation"
+   ],
+   "related": []
+  },
+  {
+   "id": "caulking-and-sealing",
+   "name": "Caulking and Sealing",
+   "kind": "skill",
+   "aliases": [
+    "bathroom caulk removal and reapplication",
+    "caulking",
+    "caulking and sealing"
+   ],
+   "related": []
+  },
+  {
+   "id": "cctv-monitoring",
+   "name": "CCTV Monitoring",
+   "kind": "skill",
+   "aliases": [
+    "camera monitoring",
+    "cctv",
+    "cctv monitoring",
+    "security camera monitoring",
+    "surveillance monitoring",
+    "video surveillance"
+   ],
+   "related": []
+  },
+  {
+   "id": "cdl-class-a",
+   "name": "CDL Class A",
+   "kind": "license",
+   "aliases": [
+    "cdl a",
+    "cdl class a",
+    "cdl class a license",
+    "class a cdl",
+    "class a cdl license",
+    "class a commercial driver's license",
+    "class a commercial drivers license"
+   ],
+   "related": [],
+   "implies": [
+    "commercial-drivers-license",
+    "valid-drivers-license"
+   ]
+  },
+  {
+   "id": "cdl-class-b",
+   "name": "CDL Class B",
+   "kind": "license",
+   "aliases": [
+    "cdl b",
+    "cdl class b",
+    "cdl class b license",
+    "class b cdl",
+    "class b cdl license",
+    "class b commercial driver's license",
+    "class b commercial drivers license"
+   ],
+   "related": [],
+   "implies": [
+    "commercial-drivers-license",
+    "valid-drivers-license"
+   ]
+  },
+  {
+   "id": "certified-nursing-assistant",
+   "name": "Certified Nursing Assistant (CNA)",
+   "kind": "license",
+   "aliases": [
+    "certified nurse aide",
+    "certified nurse assistant",
+    "certified nursing aide",
+    "certified nursing assistant",
+    "cna",
+    "cna certificate",
+    "cna certification",
+    "cna certified",
+    "cna license"
+   ],
+   "related": []
+  },
+  {
+   "id": "chemical-safety",
+   "name": "Chemical Safety",
+   "kind": "skill",
+   "aliases": [
+    "chemical handling",
+    "chemical safety",
+    "cleaning chemical safety",
+    "cleaning chemicals",
+    "hazard communication",
+    "safety data sheets",
+    "sds"
+   ],
+   "related": []
+  },
+  {
+   "id": "childcare",
+   "name": "Childcare",
+   "kind": "skill",
+   "aliases": [
+    "au pair",
+    "baby sitter",
+    "babysitter",
+    "babysitting",
+    "caring for children",
+    "child care",
+    "child care provider",
+    "childcare",
+    "nanny"
+   ],
+   "related": []
+  },
+  {
+   "id": "claims-processing",
+   "name": "Claims Processing",
+   "kind": "skill",
+   "aliases": [
+    "claims processing",
+    "insurance claims processing"
+   ],
+   "related": []
+  },
+  {
+   "id": "classroom-management",
+   "name": "Classroom Management",
+   "kind": "skill",
+   "aliases": [
+    "classroom management"
+   ],
+   "related": []
+  },
+  {
+   "id": "cleaning-and-sanitizing",
+   "name": "Cleaning and Sanitizing",
+   "kind": "skill",
+   "aliases": [
+    "cleaning",
+    "cleaning and disinfecting",
+    "cleaning and sanitizing",
+    "disinfecting",
+    "general cleaning",
+    "sanitizing",
+    "surface disinfection"
+   ],
+   "related": [
+    {
+     "id": "janitorial-cleaning",
+     "credit": 0.8
+    },
+    {
+     "id": "kitchen-sanitation",
+     "credit": 0.7
+    },
+    {
+     "id": "light-housekeeping",
+     "credit": 0.7
+    },
+    {
+     "id": "room-cleaning",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "client-needs-assessment",
+   "name": "Client Needs Assessment",
+   "kind": "skill",
+   "aliases": [
+    "client needs assessment",
+    "customer needs assessment"
+   ],
+   "related": []
+  },
+  {
+   "id": "client-relationship-building",
+   "name": "Client Relationship Building",
+   "kind": "skill",
+   "aliases": [
+    "client communication & trust building",
+    "client relationship building",
+    "clienteling",
+    "customer relationship building",
+    "relationship building"
+   ],
+   "related": []
+  },
+  {
+   "id": "coffee-cupping",
+   "name": "Coffee Cupping",
+   "kind": "skill",
+   "aliases": [
+    "coffee cupping",
+    "cupping"
+   ],
+   "related": []
+  },
+  {
+   "id": "cognitive-stimulation",
+   "name": "Cognitive Stimulation",
+   "kind": "skill",
+   "aliases": [
+    "cognitive stimulation",
+    "cognitive stimulation techniques"
+   ],
+   "related": []
+  },
+  {
+   "id": "cold-calling",
+   "name": "Cold Calling",
+   "kind": "skill",
+   "aliases": [
+    "cold calling"
+   ],
+   "related": []
+  },
+  {
+   "id": "cold-food-preparation",
+   "name": "Cold Food Preparation",
+   "kind": "skill",
+   "aliases": [
+    "cold food preparation",
+    "garde manger",
+    "salad preparation"
+   ],
+   "related": []
+  },
+  {
+   "id": "color-theory",
+   "name": "Color Theory",
+   "kind": "skill",
+   "aliases": [
+    "color theory",
+    "color theory and composition"
+   ],
+   "related": []
+  },
+  {
+   "id": "commercial-drivers-license",
+   "name": "Commercial Driver's License (CDL)",
+   "kind": "license",
+   "aliases": [
+    "cdl",
+    "cdl license",
+    "commercial driver license",
+    "commercial driver's license",
+    "commercial drivers license"
+   ],
+   "related": [],
+   "implies": [
+    "valid-drivers-license"
+   ]
+  },
+  {
+   "id": "commercial-hvac",
+   "name": "Commercial HVAC",
+   "kind": "skill",
+   "aliases": [
+    "commercial hvac",
+    "commercial hvac systems"
+   ],
+   "related": []
+  },
+  {
+   "id": "commercial-kitchen-equipment",
+   "name": "Commercial Kitchen Equipment",
+   "kind": "skill",
+   "aliases": [
+    "commercial kitchen equipment",
+    "commercial kitchen equipment operation"
+   ],
+   "related": []
+  },
+  {
+   "id": "commercial-refrigeration",
+   "name": "Commercial Refrigeration",
+   "kind": "skill",
+   "aliases": [
+    "commercial refrigeration",
+    "commercial refrigeration systems"
+   ],
+   "related": [
+    {
+     "id": "refrigeration-repair",
+     "credit": 0.8
+    }
+   ]
+  },
+  {
+   "id": "communication",
+   "name": "Communication",
+   "kind": "skill",
+   "aliases": [
+    "communication",
+    "communication skills"
+   ],
+   "related": []
+  },
+  {
+   "id": "companionship",
+   "name": "Companionship",
+   "kind": "skill",
+   "aliases": [
+    "companion",
+    "companion care",
+    "companionship",
+    "companionship & emotional support",
+    "emotional support",
+    "in home companion",
+    "social companionship"
+   ],
+   "related": []
+  },
+  {
+   "id": "computer-hardware-troubleshooting",
+   "name": "Computer Hardware Troubleshooting",
+   "kind": "skill",
+   "aliases": [
+    "computer hardware troubleshooting",
+    "hardware troubleshooting"
+   ],
+   "related": []
+  },
+  {
+   "id": "computer-networking",
+   "name": "Computer Networking",
+   "kind": "skill",
+   "aliases": [
+    "computer networking",
+    "network administration",
+    "network basics",
+    "network configuration"
+   ],
+   "related": []
+  },
+  {
+   "id": "concierge-services",
+   "name": "Concierge Services",
+   "kind": "skill",
+   "aliases": [
+    "concierge",
+    "concierge services",
+    "concierge skills"
+   ],
+   "related": []
+  },
+  {
+   "id": "conduit-bending",
+   "name": "Conduit Bending",
+   "kind": "skill",
+   "aliases": [
+    "conduit bending",
+    "conduit installation"
+   ],
+   "related": []
+  },
+  {
+   "id": "confidentiality",
+   "name": "Confidentiality",
+   "kind": "skill",
+   "aliases": [
+    "client confidentiality",
+    "confidentiality",
+    "confidentiality & discretion",
+    "confidentiality and discretion",
+    "confidentiality compliance",
+    "discretion & confidentiality",
+    "discretion and confidentiality"
+   ],
+   "related": [
+    {
+     "id": "hipaa-compliance",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "conflict-resolution",
+   "name": "Conflict Resolution",
+   "kind": "skill",
+   "aliases": [
+    "complaint resolution",
+    "conflict resolution",
+    "handling complaints",
+    "resolving conflicts",
+    "resolving customer complaints"
+   ],
+   "related": [
+    {
+     "id": "de-escalation",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "control-systems",
+   "name": "Control Systems",
+   "kind": "skill",
+   "aliases": [
+    "control systems",
+    "industrial control systems"
+   ],
+   "related": []
+  },
+  {
+   "id": "conveyor-operation",
+   "name": "Conveyor Operation",
+   "kind": "skill",
+   "aliases": [
+    "conveyor belt operation",
+    "conveyor operation",
+    "conveyor systems"
+   ],
+   "related": []
+  },
+  {
+   "id": "cooking-techniques",
+   "name": "Cooking Techniques",
+   "kind": "skill",
+   "aliases": [
+    "cooking techniques",
+    "culinary arts",
+    "culinary technique",
+    "sauteing"
+   ],
+   "related": [
+    {
+     "id": "line-cooking",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "cost-estimating",
+   "name": "Cost Estimating",
+   "kind": "skill",
+   "aliases": [
+    "cost estimating",
+    "estimating",
+    "job estimating",
+    "project estimating"
+   ],
+   "related": []
+  },
+  {
+   "id": "court-e-filing-systems",
+   "name": "Court E-Filing Systems",
+   "kind": "skill",
+   "aliases": [
+    "court e filing systems",
+    "illinois court e filing"
+   ],
+   "related": []
+  },
+  {
+   "id": "cpr-and-first-aid",
+   "name": "CPR and First Aid Certification",
+   "kind": "license",
+   "aliases": [
+    "cpr",
+    "cpr & first aid",
+    "cpr and first aid",
+    "cpr and first aid certification",
+    "cpr certification",
+    "cpr certified",
+    "cpr first aid",
+    "cpr first aid certification",
+    "first aid",
+    "first aid certification"
+   ],
+   "related": []
+  },
+  {
+   "id": "crane-operation",
+   "name": "Crane Operation",
+   "kind": "skill",
+   "aliases": [
+    "crane operation",
+    "crane operations"
+   ],
+   "related": []
+  },
+  {
+   "id": "critical-thinking",
+   "name": "Critical Thinking",
+   "kind": "skill",
+   "aliases": [
+    "critical thinking"
+   ],
+   "related": []
+  },
+  {
+   "id": "crm-software",
+   "name": "CRM Software",
+   "kind": "skill",
+   "aliases": [
+    "crm",
+    "crm software",
+    "crm systems",
+    "customer relationship management software",
+    "hubspot",
+    "salesforce"
+   ],
+   "related": []
+  },
+  {
+   "id": "culinary-knowledge",
+   "name": "Culinary Knowledge",
+   "kind": "skill",
+   "aliases": [
+    "culinary knowledge",
+    "food knowledge"
+   ],
+   "related": []
+  },
+  {
+   "id": "curriculum-development",
+   "name": "Curriculum Development",
+   "kind": "skill",
+   "aliases": [
+    "curriculum design",
+    "curriculum development"
+   ],
+   "related": []
+  },
+  {
+   "id": "customer-service",
+   "name": "Customer Service",
+   "kind": "skill",
+   "aliases": [
+    "client relations",
+    "customer care",
+    "customer interaction",
+    "customer relations",
+    "customer service",
+    "customer service communication",
+    "customer support",
+    "guest service"
+   ],
+   "related": [
+    {
+     "id": "call-center-operations",
+     "credit": 0.7
+    },
+    {
+     "id": "retail-sales",
+     "credit": 0.6
+    }
+   ]
+  },
+  {
+   "id": "customs-documentation",
+   "name": "Customs Documentation",
+   "kind": "skill",
+   "aliases": [
+    "customs documentation",
+    "edi customs documentation"
+   ],
+   "related": []
+  },
+  {
+   "id": "cybersecurity",
+   "name": "Cybersecurity",
+   "kind": "skill",
+   "aliases": [
+    "cybersecurity",
+    "cybersecurity fundamentals",
+    "information security",
+    "security administration"
+   ],
+   "related": []
+  },
+  {
+   "id": "data-analysis",
+   "name": "Data Analysis",
+   "kind": "skill",
+   "aliases": [
+    "data analysis",
+    "data analysis & management reporting"
+   ],
+   "related": []
+  },
+  {
+   "id": "data-entry",
+   "name": "Data Entry",
+   "kind": "skill",
+   "aliases": [
+    "computer data entry",
+    "data entry",
+    "data entry & reporting",
+    "data entry and filing"
+   ],
+   "related": [
+    {
+     "id": "10-key-data-entry",
+     "credit": 0.7
+    },
+    {
+     "id": "data-verification",
+     "credit": 0.7
+    },
+    {
+     "id": "typing",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "data-verification",
+   "name": "Data Verification",
+   "kind": "skill",
+   "aliases": [
+    "accuracy checking",
+    "data accuracy",
+    "data verification",
+    "verifying data"
+   ],
+   "related": [
+    {
+     "id": "data-entry",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "de-escalation",
+   "name": "De-Escalation",
+   "kind": "skill",
+   "aliases": [
+    "behavior management",
+    "behavioral de escalation",
+    "crisis de escalation",
+    "de escalation",
+    "de escalation and behavioral redirection",
+    "de escalation techniques"
+   ],
+   "related": [
+    {
+     "id": "conflict-resolution",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "dealership-management-systems",
+   "name": "Dealership Management Systems",
+   "kind": "skill",
+   "aliases": [
+    "dealer management system",
+    "dealership management system",
+    "dealership management systems"
+   ],
+   "related": []
+  },
+  {
+   "id": "decluttering-and-organizing",
+   "name": "Decluttering and Organizing",
+   "kind": "skill",
+   "aliases": [
+    "declutter",
+    "decluttering",
+    "decluttering and organizing",
+    "home organizing",
+    "professional organizing"
+   ],
+   "related": []
+  },
+  {
+   "id": "dementia-care",
+   "name": "Dementia Care",
+   "kind": "skill",
+   "aliases": [
+    "alzheimer's care",
+    "alzheimers care",
+    "cognitive care",
+    "dementia & alzheimer's care",
+    "dementia and alzheimer's care",
+    "dementia and alzheimer's care experience",
+    "dementia and memory care",
+    "dementia care",
+    "dementia care awareness",
+    "memory care"
+   ],
+   "related": []
+  },
+  {
+   "id": "developmental-disabilities-support",
+   "name": "Developmental Disabilities Support",
+   "kind": "skill",
+   "aliases": [
+    "developmental disabilities support",
+    "developmental disability support",
+    "idd support",
+    "intellectual and developmental disabilities support",
+    "supporting individuals with developmental disabilities"
+   ],
+   "related": []
+  },
+  {
+   "id": "diabetes-care",
+   "name": "Diabetes Care",
+   "kind": "skill",
+   "aliases": [
+    "diabetes care",
+    "diabetes care support"
+   ],
+   "related": []
+  },
+  {
+   "id": "diesel-engine-repair",
+   "name": "Diesel Engine Repair",
+   "kind": "skill",
+   "aliases": [
+    "diesel engine repair",
+    "heavy duty diesel engine repair"
+   ],
+   "related": []
+  },
+  {
+   "id": "dietary-restrictions",
+   "name": "Dietary Restrictions",
+   "kind": "skill",
+   "aliases": [
+    "allergen awareness",
+    "dietary accommodation planning",
+    "dietary compliance",
+    "dietary restrictions",
+    "food allergen awareness"
+   ],
+   "related": []
+  },
+  {
+   "id": "differentiated-instruction",
+   "name": "Differentiated Instruction",
+   "kind": "skill",
+   "aliases": [
+    "differentiated instruction"
+   ],
+   "related": []
+  },
+  {
+   "id": "dishwashing",
+   "name": "Dishwashing",
+   "kind": "skill",
+   "aliases": [
+    "commercial dishwasher operation",
+    "dish machine operation",
+    "dish washing",
+    "dishwasher",
+    "dishwashing",
+    "washing dishes"
+   ],
+   "related": [
+    {
+     "id": "kitchen-sanitation",
+     "credit": 0.6
+    }
+   ]
+  },
+  {
+   "id": "dispatching",
+   "name": "Dispatching",
+   "kind": "skill",
+   "aliases": [
+    "dispatch",
+    "dispatch coordination",
+    "dispatching"
+   ],
+   "related": []
+  },
+  {
+   "id": "docket-management",
+   "name": "Docket Management",
+   "kind": "skill",
+   "aliases": [
+    "docket management",
+    "docket management software"
+   ],
+   "related": []
+  },
+  {
+   "id": "document-management-systems",
+   "name": "Document Management Systems",
+   "kind": "skill",
+   "aliases": [
+    "document management systems",
+    "imanage or similar dms"
+   ],
+   "related": []
+  },
+  {
+   "id": "door-lock-installation",
+   "name": "Door Lock Installation",
+   "kind": "skill",
+   "aliases": [
+    "deadbolt installation",
+    "door lock and deadbolt installation",
+    "door lock installation",
+    "lock installation"
+   ],
+   "related": []
+  },
+  {
+   "id": "dot-compliance",
+   "name": "DOT Compliance",
+   "kind": "skill",
+   "aliases": [
+    "dot compliance",
+    "dot regulations compliance"
+   ],
+   "related": [
+    {
+     "id": "hours-of-service-logs",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "dot-medical-card",
+   "name": "DOT Medical Card",
+   "kind": "license",
+   "aliases": [
+    "dot medical card",
+    "dot medical certificate",
+    "dot physical card",
+    "medical examiner's certificate"
+   ],
+   "related": []
+  },
+  {
+   "id": "driving",
+   "name": "Driving",
+   "kind": "skill",
+   "aliases": [
+    "courier",
+    "delivery",
+    "delivery driving",
+    "driver",
+    "driving"
+   ],
+   "related": [
+    {
+     "id": "transportation-assistance",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "drywall-repair",
+   "name": "Drywall Repair",
+   "kind": "skill",
+   "aliases": [
+    "drywall",
+    "drywall installation and repair",
+    "drywall patching",
+    "drywall repair"
+   ],
+   "related": []
+  },
+  {
+   "id": "dumpling-preparation",
+   "name": "Dumpling Preparation",
+   "kind": "skill",
+   "aliases": [
+    "dumpling and bao preparation",
+    "dumpling and dough handling",
+    "dumpling preparation"
+   ],
+   "related": []
+  },
+  {
+   "id": "ekg",
+   "name": "EKG",
+   "kind": "skill",
+   "aliases": [
+    "12 lead ekg",
+    "ecg",
+    "ekg",
+    "ekg administration",
+    "electrocardiogram",
+    "performing ekgs"
+   ],
+   "related": []
+  },
+  {
+   "id": "electrical-troubleshooting",
+   "name": "Electrical Troubleshooting",
+   "kind": "skill",
+   "aliases": [
+    "electrical systems troubleshooting",
+    "electrical troubleshooting"
+   ],
+   "related": [
+    {
+     "id": "electrical-wiring",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "electrical-wiring",
+   "name": "Electrical Wiring",
+   "kind": "skill",
+   "aliases": [
+    "electrical wiring",
+    "electrical wiring and controls"
+   ],
+   "related": [
+    {
+     "id": "electrical-troubleshooting",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "electromechanical-assembly",
+   "name": "Electromechanical Assembly",
+   "kind": "skill",
+   "aliases": [
+    "electromechanical assembly"
+   ],
+   "related": []
+  },
+  {
+   "id": "electronic-health-records",
+   "name": "Electronic Health Records",
+   "kind": "skill",
+   "aliases": [
+    "electronic health records",
+    "electronic health records documentation",
+    "electronic health records ehr documentation",
+    "electronic health records ehr systems"
+   ],
+   "related": [
+    {
+     "id": "medical-charting",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "email-support",
+   "name": "Email Support",
+   "kind": "skill",
+   "aliases": [
+    "email customer support",
+    "email support"
+   ],
+   "related": []
+  },
+  {
+   "id": "emergency-response",
+   "name": "Emergency Response",
+   "kind": "skill",
+   "aliases": [
+    "emergency response",
+    "emergency response procedures"
+   ],
+   "related": []
+  },
+  {
+   "id": "engine-diagnostics",
+   "name": "Engine Diagnostics",
+   "kind": "skill",
+   "aliases": [
+    "automotive diagnostics",
+    "engine diagnosis",
+    "engine diagnostics"
+   ],
+   "related": []
+  },
+  {
+   "id": "epa-608-certification",
+   "name": "EPA 608 Certification",
+   "kind": "license",
+   "aliases": [
+    "epa 608",
+    "epa 608 certification",
+    "epa 608 certified",
+    "epa 608 refrigerant certification",
+    "epa 608 universal certification",
+    "epa section 608 certification"
+   ],
+   "related": []
+  },
+  {
+   "id": "equipment-maintenance",
+   "name": "Equipment Maintenance",
+   "kind": "skill",
+   "aliases": [
+    "commercial equipment maintenance",
+    "equipment maintenance"
+   ],
+   "related": [
+    {
+     "id": "preventive-maintenance",
+     "credit": 0.8
+    }
+   ]
+  },
+  {
+   "id": "equipment-operation",
+   "name": "Equipment Operation",
+   "kind": "skill",
+   "aliases": [
+    "equipment operation",
+    "equipment operation coordination"
+   ],
+   "related": []
+  },
+  {
+   "id": "espresso-drink-preparation",
+   "name": "Espresso Drink Preparation",
+   "kind": "skill",
+   "aliases": [
+    "coffee drink preparation",
+    "coffee preparation",
+    "espresso drink preparation",
+    "espresso drinks",
+    "espresso machine operation",
+    "espresso preparation",
+    "making espresso drinks"
+   ],
+   "related": []
+  },
+  {
+   "id": "event-setup",
+   "name": "Event Setup",
+   "kind": "skill",
+   "aliases": [
+    "event setup",
+    "event setup and breakdown"
+   ],
+   "related": []
+  },
+  {
+   "id": "excel",
+   "name": "Excel",
+   "kind": "skill",
+   "aliases": [
+    "excel",
+    "excel advanced functions",
+    "excel spreadsheets",
+    "microsoft excel",
+    "ms excel",
+    "spreadsheets"
+   ],
+   "related": [
+    {
+     "id": "microsoft-office",
+     "credit": 0.6
+    }
+   ]
+  },
+  {
+   "id": "fall-prevention",
+   "name": "Fall Prevention",
+   "kind": "skill",
+   "aliases": [
+    "client safety & fall prevention",
+    "fall prevention"
+   ],
+   "related": [
+    {
+     "id": "mobility-assistance",
+     "credit": 0.6
+    }
+   ]
+  },
+  {
+   "id": "fall-protection",
+   "name": "Fall Protection",
+   "kind": "skill",
+   "aliases": [
+    "fall protection",
+    "fall protection working at height",
+    "osha 30 fall protection"
+   ],
+   "related": [
+    {
+     "id": "height-safety",
+     "credit": 0.9
+    },
+    {
+     "id": "roofing-safety",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "family-communication",
+   "name": "Family Communication",
+   "kind": "skill",
+   "aliases": [
+    "family communication",
+    "family communication & reporting",
+    "family communication and collaboration",
+    "family communication and coordination",
+    "family communication and education"
+   ],
+   "related": []
+  },
+  {
+   "id": "feeding-assistance",
+   "name": "Feeding Assistance",
+   "kind": "skill",
+   "aliases": [
+    "feeding assistance",
+    "feeding tube assistance"
+   ],
+   "related": []
+  },
+  {
+   "id": "fence-installation-and-repair",
+   "name": "Fence Installation and Repair",
+   "kind": "skill",
+   "aliases": [
+    "fence installation",
+    "fence installation and repair",
+    "fence repair"
+   ],
+   "related": []
+  },
+  {
+   "id": "filing-and-records-management",
+   "name": "Filing and Records Management",
+   "kind": "skill",
+   "aliases": [
+    "file management",
+    "filing",
+    "filing and records management",
+    "record keeping",
+    "recordkeeping",
+    "records management"
+   ],
+   "related": []
+  },
+  {
+   "id": "firearm-control-card",
+   "name": "Illinois Firearm Control Card (FCC)",
+   "kind": "license",
+   "aliases": [
+    "armed security license",
+    "fcc card",
+    "firearm control card",
+    "illinois firearm control card"
+   ],
+   "related": []
+  },
+  {
+   "id": "fleet-management",
+   "name": "Fleet Management",
+   "kind": "skill",
+   "aliases": [
+    "fleet management"
+   ],
+   "related": []
+  },
+  {
+   "id": "floor-care",
+   "name": "Floor Care",
+   "kind": "skill",
+   "aliases": [
+    "carpet cleaning",
+    "floor buffing",
+    "floor care",
+    "floor scrubber operation",
+    "floor scrubbing",
+    "floor stripping and waxing",
+    "mopping",
+    "stripping and waxing floors"
+   ],
+   "related": [
+    {
+     "id": "janitorial-cleaning",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "food-cost-control",
+   "name": "Food Cost Control",
+   "kind": "skill",
+   "aliases": [
+    "food cost analysis",
+    "food cost control",
+    "food cost management",
+    "food costing"
+   ],
+   "related": []
+  },
+  {
+   "id": "food-handler-card",
+   "name": "Food Handler Card",
+   "kind": "license",
+   "aliases": [
+    "food handler card",
+    "food handler certificate",
+    "food handler certification",
+    "food handler permit",
+    "food handler training certificate",
+    "food handler's card",
+    "food handlers card",
+    "food handling permit",
+    "illinois food handler",
+    "servsafe food handler"
+   ],
+   "related": []
+  },
+  {
+   "id": "food-handling",
+   "name": "Food Handling",
+   "kind": "skill",
+   "aliases": [
+    "food and beverage handling",
+    "food handling"
+   ],
+   "related": [
+    {
+     "id": "food-safety",
+     "credit": 0.8
+    }
+   ]
+  },
+  {
+   "id": "food-portioning",
+   "name": "Food Portioning",
+   "kind": "skill",
+   "aliases": [
+    "food portioning",
+    "portion control",
+    "portioning",
+    "portioning food"
+   ],
+   "related": []
+  },
+  {
+   "id": "food-safety",
+   "name": "Food Safety",
+   "kind": "skill",
+   "aliases": [
+    "food handling & safety",
+    "food safety",
+    "food safety & haccp compliance",
+    "food safety and sanitation",
+    "food safety certification",
+    "food safety compliance",
+    "food safety servsafe",
+    "servsafe"
+   ],
+   "related": [
+    {
+     "id": "food-handling",
+     "credit": 0.8
+    }
+   ]
+  },
+  {
+   "id": "forklift-certification",
+   "name": "Forklift Certification",
+   "kind": "license",
+   "aliases": [
+    "forklift certificate",
+    "forklift certification",
+    "forklift certified",
+    "forklift license",
+    "forklift operator certification",
+    "powered industrial truck certification"
+   ],
+   "related": []
+  },
+  {
+   "id": "forklift-operation",
+   "name": "Forklift Operation",
+   "kind": "skill",
+   "aliases": [
+    "forklift",
+    "forklift operation"
+   ],
+   "related": [
+    {
+     "id": "pallet-jack-operation",
+     "credit": 0.6
+    }
+   ]
+  },
+  {
+   "id": "front-desk-operations",
+   "name": "Front Desk Operations",
+   "kind": "skill",
+   "aliases": [
+    "front desk",
+    "front desk operations",
+    "front desk reception",
+    "greeting visitors",
+    "reception",
+    "visitor check in"
+   ],
+   "related": [
+    {
+     "id": "patient-check-in",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "frontend-development",
+   "name": "Frontend Development",
+   "kind": "skill",
+   "aliases": [
+    "front end development",
+    "frontend development"
+   ],
+   "related": [
+    {
+     "id": "full-stack-development",
+     "credit": 0.8
+    }
+   ]
+  },
+  {
+   "id": "full-stack-development",
+   "name": "Full-Stack Development",
+   "kind": "skill",
+   "aliases": [
+    "full stack development"
+   ],
+   "related": [
+    {
+     "id": "backend-development",
+     "credit": 0.8
+    },
+    {
+     "id": "frontend-development",
+     "credit": 0.8
+    },
+    {
+     "id": "software-development",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "furniture-assembly",
+   "name": "Furniture Assembly",
+   "kind": "skill",
+   "aliases": [
+    "furniture assembly"
+   ],
+   "related": []
+  },
+  {
+   "id": "git",
+   "name": "Git",
+   "kind": "skill",
+   "aliases": [
+    "git",
+    "version control"
+   ],
+   "related": []
+  },
+  {
+   "id": "gps-navigation",
+   "name": "GPS Navigation",
+   "kind": "skill",
+   "aliases": [
+    "gps navigation",
+    "navigation apps",
+    "using gps"
+   ],
+   "related": []
+  },
+  {
+   "id": "grout-repair",
+   "name": "Grout Repair",
+   "kind": "skill",
+   "aliases": [
+    "grout repair",
+    "grout repair and resealing",
+    "regrouting"
+   ],
+   "related": []
+  },
+  {
+   "id": "gutter-cleaning",
+   "name": "Gutter Cleaning",
+   "kind": "skill",
+   "aliases": [
+    "gutter cleaning"
+   ],
+   "related": []
+  },
+  {
+   "id": "hand-tool-operation",
+   "name": "Hand Tool Operation",
+   "kind": "skill",
+   "aliases": [
+    "hand and power tools",
+    "hand and power tools operation",
+    "hand tool operation"
+   ],
+   "related": []
+  },
+  {
+   "id": "handyman-services",
+   "name": "Handyman Services",
+   "kind": "skill",
+   "aliases": [
+    "general repairs",
+    "handyman",
+    "handyman services",
+    "home repairs",
+    "minor home repairs"
+   ],
+   "related": [
+    {
+     "id": "building-maintenance",
+     "credit": 0.8
+    }
+   ]
+  },
+  {
+   "id": "hazmat-endorsement",
+   "name": "Hazmat Endorsement",
+   "kind": "license",
+   "aliases": [
+    "cdl hazmat endorsement",
+    "h endorsement",
+    "hazardous materials endorsement",
+    "hazmat endorsement"
+   ],
+   "related": []
+  },
+  {
+   "id": "height-safety",
+   "name": "Height Safety",
+   "kind": "skill",
+   "aliases": [
+    "height safety",
+    "height safety procedures"
+   ],
+   "related": [
+    {
+     "id": "fall-protection",
+     "credit": 0.9
+    }
+   ]
+  },
+  {
+   "id": "help-desk-support",
+   "name": "Help Desk Support",
+   "kind": "skill",
+   "aliases": [
+    "desktop support",
+    "help desk",
+    "help desk support",
+    "it support",
+    "technical support"
+   ],
+   "related": []
+  },
+  {
+   "id": "hha-certification",
+   "name": "Home Health Aide Certification",
+   "kind": "license",
+   "aliases": [
+    "certified home health aide",
+    "hha certificate",
+    "hha certification",
+    "hha certified",
+    "hha license",
+    "home health aide certificate",
+    "home health aide certification"
+   ],
+   "related": []
+  },
+  {
+   "id": "high-pressure-piping",
+   "name": "High-Pressure Piping",
+   "kind": "skill",
+   "aliases": [
+    "high pressure piping",
+    "high pressure piping systems"
+   ],
+   "related": []
+  },
+  {
+   "id": "hipaa-compliance",
+   "name": "HIPAA Compliance",
+   "kind": "skill",
+   "aliases": [
+    "hipaa",
+    "hipaa compliance",
+    "hipaa privacy",
+    "hipaa regulations"
+   ],
+   "related": [
+    {
+     "id": "confidentiality",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "home-health-aide",
+   "name": "Home Health Aide",
+   "kind": "skill",
+   "aliases": [
+    "hha",
+    "home health aide",
+    "home health aide experience"
+   ],
+   "related": [
+    {
+     "id": "personal-care",
+     "credit": 0.8
+    }
+   ]
+  },
+  {
+   "id": "home-staging",
+   "name": "Home Staging",
+   "kind": "skill",
+   "aliases": [
+    "home staging",
+    "real estate staging",
+    "staging for real estate"
+   ],
+   "related": []
+  },
+  {
+   "id": "hospice-and-palliative-care",
+   "name": "Hospice and Palliative Care",
+   "kind": "skill",
+   "aliases": [
+    "hospice and palliative care",
+    "hospice and palliative care support"
+   ],
+   "related": [
+    {
+     "id": "palliative-care",
+     "credit": 0.9
+    }
+   ]
+  },
+  {
+   "id": "hours-of-service-logs",
+   "name": "Hours of Service Logs",
+   "kind": "skill",
+   "aliases": [
+    "driver logbook",
+    "eld",
+    "eld logs",
+    "electronic logging device",
+    "hos compliance",
+    "hours of service",
+    "hours of service logs"
+   ],
+   "related": [
+    {
+     "id": "dot-compliance",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "human-resources",
+   "name": "Human Resources",
+   "kind": "skill",
+   "aliases": [
+    "hr",
+    "human resources"
+   ],
+   "related": []
+  },
+  {
+   "id": "hvac-installation",
+   "name": "HVAC Installation",
+   "kind": "skill",
+   "aliases": [
+    "hvac installation",
+    "hvac systems installation"
+   ],
+   "related": [
+    {
+     "id": "hvac-repair",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "hvac-repair",
+   "name": "HVAC Repair",
+   "kind": "skill",
+   "aliases": [
+    "hvac repair",
+    "hvac repair and maintenance"
+   ],
+   "related": [
+    {
+     "id": "hvac-installation",
+     "credit": 0.7
+    },
+    {
+     "id": "hvac-troubleshooting",
+     "credit": 0.8
+    }
+   ]
+  },
+  {
+   "id": "hvac-troubleshooting",
+   "name": "HVAC Troubleshooting",
+   "kind": "skill",
+   "aliases": [
+    "hvac system troubleshooting",
+    "hvac troubleshooting"
+   ],
+   "related": [
+    {
+     "id": "hvac-repair",
+     "credit": 0.8
+    },
+    {
+     "id": "hvacr-diagnostics",
+     "credit": 0.8
+    }
+   ]
+  },
+  {
+   "id": "hvacr-diagnostics",
+   "name": "HVACR Diagnostics",
+   "kind": "skill",
+   "aliases": [
+    "commercial hvacr diagnostics",
+    "hvac r diagnostics",
+    "hvacr diagnostics"
+   ],
+   "related": [
+    {
+     "id": "hvac-troubleshooting",
+     "credit": 0.8
+    }
+   ]
+  },
+  {
+   "id": "imanage",
+   "name": "iManage",
+   "kind": "skill",
+   "aliases": [
+    "imanage",
+    "imanage document management"
+   ],
+   "related": []
+  },
+  {
+   "id": "incident-reporting",
+   "name": "Incident Reporting",
+   "kind": "skill",
+   "aliases": [
+    "incident reporting",
+    "incident reporting and documentation"
+   ],
+   "related": []
+  },
+  {
+   "id": "infection-control",
+   "name": "Infection Control",
+   "kind": "skill",
+   "aliases": [
+    "infection control",
+    "infection control & safety protocols",
+    "infection control and safety protocols",
+    "infection control and sanitation",
+    "infection control practices",
+    "infection control protocols"
+   ],
+   "related": []
+  },
+  {
+   "id": "injection-administration",
+   "name": "Injection Administration",
+   "kind": "skill",
+   "aliases": [
+    "administering injections",
+    "giving injections",
+    "immunization administration",
+    "injection administration",
+    "injections"
+   ],
+   "related": []
+  },
+  {
+   "id": "inside-sales",
+   "name": "Inside Sales",
+   "kind": "skill",
+   "aliases": [
+    "inside sales"
+   ],
+   "related": []
+  },
+  {
+   "id": "instructional-design",
+   "name": "Instructional Design",
+   "kind": "skill",
+   "aliases": [
+    "instructional design"
+   ],
+   "related": []
+  },
+  {
+   "id": "insurance-quoting",
+   "name": "Insurance Quoting",
+   "kind": "skill",
+   "aliases": [
+    "insurance quoting",
+    "policy explanation & quoting",
+    "quoting insurance policies"
+   ],
+   "related": []
+  },
+  {
+   "id": "insurance-sales",
+   "name": "Insurance Sales",
+   "kind": "skill",
+   "aliases": [
+    "insurance sales",
+    "selling insurance"
+   ],
+   "related": []
+  },
+  {
+   "id": "insurance-verification",
+   "name": "Insurance Verification",
+   "kind": "skill",
+   "aliases": [
+    "benefits verification",
+    "insurance eligibility verification",
+    "insurance verification",
+    "verifying insurance"
+   ],
+   "related": []
+  },
+  {
+   "id": "interior-design",
+   "name": "Interior Design",
+   "kind": "skill",
+   "aliases": [
+    "interior design",
+    "interior design principles"
+   ],
+   "related": []
+  },
+  {
+   "id": "inventory-management",
+   "name": "Inventory Management",
+   "kind": "skill",
+   "aliases": [
+    "inventory & procurement",
+    "inventory & supply management",
+    "inventory and supply management",
+    "inventory control",
+    "inventory management",
+    "inventory software",
+    "retail inventory management",
+    "stock management"
+   ],
+   "related": [
+    {
+     "id": "inventory-procurement",
+     "credit": 0.7
+    },
+    {
+     "id": "shelf-stocking",
+     "credit": 0.6
+    },
+    {
+     "id": "shipping-and-receiving",
+     "credit": 0.6
+    }
+   ]
+  },
+  {
+   "id": "inventory-procurement",
+   "name": "Inventory Procurement",
+   "kind": "skill",
+   "aliases": [
+    "inventory and procurement",
+    "inventory and supply procurement",
+    "inventory procurement"
+   ],
+   "related": [
+    {
+     "id": "inventory-management",
+     "credit": 0.7
+    },
+    {
+     "id": "procurement",
+     "credit": 0.8
+    }
+   ]
+  },
+  {
+   "id": "irrigation-systems",
+   "name": "Irrigation Systems",
+   "kind": "skill",
+   "aliases": [
+    "irrigation",
+    "irrigation repair",
+    "irrigation systems",
+    "sprinkler repair",
+    "sprinkler systems"
+   ],
+   "related": []
+  },
+  {
+   "id": "janitorial-cleaning",
+   "name": "Janitorial Cleaning",
+   "kind": "skill",
+   "aliases": [
+    "commercial cleaning",
+    "custodial",
+    "custodial cleaning",
+    "custodial services",
+    "janitorial",
+    "janitorial cleaning",
+    "janitorial services",
+    "office cleaning"
+   ],
+   "related": [
+    {
+     "id": "cleaning-and-sanitizing",
+     "credit": 0.8
+    },
+    {
+     "id": "floor-care",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "job-site-cleanup",
+   "name": "Job Site Cleanup",
+   "kind": "skill",
+   "aliases": [
+    "construction cleanup",
+    "job site cleanup",
+    "jobsite cleanup"
+   ],
+   "related": []
+  },
+  {
+   "id": "journeyman-electrician-license",
+   "name": "Journeyman Electrician License",
+   "kind": "license",
+   "aliases": [
+    "journeyman electrical license",
+    "journeyman electrician",
+    "journeyman electrician license"
+   ],
+   "related": []
+  },
+  {
+   "id": "kitchen-sanitation",
+   "name": "Kitchen Sanitation",
+   "kind": "skill",
+   "aliases": [
+    "cleaning and sanitizing kitchen",
+    "kitchen cleaning",
+    "kitchen sanitation",
+    "kitchen sanitizing"
+   ],
+   "related": [
+    {
+     "id": "cleaning-and-sanitizing",
+     "credit": 0.7
+    },
+    {
+     "id": "dishwashing",
+     "credit": 0.6
+    }
+   ]
+  },
+  {
+   "id": "knife-skills",
+   "name": "Knife Skills",
+   "kind": "skill",
+   "aliases": [
+    "chopping and dicing",
+    "knife handling",
+    "knife skills",
+    "knife work"
+   ],
+   "related": [
+    {
+     "id": "prep-cooking",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "landscaping",
+   "name": "Landscaping",
+   "kind": "skill",
+   "aliases": [
+    "landscape installation",
+    "landscape maintenance",
+    "landscaper",
+    "landscaping",
+    "planting"
+   ],
+   "related": [
+    {
+     "id": "lawn-care",
+     "credit": 0.8
+    }
+   ]
+  },
+  {
+   "id": "landscaping-equipment-operation",
+   "name": "Landscaping Equipment Operation",
+   "kind": "skill",
+   "aliases": [
+    "landscape equipment",
+    "landscaping equipment operation",
+    "lawn mower operation",
+    "leaf blower",
+    "riding mower",
+    "string trimmer",
+    "zero turn mower"
+   ],
+   "related": [
+    {
+     "id": "lawn-care",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "laundry",
+   "name": "Laundry",
+   "kind": "skill",
+   "aliases": [
+    "folding linens",
+    "laundering",
+    "laundry",
+    "laundry handling",
+    "laundry services",
+    "linen handling"
+   ],
+   "related": []
+  },
+  {
+   "id": "lawn-care",
+   "name": "Lawn Care",
+   "kind": "skill",
+   "aliases": [
+    "grounds keeping",
+    "grounds maintenance",
+    "groundskeeping",
+    "lawn care",
+    "lawn maintenance",
+    "lawn mowing",
+    "mowing"
+   ],
+   "related": [
+    {
+     "id": "landscaping",
+     "credit": 0.8
+    },
+    {
+     "id": "landscaping-equipment-operation",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "lead-generation",
+   "name": "Lead Generation",
+   "kind": "skill",
+   "aliases": [
+    "lead generation"
+   ],
+   "related": [
+    {
+     "id": "sales-prospecting",
+     "credit": 0.8
+    }
+   ]
+  },
+  {
+   "id": "legal-billing-software",
+   "name": "Legal Billing Software",
+   "kind": "skill",
+   "aliases": [
+    "clio or similar legal billing software",
+    "legal billing software"
+   ],
+   "related": []
+  },
+  {
+   "id": "legal-terminology",
+   "name": "Legal Terminology",
+   "kind": "skill",
+   "aliases": [
+    "knowledge of legal terminology",
+    "legal terminology",
+    "legal terminology knowledge"
+   ],
+   "related": []
+  },
+  {
+   "id": "lesson-planning",
+   "name": "Lesson Planning",
+   "kind": "skill",
+   "aliases": [
+    "lesson planning",
+    "lesson plans"
+   ],
+   "related": []
+  },
+  {
+   "id": "light-fixture-installation",
+   "name": "Light Fixture Installation",
+   "kind": "skill",
+   "aliases": [
+    "ceiling fan installation",
+    "light fixture installation",
+    "light fixture replacement"
+   ],
+   "related": []
+  },
+  {
+   "id": "light-housekeeping",
+   "name": "Light Housekeeping",
+   "kind": "skill",
+   "aliases": [
+    "home cleaning",
+    "homemaking",
+    "housekeeping",
+    "light cleaning",
+    "light housekeeping",
+    "tidying"
+   ],
+   "related": [
+    {
+     "id": "cleaning-and-sanitizing",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "line-cooking",
+   "name": "Line Cooking",
+   "kind": "skill",
+   "aliases": [
+    "grill cook",
+    "line cook",
+    "line cook experience",
+    "line cooking",
+    "meal preparation line cooking",
+    "short order cooking"
+   ],
+   "related": [
+    {
+     "id": "cooking-techniques",
+     "credit": 0.7
+    },
+    {
+     "id": "meal-preparation",
+     "credit": 0.8
+    },
+    {
+     "id": "prep-cooking",
+     "credit": 0.8
+    }
+   ]
+  },
+  {
+   "id": "linux-administration",
+   "name": "Linux Administration",
+   "kind": "skill",
+   "aliases": [
+    "linux",
+    "linux administration",
+    "linux unix administration",
+    "unix administration"
+   ],
+   "related": []
+  },
+  {
+   "id": "live-chat-support",
+   "name": "Live Chat Support",
+   "kind": "skill",
+   "aliases": [
+    "chat support",
+    "live chat support"
+   ],
+   "related": []
+  },
+  {
+   "id": "load-securing",
+   "name": "Load Securing",
+   "kind": "skill",
+   "aliases": [
+    "cargo securement",
+    "load securement",
+    "load securing",
+    "securing loads",
+    "strapping loads"
+   ],
+   "related": []
+  },
+  {
+   "id": "loading-and-unloading",
+   "name": "Loading and Unloading",
+   "kind": "skill",
+   "aliases": [
+    "loading and unloading",
+    "loading and unloading trucks",
+    "loading trucks",
+    "loading unloading",
+    "trailer loading",
+    "truck loading",
+    "unloading trucks"
+   ],
+   "related": [
+    {
+     "id": "material-handling",
+     "credit": 0.8
+    },
+    {
+     "id": "package-handling",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "logistics",
+   "name": "Logistics",
+   "kind": "skill",
+   "aliases": [
+    "distribution",
+    "logistics",
+    "logistics coordination",
+    "supply chain"
+   ],
+   "related": []
+  },
+  {
+   "id": "logistics-software",
+   "name": "Logistics Software",
+   "kind": "skill",
+   "aliases": [
+    "logistics software",
+    "logistics software systems"
+   ],
+   "related": []
+  },
+  {
+   "id": "loss-prevention",
+   "name": "Loss Prevention",
+   "kind": "skill",
+   "aliases": [
+    "loss prevention",
+    "shrink control",
+    "shrink reduction",
+    "theft prevention"
+   ],
+   "related": []
+  },
+  {
+   "id": "manual-therapy",
+   "name": "Manual Therapy",
+   "kind": "skill",
+   "aliases": [
+    "manual therapy"
+   ],
+   "related": []
+  },
+  {
+   "id": "marketing-strategy",
+   "name": "Marketing Strategy",
+   "kind": "skill",
+   "aliases": [
+    "marketing strategy"
+   ],
+   "related": []
+  },
+  {
+   "id": "material-handling",
+   "name": "Material Handling",
+   "kind": "skill",
+   "aliases": [
+    "manual material handling",
+    "material handling",
+    "materials handling"
+   ],
+   "related": [
+    {
+     "id": "loading-and-unloading",
+     "credit": 0.8
+    },
+    {
+     "id": "package-handling",
+     "credit": 0.8
+    },
+    {
+     "id": "warehouse",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "mathematical-measurement",
+   "name": "Mathematical Measurement",
+   "kind": "skill",
+   "aliases": [
+    "math and measurement",
+    "math and measurements",
+    "mathematical measurement"
+   ],
+   "related": []
+  },
+  {
+   "id": "meal-preparation",
+   "name": "Meal Preparation",
+   "kind": "skill",
+   "aliases": [
+    "cook",
+    "cooking",
+    "food prep",
+    "food preparation",
+    "food preparation and cooking",
+    "meal planning",
+    "meal prep",
+    "meal preparation",
+    "meal preparation and nutrition",
+    "meal preparation prep work",
+    "plant based cooking",
+    "preparing meals",
+    "stovetop and oven cooking"
+   ],
+   "related": [
+    {
+     "id": "line-cooking",
+     "credit": 0.8
+    },
+    {
+     "id": "prep-cooking",
+     "credit": 0.8
+    }
+   ]
+  },
+  {
+   "id": "meal-tray-service",
+   "name": "Meal Tray Service",
+   "kind": "skill",
+   "aliases": [
+    "meal tray delivery",
+    "meal tray service",
+    "tray assembly",
+    "tray line",
+    "tray line service"
+   ],
+   "related": []
+  },
+  {
+   "id": "medical-assistant-certification",
+   "name": "Medical Assistant Certification",
+   "kind": "license",
+   "aliases": [
+    "certified medical assistant",
+    "cma certification",
+    "medical assistant certificate",
+    "medical assistant certification"
+   ],
+   "related": []
+  },
+  {
+   "id": "medical-billing",
+   "name": "Medical Billing",
+   "kind": "skill",
+   "aliases": [
+    "medical billing",
+    "medical billing basics"
+   ],
+   "related": []
+  },
+  {
+   "id": "medical-charting",
+   "name": "Medical Charting",
+   "kind": "skill",
+   "aliases": [
+    "documentation and charting",
+    "medical charting"
+   ],
+   "related": [
+    {
+     "id": "care-documentation",
+     "credit": 0.8
+    },
+    {
+     "id": "electronic-health-records",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "medical-interpreting",
+   "name": "Medical Interpreting",
+   "kind": "skill",
+   "aliases": [
+    "healthcare interpreting",
+    "medical interpreter",
+    "medical interpreter english to spanish",
+    "medical interpreting"
+   ],
+   "related": [
+    {
+     "id": "translation-and-interpretation",
+     "credit": 0.8
+    }
+   ]
+  },
+  {
+   "id": "medical-terminology",
+   "name": "Medical Terminology",
+   "kind": "skill",
+   "aliases": [
+    "knowledge of medical terminology",
+    "medical terminology"
+   ],
+   "related": []
+  },
+  {
+   "id": "medication-administration",
+   "name": "Medication Administration",
+   "kind": "skill",
+   "aliases": [
+    "administering medications",
+    "med pass",
+    "med passing",
+    "medication administration"
+   ],
+   "related": []
+  },
+  {
+   "id": "medication-management",
+   "name": "Medication Management",
+   "kind": "skill",
+   "aliases": [
+    "home health aide medication management support",
+    "med reminders",
+    "medication assistance",
+    "medication management",
+    "medication management and reminders",
+    "medication management support",
+    "medication reminders"
+   ],
+   "related": []
+  },
+  {
+   "id": "meeting-coordination",
+   "name": "Meeting Coordination",
+   "kind": "skill",
+   "aliases": [
+    "calendar and meeting coordination",
+    "meeting coordination"
+   ],
+   "related": [
+    {
+     "id": "calendar-management",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "mentoring",
+   "name": "Mentoring",
+   "kind": "skill",
+   "aliases": [
+    "mentoring"
+   ],
+   "related": []
+  },
+  {
+   "id": "menu-knowledge",
+   "name": "Menu Knowledge",
+   "kind": "skill",
+   "aliases": [
+    "knowledge of menu items",
+    "menu knowledge"
+   ],
+   "related": []
+  },
+  {
+   "id": "menu-planning",
+   "name": "Menu Planning",
+   "kind": "skill",
+   "aliases": [
+    "menu development",
+    "menu planning"
+   ],
+   "related": []
+  },
+  {
+   "id": "microsoft-office",
+   "name": "Microsoft Office",
+   "kind": "skill",
+   "aliases": [
+    "microsoft office",
+    "microsoft office suite",
+    "microsoft word",
+    "ms office",
+    "ms word",
+    "office suite",
+    "word processing"
+   ],
+   "related": [
+    {
+     "id": "excel",
+     "credit": 0.6
+    }
+   ]
+  },
+  {
+   "id": "mobility-assistance",
+   "name": "Mobility Assistance",
+   "kind": "skill",
+   "aliases": [
+    "ambulation assistance",
+    "home health aide mobility & transfer assistance",
+    "lifting and transferring",
+    "mobility and transfer assistance",
+    "mobility and transfer techniques",
+    "mobility assistance",
+    "mobility assistance and fall prevention",
+    "mobility assistance and transfer techniques",
+    "mobility assistance and transfers",
+    "mobility support",
+    "transfer assistance",
+    "transfers and mobility assistance",
+    "walking assistance"
+   ],
+   "related": [
+    {
+     "id": "fall-prevention",
+     "credit": 0.6
+    },
+    {
+     "id": "patient-mobility",
+     "credit": 0.9
+    },
+    {
+     "id": "patient-transfer",
+     "credit": 0.8
+    }
+   ]
+  },
+  {
+   "id": "mortar-mixing",
+   "name": "Mortar Mixing",
+   "kind": "skill",
+   "aliases": [
+    "mortar mixing",
+    "mortar mixing and matching"
+   ],
+   "related": []
+  },
+  {
+   "id": "motion-control",
+   "name": "Motion Control",
+   "kind": "skill",
+   "aliases": [
+    "motion control",
+    "motion control basics"
+   ],
+   "related": []
+  },
+  {
+   "id": "moving-assistance",
+   "name": "Moving Assistance",
+   "kind": "skill",
+   "aliases": [
+    "furniture moving",
+    "moving assistance",
+    "moving assistant",
+    "moving help"
+   ],
+   "related": []
+  },
+  {
+   "id": "national-electrical-code",
+   "name": "National Electrical Code (NEC)",
+   "kind": "skill",
+   "aliases": [
+    "electrical code",
+    "national electrical code",
+    "nec",
+    "nec code compliance"
+   ],
+   "related": []
+  },
+  {
+   "id": "nurse-practitioner-license",
+   "name": "Nurse Practitioner License",
+   "kind": "license",
+   "aliases": [
+    "aprn license",
+    "np license",
+    "nurse practitioner license"
+   ],
+   "related": []
+  },
+  {
+   "id": "nutrition",
+   "name": "Nutrition",
+   "kind": "skill",
+   "aliases": [
+    "basic nutrition",
+    "nutrition",
+    "nutrition basics"
+   ],
+   "related": []
+  },
+  {
+   "id": "obd-ii-scanning",
+   "name": "OBD-II Scanning",
+   "kind": "skill",
+   "aliases": [
+    "obd ii",
+    "obd ii scanning",
+    "obd scanning",
+    "obd2",
+    "obd2 scanning",
+    "scan tool diagnostics"
+   ],
+   "related": []
+  },
+  {
+   "id": "order-picking-and-packing",
+   "name": "Order Picking and Packing",
+   "kind": "skill",
+   "aliases": [
+    "order packing",
+    "order picking",
+    "order picking and packing",
+    "packing orders",
+    "pick and pack",
+    "picking and packing"
+   ],
+   "related": [
+    {
+     "id": "warehouse",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "order-taking",
+   "name": "Order Taking",
+   "kind": "skill",
+   "aliases": [
+    "order taking",
+    "taking food orders",
+    "taking orders"
+   ],
+   "related": [
+    {
+     "id": "table-service",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "osha-10-certification",
+   "name": "OSHA 10 Certification",
+   "kind": "license",
+   "aliases": [
+    "osha 10",
+    "osha 10 card",
+    "osha 10 certification",
+    "osha 10 certified",
+    "osha 10 hour",
+    "osha 10 hour certification"
+   ],
+   "related": []
+  },
+  {
+   "id": "osha-30-certification",
+   "name": "OSHA 30 Certification",
+   "kind": "license",
+   "aliases": [
+    "osha 30",
+    "osha 30 card",
+    "osha 30 certification",
+    "osha 30 certified",
+    "osha 30 construction",
+    "osha 30 construction safety",
+    "osha 30 hour",
+    "osha 30 hour certification"
+   ],
+   "related": []
+  },
+  {
+   "id": "osha-compliance",
+   "name": "OSHA Compliance",
+   "kind": "skill",
+   "aliases": [
+    "osha compliance",
+    "osha compliance basics",
+    "osha safety compliance"
+   ],
+   "related": []
+  },
+  {
+   "id": "outlet-and-switch-replacement",
+   "name": "Outlet and Switch Replacement",
+   "kind": "skill",
+   "aliases": [
+    "electrical outlet replacement",
+    "outlet and switch cover replacement",
+    "outlet and switch replacement",
+    "outlet replacement",
+    "switch replacement"
+   ],
+   "related": []
+  },
+  {
+   "id": "outside-sales",
+   "name": "Outside Sales",
+   "kind": "skill",
+   "aliases": [
+    "field sales",
+    "outside sales"
+   ],
+   "related": []
+  },
+  {
+   "id": "overnight-care",
+   "name": "Overnight Care",
+   "kind": "skill",
+   "aliases": [
+    "overnight care",
+    "overnight care experience"
+   ],
+   "related": []
+  },
+  {
+   "id": "package-handling",
+   "name": "Package Handling",
+   "kind": "skill",
+   "aliases": [
+    "package handler",
+    "package handling",
+    "package sorting",
+    "parcel handling",
+    "sorting packages"
+   ],
+   "related": [
+    {
+     "id": "loading-and-unloading",
+     "credit": 0.7
+    },
+    {
+     "id": "material-handling",
+     "credit": 0.8
+    }
+   ]
+  },
+  {
+   "id": "painting",
+   "name": "Painting",
+   "kind": "skill",
+   "aliases": [
+    "exterior painting",
+    "house painting",
+    "interior painting",
+    "painting",
+    "residential painting"
+   ],
+   "related": []
+  },
+  {
+   "id": "pallet-jack-operation",
+   "name": "Pallet Jack Operation",
+   "kind": "skill",
+   "aliases": [
+    "electric pallet jack",
+    "manual pallet jack",
+    "pallet jack",
+    "pallet jack operation",
+    "pallet jacks"
+   ],
+   "related": [
+    {
+     "id": "forklift-operation",
+     "credit": 0.6
+    }
+   ]
+  },
+  {
+   "id": "palliative-care",
+   "name": "Palliative Care",
+   "kind": "skill",
+   "aliases": [
+    "hospice or palliative care familiarity",
+    "palliative care",
+    "palliative care support"
+   ],
+   "related": [
+    {
+     "id": "hospice-and-palliative-care",
+     "credit": 0.9
+    }
+   ]
+  },
+  {
+   "id": "parent-communication",
+   "name": "Parent Communication",
+   "kind": "skill",
+   "aliases": [
+    "communicating with parents",
+    "parent communication"
+   ],
+   "related": []
+  },
+  {
+   "id": "pastry-preparation",
+   "name": "Pastry Preparation",
+   "kind": "skill",
+   "aliases": [
+    "pastries",
+    "pastry",
+    "pastry making",
+    "pastry preparation"
+   ],
+   "related": []
+  },
+  {
+   "id": "patient-check-in",
+   "name": "Patient Check-In",
+   "kind": "skill",
+   "aliases": [
+    "checking in patients",
+    "patient check in",
+    "patient check in and check out",
+    "patient registration"
+   ],
+   "related": [
+    {
+     "id": "front-desk-operations",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "patient-intake",
+   "name": "Patient Intake",
+   "kind": "skill",
+   "aliases": [
+    "patient history intake",
+    "patient intake",
+    "patient rooming",
+    "rooming patients",
+    "taking patient histories"
+   ],
+   "related": []
+  },
+  {
+   "id": "patient-mobility",
+   "name": "Patient Mobility",
+   "kind": "skill",
+   "aliases": [
+    "patient mobility",
+    "patient mobility assistance",
+    "patient transfer and mobility"
+   ],
+   "related": [
+    {
+     "id": "mobility-assistance",
+     "credit": 0.9
+    },
+    {
+     "id": "patient-transfer",
+     "credit": 0.8
+    }
+   ]
+  },
+  {
+   "id": "patient-monitoring",
+   "name": "Patient Monitoring",
+   "kind": "skill",
+   "aliases": [
+    "overnight patient monitoring",
+    "patient monitoring"
+   ],
+   "related": [
+    {
+     "id": "vital-signs-monitoring",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "patient-transfer",
+   "name": "Patient Transfer",
+   "kind": "skill",
+   "aliases": [
+    "patient positioning and transfer",
+    "patient repositioning",
+    "patient transfer",
+    "patient transfer and repositioning",
+    "transfer and repositioning"
+   ],
+   "related": [
+    {
+     "id": "mobility-assistance",
+     "credit": 0.8
+    },
+    {
+     "id": "patient-mobility",
+     "credit": 0.8
+    }
+   ]
+  },
+  {
+   "id": "perc-card",
+   "name": "Illinois PERC Card",
+   "kind": "license",
+   "aliases": [
+    "illinois perc card",
+    "illinois security guard license",
+    "perc",
+    "perc card",
+    "perc license",
+    "permanent employee registration card",
+    "security guard card",
+    "security guard license"
+   ],
+   "related": []
+  },
+  {
+   "id": "performance-analytics",
+   "name": "Performance Analytics",
+   "kind": "skill",
+   "aliases": [
+    "performance analytics",
+    "performance metrics analysis"
+   ],
+   "related": []
+  },
+  {
+   "id": "personal-care",
+   "name": "Personal Care",
+   "kind": "skill",
+   "aliases": [
+    "activities of daily living",
+    "activities of daily living adl assistance",
+    "activities of daily living adl support",
+    "activities of daily living assistance",
+    "activities of daily living support",
+    "adl assistance",
+    "adl support",
+    "care giving",
+    "caregiver",
+    "caregiving",
+    "daily living assistance",
+    "elder care",
+    "elderly care",
+    "home care",
+    "home care aide",
+    "home health aide activities of daily living support",
+    "home health aide personal care assistance",
+    "home health assistance",
+    "in home care",
+    "in home caregiving",
+    "patient care",
+    "patient hygiene and grooming",
+    "patient hygiene and personal care assistance",
+    "patient hygiene assistance",
+    "pca",
+    "personal care",
+    "personal care aide",
+    "personal care assistance",
+    "personal hygiene assistance",
+    "senior care"
+   ],
+   "related": [
+    {
+     "id": "bathing-assistance",
+     "credit": 0.8
+    },
+    {
+     "id": "home-health-aide",
+     "credit": 0.8
+    }
+   ]
+  },
+  {
+   "id": "personal-styling",
+   "name": "Personal Styling",
+   "kind": "skill",
+   "aliases": [
+    "personal styling",
+    "styling advice"
+   ],
+   "related": []
+  },
+  {
+   "id": "pesticide-applicator-license",
+   "name": "Pesticide Applicator License",
+   "kind": "license",
+   "aliases": [
+    "illinois pesticide applicator license",
+    "licensed pesticide applicator",
+    "pesticide applicator license",
+    "pesticide license",
+    "pesticide operator license"
+   ],
+   "related": []
+  },
+  {
+   "id": "phlebotomy",
+   "name": "Phlebotomy",
+   "kind": "skill",
+   "aliases": [
+    "blood collection",
+    "blood draws",
+    "drawing blood",
+    "phlebotomy",
+    "venipuncture"
+   ],
+   "related": [
+    {
+     "id": "specimen-collection-and-handling",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "phlebotomy-certification",
+   "name": "Phlebotomy Certification",
+   "kind": "license",
+   "aliases": [
+    "certified phlebotomist",
+    "certified phlebotomy technician",
+    "phlebotomy certificate",
+    "phlebotomy certification",
+    "phlebotomy technician certification"
+   ],
+   "related": []
+  },
+  {
+   "id": "phone-handling",
+   "name": "Phone Handling",
+   "kind": "skill",
+   "aliases": [
+    "answering phones",
+    "call handling",
+    "inbound call handling",
+    "multi line phone system",
+    "multi line phones",
+    "phone etiquette",
+    "phone handling",
+    "telephone etiquette"
+   ],
+   "related": [
+    {
+     "id": "call-center-operations",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "physical-therapist-license",
+   "name": "Physical Therapist License",
+   "kind": "license",
+   "aliases": [
+    "physical therapist license",
+    "physical therapy license",
+    "pt license"
+   ],
+   "related": []
+  },
+  {
+   "id": "physical-therapy",
+   "name": "Physical Therapy",
+   "kind": "skill",
+   "aliases": [
+    "physical therapy"
+   ],
+   "related": []
+  },
+  {
+   "id": "pipe-fabrication",
+   "name": "Pipe Fabrication",
+   "kind": "skill",
+   "aliases": [
+    "pipe fabrication",
+    "pipe fabrication and fitting"
+   ],
+   "related": []
+  },
+  {
+   "id": "pipe-threading",
+   "name": "Pipe Threading",
+   "kind": "skill",
+   "aliases": [
+    "pipe threading",
+    "pipe threading and fabrication",
+    "pipe threading and grooving"
+   ],
+   "related": []
+  },
+  {
+   "id": "planogram-compliance",
+   "name": "Planogram Compliance",
+   "kind": "skill",
+   "aliases": [
+    "planogram",
+    "planogram compliance",
+    "planogram execution",
+    "planogram setting",
+    "planograms"
+   ],
+   "related": [
+    {
+     "id": "visual-merchandising",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "plating-and-presentation",
+   "name": "Plating and Presentation",
+   "kind": "skill",
+   "aliases": [
+    "food plating and presentation",
+    "food presentation",
+    "plating & food presentation",
+    "plating & presentation",
+    "plating and presentation",
+    "plating presentation",
+    "portioning and plating"
+   ],
+   "related": []
+  },
+  {
+   "id": "plumbing",
+   "name": "Plumbing",
+   "kind": "skill",
+   "aliases": [
+    "general plumbing",
+    "plumbing",
+    "plumbing basics"
+   ],
+   "related": [
+    {
+     "id": "toilet-and-faucet-repair",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "point-of-sale",
+   "name": "Point of Sale (POS)",
+   "kind": "skill",
+   "aliases": [
+    "cash register",
+    "cash register operation",
+    "point of sale",
+    "point of sale operations",
+    "point of sale systems",
+    "pos operation",
+    "pos system operation",
+    "pos systems",
+    "register operation",
+    "retail point of sale",
+    "retail point of sale systems",
+    "retail pos systems"
+   ],
+   "related": [
+    {
+     "id": "cash-handling",
+     "credit": 0.6
+    }
+   ]
+  },
+  {
+   "id": "post-surgical-care",
+   "name": "Post-Surgical Care",
+   "kind": "skill",
+   "aliases": [
+    "post surgical care",
+    "post surgical care observation"
+   ],
+   "related": []
+  },
+  {
+   "id": "postgresql",
+   "name": "PostgreSQL",
+   "kind": "skill",
+   "aliases": [
+    "postgres",
+    "postgresql",
+    "postgresql administration",
+    "postgresql dba"
+   ],
+   "related": [
+    {
+     "id": "sql",
+     "credit": 0.8
+    }
+   ]
+  },
+  {
+   "id": "power-washing",
+   "name": "Power Washing",
+   "kind": "skill",
+   "aliases": [
+    "power washing",
+    "pressure washing"
+   ],
+   "related": []
+  },
+  {
+   "id": "pre-trip-inspection",
+   "name": "Pre-Trip Inspection",
+   "kind": "skill",
+   "aliases": [
+    "dvir",
+    "pre and post trip inspections",
+    "pre trip and post trip inspections",
+    "pre trip inspection",
+    "pre trip inspections",
+    "vehicle inspection reports"
+   ],
+   "related": []
+  },
+  {
+   "id": "prep-cooking",
+   "name": "Prep Cooking",
+   "kind": "skill",
+   "aliases": [
+    "food prep cook",
+    "kitchen prep",
+    "mise en place",
+    "prep cook",
+    "prep cooking",
+    "prep work"
+   ],
+   "related": [
+    {
+     "id": "knife-skills",
+     "credit": 0.7
+    },
+    {
+     "id": "line-cooking",
+     "credit": 0.8
+    },
+    {
+     "id": "meal-preparation",
+     "credit": 0.8
+    }
+   ]
+  },
+  {
+   "id": "preventive-maintenance",
+   "name": "Preventive Maintenance",
+   "kind": "skill",
+   "aliases": [
+    "preventive maintenance",
+    "preventive maintenance protocols",
+    "preventive maintenance scheduling"
+   ],
+   "related": [
+    {
+     "id": "building-maintenance",
+     "credit": 0.7
+    },
+    {
+     "id": "equipment-maintenance",
+     "credit": 0.8
+    }
+   ]
+  },
+  {
+   "id": "problem-solving",
+   "name": "Problem Solving",
+   "kind": "skill",
+   "aliases": [
+    "creative problem solving",
+    "problem solving"
+   ],
+   "related": []
+  },
+  {
+   "id": "process-documentation",
+   "name": "Process Documentation",
+   "kind": "skill",
+   "aliases": [
+    "process documentation",
+    "process documentation & sop development",
+    "sop development",
+    "sop writing"
+   ],
+   "related": []
+  },
+  {
+   "id": "procurement",
+   "name": "Procurement",
+   "kind": "skill",
+   "aliases": [
+    "procurement",
+    "procurement and purchasing"
+   ],
+   "related": [
+    {
+     "id": "inventory-procurement",
+     "credit": 0.8
+    }
+   ]
+  },
+  {
+   "id": "product-knowledge",
+   "name": "Product Knowledge",
+   "kind": "skill",
+   "aliases": [
+    "merchandise knowledge",
+    "product knowledge"
+   ],
+   "related": []
+  },
+  {
+   "id": "project-coordination",
+   "name": "Project Coordination",
+   "kind": "skill",
+   "aliases": [
+    "cross functional project coordination",
+    "project coordination"
+   ],
+   "related": [
+    {
+     "id": "project-management",
+     "credit": 0.8
+    }
+   ]
+  },
+  {
+   "id": "project-management",
+   "name": "Project Management",
+   "kind": "skill",
+   "aliases": [
+    "project management",
+    "project manager"
+   ],
+   "related": [
+    {
+     "id": "project-coordination",
+     "credit": 0.8
+    }
+   ]
+  },
+  {
+   "id": "public-speaking",
+   "name": "Public Speaking",
+   "kind": "skill",
+   "aliases": [
+    "presentation skills",
+    "public speaking"
+   ],
+   "related": []
+  },
+  {
+   "id": "python",
+   "name": "Python",
+   "kind": "skill",
+   "aliases": [
+    "python",
+    "python programmer",
+    "python programming"
+   ],
+   "related": []
+  },
+  {
+   "id": "quality-assurance",
+   "name": "Quality Assurance",
+   "kind": "skill",
+   "aliases": [
+    "call center quality assurance",
+    "quality assurance"
+   ],
+   "related": []
+  },
+  {
+   "id": "quality-control",
+   "name": "Quality Control",
+   "kind": "skill",
+   "aliases": [
+    "quality control",
+    "quality control inspection"
+   ],
+   "related": []
+  },
+  {
+   "id": "railway-operations",
+   "name": "Railway Operations",
+   "kind": "skill",
+   "aliases": [
+    "railway operations",
+    "railway operations knowledge"
+   ],
+   "related": []
+  },
+  {
+   "id": "recipe-adherence",
+   "name": "Recipe Adherence",
+   "kind": "skill",
+   "aliases": [
+    "following recipes",
+    "recipe & spec sheet adherence",
+    "recipe adherence",
+    "recipe execution"
+   ],
+   "related": []
+  },
+  {
+   "id": "recipe-development",
+   "name": "Recipe Development",
+   "kind": "skill",
+   "aliases": [
+    "recipe creation",
+    "recipe development"
+   ],
+   "related": []
+  },
+  {
+   "id": "refrigeration-repair",
+   "name": "Refrigeration Repair",
+   "kind": "skill",
+   "aliases": [
+    "refrigeration repair",
+    "refrigeration systems repair"
+   ],
+   "related": [
+    {
+     "id": "commercial-refrigeration",
+     "credit": 0.8
+    }
+   ]
+  },
+  {
+   "id": "regulatory-compliance",
+   "name": "Regulatory Compliance",
+   "kind": "skill",
+   "aliases": [
+    "regulatory compliance",
+    "regulatory compliance knowledge"
+   ],
+   "related": []
+  },
+  {
+   "id": "reservation-systems",
+   "name": "Reservation Systems",
+   "kind": "skill",
+   "aliases": [
+    "booking systems",
+    "reservation management",
+    "reservation systems",
+    "reservations systems"
+   ],
+   "related": []
+  },
+  {
+   "id": "retail-operations",
+   "name": "Retail Operations",
+   "kind": "skill",
+   "aliases": [
+    "retail operations",
+    "retail operations knowledge"
+   ],
+   "related": []
+  },
+  {
+   "id": "retail-sales",
+   "name": "Retail Sales",
+   "kind": "skill",
+   "aliases": [
+    "fashion retail sales",
+    "floor sales",
+    "retail sales",
+    "sales",
+    "sales associate",
+    "store associate"
+   ],
+   "related": [
+    {
+     "id": "customer-service",
+     "credit": 0.6
+    },
+    {
+     "id": "upselling",
+     "credit": 0.6
+    }
+   ]
+  },
+  {
+   "id": "returns-and-exchanges",
+   "name": "Returns and Exchanges",
+   "kind": "skill",
+   "aliases": [
+    "handling returns",
+    "processing returns",
+    "returns and exchanges",
+    "returns processing"
+   ],
+   "related": []
+  },
+  {
+   "id": "rf-scanner-operation",
+   "name": "RF Scanner Operation",
+   "kind": "skill",
+   "aliases": [
+    "barcode scanner",
+    "barcode scanning",
+    "handheld scanner",
+    "rf gun",
+    "rf scanner",
+    "rf scanner operation",
+    "rf scanning"
+   ],
+   "related": []
+  },
+  {
+   "id": "rigging-and-signaling",
+   "name": "Rigging and Signaling",
+   "kind": "skill",
+   "aliases": [
+    "rigging and crane signaling",
+    "rigging and signaling"
+   ],
+   "related": []
+  },
+  {
+   "id": "robot-programming",
+   "name": "Robot Programming",
+   "kind": "skill",
+   "aliases": [
+    "robot programming"
+   ],
+   "related": []
+  },
+  {
+   "id": "robotic-systems-troubleshooting",
+   "name": "Robotic Systems Troubleshooting",
+   "kind": "skill",
+   "aliases": [
+    "robot troubleshooting",
+    "robotic systems troubleshooting"
+   ],
+   "related": []
+  },
+  {
+   "id": "robotics",
+   "name": "Robotics",
+   "kind": "skill",
+   "aliases": [
+    "robotic systems",
+    "robotics"
+   ],
+   "related": []
+  },
+  {
+   "id": "roofing-safety",
+   "name": "Roofing Safety",
+   "kind": "skill",
+   "aliases": [
+    "roof safety",
+    "roofing safety"
+   ],
+   "related": [
+    {
+     "id": "fall-protection",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "room-cleaning",
+   "name": "Room Cleaning",
+   "kind": "skill",
+   "aliases": [
+    "bed making",
+    "guest room cleaning",
+    "hotel housekeeping",
+    "making beds",
+    "room attendant",
+    "room cleaning",
+    "room turnover"
+   ],
+   "related": [
+    {
+     "id": "cleaning-and-sanitizing",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "route-planning",
+   "name": "Route Planning",
+   "kind": "skill",
+   "aliases": [
+    "delivery route planning",
+    "route optimization",
+    "route planning"
+   ],
+   "related": []
+  },
+  {
+   "id": "sales-prospecting",
+   "name": "Sales Prospecting",
+   "kind": "skill",
+   "aliases": [
+    "linkedin prospecting",
+    "prospecting",
+    "sales prospecting"
+   ],
+   "related": [
+    {
+     "id": "lead-generation",
+     "credit": 0.8
+    }
+   ]
+  },
+  {
+   "id": "sauce-and-stock-preparation",
+   "name": "Sauce and Stock Preparation",
+   "kind": "skill",
+   "aliases": [
+    "sauce and stock preparation",
+    "sauce making",
+    "sauce preparation",
+    "stock preparation"
+   ],
+   "related": []
+  },
+  {
+   "id": "schedule-management",
+   "name": "Schedule Management",
+   "kind": "skill",
+   "aliases": [
+    "calendar & schedule management",
+    "calendar and schedule management",
+    "schedule management"
+   ],
+   "related": [
+    {
+     "id": "calendar-management",
+     "credit": 0.9
+    },
+    {
+     "id": "scheduling-management",
+     "credit": 0.9
+    }
+   ]
+  },
+  {
+   "id": "scheduling",
+   "name": "Scheduling",
+   "kind": "skill",
+   "aliases": [
+    "scheduling",
+    "scheduling and dispatching",
+    "time tracking and scheduling"
+   ],
+   "related": []
+  },
+  {
+   "id": "scheduling-management",
+   "name": "Scheduling Management",
+   "kind": "skill",
+   "aliases": [
+    "calendar and meeting management",
+    "calendar and scheduling management",
+    "scheduling and coordination",
+    "scheduling management"
+   ],
+   "related": [
+    {
+     "id": "calendar-management",
+     "credit": 0.9
+    },
+    {
+     "id": "schedule-management",
+     "credit": 0.9
+    }
+   ]
+  },
+  {
+   "id": "security-architecture",
+   "name": "Security Architecture",
+   "kind": "skill",
+   "aliases": [
+    "security architecture",
+    "security architecture design"
+   ],
+   "related": []
+  },
+  {
+   "id": "security-patrol",
+   "name": "Security Patrol",
+   "kind": "skill",
+   "aliases": [
+    "foot patrol",
+    "mobile patrol",
+    "patrol",
+    "patrolling",
+    "security patrol",
+    "security rounds"
+   ],
+   "related": []
+  },
+  {
+   "id": "sensor-integration",
+   "name": "Sensor Integration",
+   "kind": "skill",
+   "aliases": [
+    "sensor integration"
+   ],
+   "related": []
+  },
+  {
+   "id": "seo",
+   "name": "SEO",
+   "kind": "skill",
+   "aliases": [
+    "search engine optimization",
+    "seo"
+   ],
+   "related": []
+  },
+  {
+   "id": "server-administration",
+   "name": "Server Administration",
+   "kind": "skill",
+   "aliases": [
+    "server administration",
+    "server management",
+    "system administration",
+    "systems administration"
+   ],
+   "related": []
+  },
+  {
+   "id": "servsafe-manager",
+   "name": "ServSafe Manager Certification",
+   "kind": "license",
+   "aliases": [
+    "certified food protection manager",
+    "cfpm",
+    "food protection manager certification",
+    "food service sanitation manager certificate",
+    "food service sanitation manager certification",
+    "servsafe manager",
+    "servsafe manager certificate",
+    "servsafe manager certification"
+   ],
+   "related": []
+  },
+  {
+   "id": "shelf-and-wall-unit-installation",
+   "name": "Shelf and Wall Unit Installation",
+   "kind": "skill",
+   "aliases": [
+    "shelf and wall unit installation",
+    "shelf installation",
+    "shelving installation"
+   ],
+   "related": []
+  },
+  {
+   "id": "shelf-stocking",
+   "name": "Shelf Stocking",
+   "kind": "skill",
+   "aliases": [
+    "merchandise stocking",
+    "replenishment",
+    "restocking",
+    "shelf replenishment",
+    "shelf stocking",
+    "stocking",
+    "stocking shelves"
+   ],
+   "related": [
+    {
+     "id": "inventory-management",
+     "credit": 0.6
+    }
+   ]
+  },
+  {
+   "id": "shipping-and-receiving",
+   "name": "Shipping and Receiving",
+   "kind": "skill",
+   "aliases": [
+    "receiving",
+    "receiving shipments",
+    "shipping & receiving",
+    "shipping and receiving",
+    "shipping receiving"
+   ],
+   "related": [
+    {
+     "id": "inventory-management",
+     "credit": 0.6
+    },
+    {
+     "id": "shipping-documentation",
+     "credit": 0.7
+    },
+    {
+     "id": "warehouse",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "shipping-documentation",
+   "name": "Shipping Documentation",
+   "kind": "skill",
+   "aliases": [
+    "bill of lading",
+    "bills of lading",
+    "packing slips",
+    "shipping documentation",
+    "shipping paperwork"
+   ],
+   "related": [
+    {
+     "id": "shipping-and-receiving",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "smoke-and-co-detector-installation",
+   "name": "Smoke and CO Detector Installation",
+   "kind": "skill",
+   "aliases": [
+    "smoke and co detector installation",
+    "smoke detector installation"
+   ],
+   "related": []
+  },
+  {
+   "id": "snow-removal",
+   "name": "Snow Removal",
+   "kind": "skill",
+   "aliases": [
+    "ice melt and salt application",
+    "sidewalk and walkway shoveling",
+    "snow blower operation",
+    "snow plowing",
+    "snow removal",
+    "snow shoveling"
+   ],
+   "related": []
+  },
+  {
+   "id": "software-development",
+   "name": "Software Development",
+   "kind": "skill",
+   "aliases": [
+    "coding",
+    "computer programming",
+    "programming",
+    "software development",
+    "software engineering"
+   ],
+   "related": [
+    {
+     "id": "full-stack-development",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "software-installation",
+   "name": "Software Installation",
+   "kind": "skill",
+   "aliases": [
+    "software installation",
+    "software installation and setup"
+   ],
+   "related": []
+  },
+  {
+   "id": "solar-inverter-installation",
+   "name": "Solar Inverter Installation",
+   "kind": "skill",
+   "aliases": [
+    "inverter installation",
+    "inverter setup",
+    "solar inverter installation"
+   ],
+   "related": []
+  },
+  {
+   "id": "solar-panel-installation",
+   "name": "Solar Panel Installation",
+   "kind": "skill",
+   "aliases": [
+    "install solar energy systems",
+    "solar energy systems installation",
+    "solar installation",
+    "solar panel installation",
+    "solar pv installation"
+   ],
+   "related": []
+  },
+  {
+   "id": "spanish-language",
+   "name": "Spanish",
+   "kind": "skill",
+   "aliases": [
+    "bilingual english and spanish",
+    "bilingual english spanish",
+    "bilingual spanish",
+    "bilingual spanish english communication",
+    "fluent in spanish",
+    "spanish",
+    "spanish english bilingual",
+    "spanish fluency",
+    "spanish language",
+    "spanish language fluency",
+    "spanish language proficiency",
+    "spanish speaker",
+    "spanish speaking"
+   ],
+   "related": []
+  },
+  {
+   "id": "specimen-collection-and-handling",
+   "name": "Specimen Collection and Handling",
+   "kind": "skill",
+   "aliases": [
+    "lab specimen handling",
+    "specimen collection",
+    "specimen collection and handling",
+    "specimen handling",
+    "specimen labeling",
+    "specimen processing"
+   ],
+   "related": [
+    {
+     "id": "phlebotomy",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "sql",
+   "name": "SQL",
+   "kind": "skill",
+   "aliases": [
+    "sql",
+    "sql optimization",
+    "sql queries"
+   ],
+   "related": [
+    {
+     "id": "postgresql",
+     "credit": 0.8
+    }
+   ]
+  },
+  {
+   "id": "staff-supervision",
+   "name": "Staff Supervision",
+   "kind": "skill",
+   "aliases": [
+    "management and supervision",
+    "staff supervision",
+    "staff supervision and coordination",
+    "staff supervision and leadership",
+    "supervision"
+   ],
+   "related": [
+    {
+     "id": "team-leadership",
+     "credit": 0.8
+    }
+   ]
+  },
+  {
+   "id": "staff-training",
+   "name": "Staff Training",
+   "kind": "skill",
+   "aliases": [
+    "employee training",
+    "staff training",
+    "staff training and development",
+    "staff training and supervision",
+    "team training"
+   ],
+   "related": []
+  },
+  {
+   "id": "stainless-steel-welding",
+   "name": "Stainless Steel Welding",
+   "kind": "skill",
+   "aliases": [
+    "stainless steel welding",
+    "welding stainless steel"
+   ],
+   "related": [
+    {
+     "id": "welding",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "steam-systems",
+   "name": "Steam Systems",
+   "kind": "skill",
+   "aliases": [
+    "high pressure steam systems",
+    "steam systems"
+   ],
+   "related": []
+  },
+  {
+   "id": "student-assessment",
+   "name": "Student Assessment",
+   "kind": "skill",
+   "aliases": [
+    "student assessment",
+    "student assessments"
+   ],
+   "related": []
+  },
+  {
+   "id": "suspension-and-alignment",
+   "name": "Suspension and Alignment",
+   "kind": "skill",
+   "aliases": [
+    "suspension & alignment",
+    "suspension and alignment",
+    "suspension repair",
+    "wheel alignment"
+   ],
+   "related": []
+  },
+  {
+   "id": "system-design",
+   "name": "System Design",
+   "kind": "skill",
+   "aliases": [
+    "system design"
+   ],
+   "related": []
+  },
+  {
+   "id": "system-monitoring",
+   "name": "System Monitoring",
+   "kind": "skill",
+   "aliases": [
+    "server monitoring",
+    "system monitoring",
+    "system monitoring & troubleshooting"
+   ],
+   "related": []
+  },
+  {
+   "id": "table-service",
+   "name": "Table Service",
+   "kind": "skill",
+   "aliases": [
+    "fine dining service",
+    "food & beverage service",
+    "food and beverage service",
+    "restaurant server",
+    "restaurant serving",
+    "table service",
+    "waiting tables"
+   ],
+   "related": [
+    {
+     "id": "banquet-service",
+     "credit": 0.7
+    },
+    {
+     "id": "order-taking",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "teaching",
+   "name": "Teaching",
+   "kind": "skill",
+   "aliases": [
+    "classroom teaching",
+    "elementary teaching",
+    "teaching"
+   ],
+   "related": []
+  },
+  {
+   "id": "teaching-license",
+   "name": "Teaching License",
+   "kind": "license",
+   "aliases": [
+    "professional educator license",
+    "teacher certification",
+    "teacher license",
+    "teaching certificate",
+    "teaching license"
+   ],
+   "related": []
+  },
+  {
+   "id": "team-leadership",
+   "name": "Team Leadership",
+   "kind": "skill",
+   "aliases": [
+    "team leadership",
+    "team leadership and supervision",
+    "team management"
+   ],
+   "related": [
+    {
+     "id": "staff-supervision",
+     "credit": 0.8
+    }
+   ]
+  },
+  {
+   "id": "teamwork",
+   "name": "Teamwork",
+   "kind": "skill",
+   "aliases": [
+    "team player",
+    "team work",
+    "teamwork"
+   ],
+   "related": []
+  },
+  {
+   "id": "technical-documentation",
+   "name": "Technical Documentation",
+   "kind": "skill",
+   "aliases": [
+    "technical documentation",
+    "technical documentation & knowledge management",
+    "technical writing"
+   ],
+   "related": []
+  },
+  {
+   "id": "therapeutic-diets",
+   "name": "Therapeutic Diets",
+   "kind": "skill",
+   "aliases": [
+    "diet orders",
+    "meal preparation for medical diets",
+    "medical diets",
+    "modified diets",
+    "special diets",
+    "texture modified diets",
+    "therapeutic diets"
+   ],
+   "related": []
+  },
+  {
+   "id": "therapeutic-exercise",
+   "name": "Therapeutic Exercise",
+   "kind": "skill",
+   "aliases": [
+    "therapeutic exercise",
+    "therapeutic exercise assistance",
+    "therapeutic exercise support"
+   ],
+   "related": []
+  },
+  {
+   "id": "tig-welding",
+   "name": "TIG Welding",
+   "kind": "skill",
+   "aliases": [
+    "gtaw tig welding",
+    "tig welding"
+   ],
+   "related": [
+    {
+     "id": "welding",
+     "credit": 0.8
+    }
+   ]
+  },
+  {
+   "id": "tile-installation",
+   "name": "Tile Installation",
+   "kind": "skill",
+   "aliases": [
+    "tile installation",
+    "tile setting",
+    "tiling"
+   ],
+   "related": []
+  },
+  {
+   "id": "time-management",
+   "name": "Time Management",
+   "kind": "skill",
+   "aliases": [
+    "time management"
+   ],
+   "related": []
+  },
+  {
+   "id": "toilet-and-faucet-repair",
+   "name": "Toilet and Faucet Repair",
+   "kind": "skill",
+   "aliases": [
+    "faucet repair",
+    "toilet and faucet repair",
+    "toilet repair"
+   ],
+   "related": [
+    {
+     "id": "plumbing",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "translation-and-interpretation",
+   "name": "Translation and Interpretation",
+   "kind": "skill",
+   "aliases": [
+    "interpreting",
+    "translating",
+    "translation",
+    "translation and interpretation"
+   ],
+   "related": [
+    {
+     "id": "medical-interpreting",
+     "credit": 0.8
+    }
+   ]
+  },
+  {
+   "id": "transmission-repair",
+   "name": "Transmission Repair",
+   "kind": "skill",
+   "aliases": [
+    "transmission repair",
+    "transmission service"
+   ],
+   "related": []
+  },
+  {
+   "id": "transportation-assistance",
+   "name": "Transportation Assistance",
+   "kind": "skill",
+   "aliases": [
+    "client transportation",
+    "driving clients",
+    "errands",
+    "running errands",
+    "transportation",
+    "transportation assistance"
+   ],
+   "related": [
+    {
+     "id": "driving",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "travel-coordination",
+   "name": "Travel Coordination",
+   "kind": "skill",
+   "aliases": [
+    "international travel coordination",
+    "travel coordination",
+    "travel planning"
+   ],
+   "related": []
+  },
+  {
+   "id": "tree-and-shrub-trimming",
+   "name": "Tree and Shrub Trimming",
+   "kind": "skill",
+   "aliases": [
+    "hedge trimming",
+    "pruning",
+    "shrub trimming",
+    "tree and shrub trimming",
+    "tree trimming"
+   ],
+   "related": []
+  },
+  {
+   "id": "tube-feeding",
+   "name": "Tube Feeding",
+   "kind": "skill",
+   "aliases": [
+    "tube feeding",
+    "tube feeding support"
+   ],
+   "related": []
+  },
+  {
+   "id": "tv-mounting",
+   "name": "TV Mounting",
+   "kind": "skill",
+   "aliases": [
+    "tv mounting",
+    "tv mounting articulating and full motion bracket installation",
+    "tv mounting cable concealment and in wall routing",
+    "tv mounting fireplace and brick surface mounting",
+    "tv mounting stud finder and wall anchoring"
+   ],
+   "related": []
+  },
+  {
+   "id": "typing",
+   "name": "Typing",
+   "kind": "skill",
+   "aliases": [
+    "keyboarding",
+    "touch typing",
+    "typing",
+    "typing speed"
+   ],
+   "related": [
+    {
+     "id": "data-entry",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "upselling",
+   "name": "Upselling",
+   "kind": "skill",
+   "aliases": [
+    "cross selling",
+    "suggestive selling",
+    "upselling",
+    "upselling and cross selling"
+   ],
+   "related": [
+    {
+     "id": "retail-sales",
+     "credit": 0.6
+    }
+   ]
+  },
+  {
+   "id": "user-access-management",
+   "name": "User Access Management",
+   "kind": "skill",
+   "aliases": [
+    "identity and access management",
+    "user access & permissions",
+    "user access management"
+   ],
+   "related": []
+  },
+  {
+   "id": "valid-drivers-license",
+   "name": "Valid Driver's License",
+   "kind": "license",
+   "aliases": [
+    "current driver's license",
+    "driver license",
+    "driver's license",
+    "drivers license",
+    "valid driver license",
+    "valid driver's license",
+    "valid drivers license",
+    "valid illinois driver's license"
+   ],
+   "related": []
+  },
+  {
+   "id": "vendor-management",
+   "name": "Vendor Management",
+   "kind": "skill",
+   "aliases": [
+    "supplier management",
+    "supplier relations",
+    "vendor management",
+    "vendor relations"
+   ],
+   "related": []
+  },
+  {
+   "id": "vendor-negotiation",
+   "name": "Vendor Negotiation",
+   "kind": "skill",
+   "aliases": [
+    "vendor negotiation",
+    "vendor negotiation and purchasing"
+   ],
+   "related": []
+  },
+  {
+   "id": "virtualization",
+   "name": "Virtualization",
+   "kind": "skill",
+   "aliases": [
+    "hyper v",
+    "virtualization",
+    "vmware"
+   ],
+   "related": []
+  },
+  {
+   "id": "visual-merchandising",
+   "name": "Visual Merchandising",
+   "kind": "skill",
+   "aliases": [
+    "merchandising",
+    "product display",
+    "store displays",
+    "visual merchandising"
+   ],
+   "related": [
+    {
+     "id": "planogram-compliance",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "vital-signs-monitoring",
+   "name": "Vital Signs Monitoring",
+   "kind": "skill",
+   "aliases": [
+    "blood pressure monitoring",
+    "health monitoring & vital signs observation",
+    "home health aide vital signs monitoring",
+    "monitoring vital signs",
+    "taking vitals",
+    "vital signs",
+    "vital signs monitoring",
+    "vital signs observation",
+    "vitals"
+   ],
+   "related": [
+    {
+     "id": "patient-monitoring",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "warehouse",
+   "name": "Warehouse Operations",
+   "kind": "skill",
+   "aliases": [
+    "fulfillment",
+    "warehouse",
+    "warehouse associate",
+    "warehouse experience",
+    "warehouse operations",
+    "warehouse work"
+   ],
+   "related": [
+    {
+     "id": "material-handling",
+     "credit": 0.7
+    },
+    {
+     "id": "order-picking-and-packing",
+     "credit": 0.7
+    },
+    {
+     "id": "shipping-and-receiving",
+     "credit": 0.7
+    }
+   ]
+  },
+  {
+   "id": "warehouse-management",
+   "name": "Warehouse Management",
+   "kind": "skill",
+   "aliases": [
+    "warehouse management",
+    "warehouse supervision"
+   ],
+   "related": []
+  },
+  {
+   "id": "waste-removal",
+   "name": "Waste Removal",
+   "kind": "skill",
+   "aliases": [
+    "garbage removal",
+    "recycling and waste removal",
+    "trash collection",
+    "trash removal",
+    "waste removal"
+   ],
+   "related": []
+  },
+  {
+   "id": "welding",
+   "name": "Welding",
+   "kind": "skill",
+   "aliases": [
+    "mig tig welding",
+    "welding"
+   ],
+   "related": [
+    {
+     "id": "stainless-steel-welding",
+     "credit": 0.7
+    },
+    {
+     "id": "tig-welding",
+     "credit": 0.8
+    }
+   ]
+  },
+  {
+   "id": "welding-certification",
+   "name": "Welding Certification",
+   "kind": "license",
+   "aliases": [
+    "aws certified welder",
+    "aws d11 certification",
+    "certified welder",
+    "welding certificate",
+    "welding certification"
+   ],
+   "related": []
+  },
+  {
+   "id": "window-screen-repair",
+   "name": "Window Screen Repair",
+   "kind": "skill",
+   "aliases": [
+    "screen repair",
+    "window screen repair",
+    "window screen repair and replacement"
+   ],
+   "related": []
+  },
+  {
+   "id": "windows-server-administration",
+   "name": "Windows Server Administration",
+   "kind": "skill",
+   "aliases": [
+    "windows server",
+    "windows server administration"
+   ],
+   "related": []
+  },
+  {
+   "id": "work-order-management",
+   "name": "Work Order Management",
+   "kind": "skill",
+   "aliases": [
+    "work order management",
+    "work order management systems"
+   ],
+   "related": []
+  },
+  {
+   "id": "wound-care",
+   "name": "Wound Care",
+   "kind": "skill",
+   "aliases": [
+    "dressing changes",
+    "wound care",
+    "wound care assistance",
+    "wound care awareness",
+    "wound care basics",
+    "wound care observation",
+    "wound care observation and reporting",
+    "wound care support"
+   ],
+   "related": []
+  },
+  {
+   "id": "written-communication",
+   "name": "Written Communication",
+   "kind": "skill",
+   "aliases": [
+    "professional written communication",
+    "writing",
+    "written communication"
+   ],
+   "related": []
+  },
+  {
+   "id": "zendesk",
+   "name": "Zendesk",
+   "kind": "skill",
+   "aliases": [
+    "zendesk"
+   ],
+   "related": []
+  }
+ ]
+}

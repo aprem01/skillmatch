@@ -1,0 +1,87 @@
+/**
+ * Person mapper: a worker's saved skill terms → dictionary skill ids.
+ *
+ * Deterministic lookups only, never a guess. For each term we try, in
+ * order, and stop at the first alias hit:
+ *   1. the normalised term (normalisation strips a trailing "(Industry)")
+ *   2. the same with "&" and "and" swapped
+ *   3. the same with the last word's number flipped ("services" ↔ "service")
+ *   4. for "Parent: Detail" terms, the detail, then the parent, each via 1–3
+ *      ("TV Mounting: Fireplace Mounting" → TV Mounting)
+ * A term that misses everything is reported in `unmapped`, exactly as
+ * given, so callers can show "not used for matching yet" and log it.
+ *
+ * Licenses a mapped license proves (`implies`, e.g. CDL Class A ⇒ CDL) are
+ * appended after the mapped ids.
+ */
+import { loadDictionary, normalizeTerm, type DictionaryIndex } from "./dictionary";
+
+function variants(n: string): string[] {
+  const out = [n];
+  if (n.includes(" & ")) out.push(n.replace(/ & /g, " and "));
+  if (n.includes(" and ")) out.push(n.replace(/ and /g, " & "));
+  for (const v of [...out]) {
+    const m = /^(.*\b)([a-z]{3,})$/.exec(v);
+    if (!m) continue;
+    const last = m[2];
+    if (last.endsWith("s") && !last.endsWith("ss")) out.push(m[1] + last.slice(0, -1));
+    else out.push(m[1] + last + "s");
+  }
+  return out;
+}
+
+function lookup(term: string, idx: DictionaryIndex): string | null {
+  const n = normalizeTerm(term);
+  if (!n) return null;
+  for (const v of variants(n)) {
+    const id = idx.byAlias.get(v);
+    if (id) return id;
+  }
+  return null;
+}
+
+/** Map one term to a dictionary id, or null. */
+export function mapPersonSkill(term: string, idx: DictionaryIndex = loadDictionary()): string | null {
+  const direct = lookup(term, idx);
+  if (direct) return direct;
+  const colon = term.indexOf(":");
+  if (colon > 0) {
+    return lookup(term.slice(colon + 1), idx) ?? lookup(term.slice(0, colon), idx);
+  }
+  return null;
+}
+
+export function mapPersonSkills(
+  terms: string[],
+  idx: DictionaryIndex = loadDictionary(),
+): { ids: string[]; unmapped: string[] } {
+  const ids: string[] = [];
+  const unmapped: string[] = [];
+  const seenIds = new Set<string>();
+  const seenUnmapped = new Set<string>();
+  for (const term of terms) {
+    if (!normalizeTerm(term)) continue;
+    const id = mapPersonSkill(term, idx);
+    if (id) {
+      if (!seenIds.has(id)) {
+        seenIds.add(id);
+        ids.push(id);
+      }
+    } else {
+      const key = normalizeTerm(term);
+      if (!seenUnmapped.has(key)) {
+        seenUnmapped.add(key);
+        unmapped.push(term);
+      }
+    }
+  }
+  for (const id of [...ids]) {
+    for (const t of idx.implies?.(id) ?? []) {
+      if (!seenIds.has(t)) {
+        seenIds.add(t);
+        ids.push(t);
+      }
+    }
+  }
+  return { ids, unmapped };
+}

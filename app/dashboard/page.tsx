@@ -394,6 +394,8 @@ export default function DashboardPage() {
                     role: j.title,
                     requiredSkills: j.requiredSkills || [],
                     optionalSkills: j.optionalSkills || [],
+                    // Used only when MATCH_ENGINE=v2 (the job's verified skill tags).
+                    jobId: j.id,
                   }),
                 });
                 const cj = await r.json();
