@@ -264,6 +264,8 @@ function CandidatesContent() {
             requiredSkills: required,
             optionalSkills: optional,
             role: job.selectedRole || job.roleInput || job.role || null,
+            // Used only when MATCH_ENGINE=v2 (the job's verified skill tags).
+            jobId: typeof job.id === "string" ? job.id : undefined,
           }),
         });
         if (!res.ok) throw new Error(`status ${res.status}`);

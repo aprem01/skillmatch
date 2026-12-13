@@ -4,6 +4,8 @@ import { classifySkillCluster } from "@/lib/taxonomy";
 import { expandWithSynonyms } from "@/lib/equivalencies";
 import { expandWithAliases } from "@/lib/skill-aliases";
 import { expandWithConcepts } from "@/lib/skill-concepts.generated";
+import { ELIGIBLE_CANDIDATE_WHERE } from "@/lib/candidate-match/eligibility";
+import { queryCandidatesV2, type CandidatesV2Result } from "@/lib/candidate-match/v2";
 
 export const dynamic = "force-dynamic";
 
@@ -18,6 +20,10 @@ interface Candidate {
   totalOptional: number;
   /** "real" = pulled from UserSkill table; "mock" = generated for demo */
   source: "real" | "mock";
+  /** MATCH_ENGINE=v2 only: "strong" | "stretch". */
+  fitTier?: string;
+  /** MATCH_ENGINE=v2 only: plain-language reasons for the recruiter. */
+  explanation?: CandidatesV2Result["candidates"][number]["explanation"];
 }
 
 /** Fire-and-forget analytics log — never blocks user response */
@@ -34,16 +40,28 @@ async function logEvent(event: string, metadata: Record<string, unknown>) {
 export async function POST(req: Request) {
   const startTime = Date.now();
   try {
-    const { requiredSkills, optionalSkills, role } = await req.json();
+    const { requiredSkills, optionalSkills, role, jobId } = await req.json();
     const required: string[] = requiredSkills || [];
     const optional: string[] = optionalSkills || [];
+    // MATCH_ENGINE=v2: the shared skill-match engine (lib/candidate-match/v2).
+    // Unset, everything below runs exactly as before.
+    const v2: CandidatesV2Result | null =
+      process.env.MATCH_ENGINE === "v2"
+        ? await queryCandidatesV2(prisma, {
+            required,
+            optional,
+            jobId: typeof jobId === "string" ? jobId : null,
+          })
+        : null;
 
     // ── Real candidates only (Caroline 8/26 Round 8 rule) ──────────
     // Query the shared UserSkill pool. FPO / mock candidates must never
     // be presented as real matches — the recruiter sees a proper empty
     // state instead. generateMockCandidates() is kept for explicit UI
     // testing but is gated behind NEXT_PUBLIC_ALLOW_MOCK_CANDIDATES.
-    const realCandidates = await queryRealCandidates(required, optional);
+    const realCandidates: Candidate[] = v2
+      ? v2.candidates
+      : await queryRealCandidates(required, optional);
     const allowMock =
       process.env.NEXT_PUBLIC_ALLOW_MOCK_CANDIDATES === "1" &&
       (req.headers.get("x-mock-candidates") === "1");
@@ -74,6 +92,13 @@ export async function POST(req: Request) {
       durationMs: Date.now() - startTime,
       isEmpty: candidates.length === 0,
       source: realCandidates.length > 0 ? "real" : "mock",
+      ...(v2
+        ? {
+            engine: "v2",
+            tagSource: v2.tagSource,
+            notUsedForMatching: v2.notUsedForMatching.slice(0, 12),
+          }
+        : {}),
     });
 
     return NextResponse.json({
@@ -83,6 +108,7 @@ export async function POST(req: Request) {
         confidence: cluster.confidence,
       },
       source: realCandidates.length > 0 ? "real" : "mock",
+      ...(v2 ? { notUsedForMatching: v2.notUsedForMatching } : {}),
     });
   } catch (error) {
     const errMsg = error instanceof Error ? error.message : "Unknown";
@@ -142,31 +168,9 @@ async function queryRealCandidates(
         in: Array.from(expanded),
         mode: "insensitive",
       },
-      // Caroline / pre-launch integrity, 2026-11-04: this used to require
-      // only an anonymousHandle, so 92 of 100 "candidates" shown to
-      // employers were seeded fixtures with no email address — handles
-      // like demoloori137 and test_anna_60660. An employer paying to
-      // contact one would be contacting nobody.
-      //
-      // profileComplete is NOT a usable filter: the fixtures were seeded
-      // with it set to true. Reachability is the real test — an email to
-      // send to, and a password, meaning a person actually registered.
-      user: {
-        anonymousHandle: { not: null },
-        email: { not: null },
-        passwordHash: { not: null },
-        // example.com / .invalid / .test are IANA-reserved and can never
-        // belong to a real person, so a seeded fixture that happens to
-        // carry credentials still cannot reach an employer. Belt and
-        // braces: one such row (test_r8_hha_top_60660) survived the
-        // reachability filter because it had both an email and a hash.
-        NOT: [
-          { email: { endsWith: "@example.com" } },
-          { email: { endsWith: "@example.org" } },
-          { email: { endsWith: ".invalid" } },
-          { email: { endsWith: ".test" } },
-        ],
-      },
+      // Reachability rules (and their history) live in
+      // lib/candidate-match/eligibility.ts, shared with the v2 ranker.
+      user: ELIGIBLE_CANDIDATE_WHERE,
     },
     select: {
       normalizedTerm: true,
