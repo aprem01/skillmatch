@@ -112,7 +112,7 @@ export function scoredTerms(result: FitResult): ScoredTerm[] | undefined {
  * The services pass RECOMMENDED_EVIDENCE_PRIOR; its value is chosen on the
  * gold set (scripts/match-eval), not guessed.
  */
-export const RECOMMENDED_EVIDENCE_PRIOR = 0.5;
+export const RECOMMENDED_EVIDENCE_PRIOR = 1;
 
 export interface ScoreOptions {
   evidencePrior?: number;

@@ -13,9 +13,15 @@ describe("evidence prior", () => {
   });
 
   it("one common matched skill is no longer a Strong fit", () => {
-    const r = scoreFit(["customer-service"], [req("customer-service")], idx, common, { evidencePrior: RECOMMENDED_EVIDENCE_PRIOR });
+    const r = scoreFit(["customer-service"], [req("customer-service")], idx, common, { evidencePrior: 0.5 });
     expect(r.fit).toBeCloseTo(0.5);
     expect(r.tier).toBe("stretch");
+  });
+
+  it("at the recommended prior, one common matched skill is too thin to show", () => {
+    const r = scoreFit(["customer-service"], [req("customer-service")], idx, common, { evidencePrior: RECOMMENDED_EVIDENCE_PRIOR });
+    expect(r.fit).toBeCloseTo(1 / 3);
+    expect(r.tier).not.toBe("strong");
   });
 
   it("a job covered on several skills is still Strong", () => {
