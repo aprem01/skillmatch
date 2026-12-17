@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { requireRecruiter, isAuthError } from "@/lib/recruiter-session";
+import { requireRecruiter, requireVerifiedRecruiter, isAuthError } from "@/lib/recruiter-session";
 import { screenInput, BLOCK_MESSAGE_EMPLOYER } from "@/lib/safety";
+import { jobTagsFromEmployerSkills } from "@/lib/match-engine/employer-tags";
+import { DICTIONARY_VERSION, TAGGER_VERSION } from "@/lib/match-engine/version";
 
 export const dynamic = "force-dynamic";
 
@@ -11,8 +13,7 @@ export const dynamic = "force-dynamic";
  * Returns the recruiter's jobs (open by default). Powers the
  * Skilmatch dashboard, which used to render hardcoded fixture data.
  *
- * Falls back to a demo recruiter when no email is provided so /dashboard
- * still has something to render for unauthenticated demo browsers.
+ * Session-scoped: 401 when not logged in.
  */
 export async function GET(req: Request) {
   const url = new URL(req.url);
@@ -30,7 +31,8 @@ export async function GET(req: Request) {
         isActive: status === "open",
       },
       include: {
-        requiredSkills: { select: { normalizedTerm: true } },
+        // The employer's own words only, not the matching tags beside them.
+        requiredSkills: { where: { skillId: null }, select: { normalizedTerm: true } },
         _count: { select: { applications: true } },
       },
       orderBy: { postedAt: "desc" },
@@ -96,7 +98,6 @@ export async function POST(req: Request) {
     const {
       recruiterEmail,
       role,
-      employer,
       location,
       vertical,
       description,
@@ -108,7 +109,7 @@ export async function POST(req: Request) {
       optionalSkills,
     } = body;
 
-    const who = requireRecruiter(req, recruiterEmail);
+    const who = await requireVerifiedRecruiter(req, recruiterEmail);
     if (isAuthError(who)) return who;
     if (!role || !location) {
       return NextResponse.json(
@@ -160,10 +161,22 @@ export async function POST(req: Request) {
       }
     }
 
+    const strings = (v: unknown): string[] =>
+      Array.isArray(v) ? v.filter((t): t is string => typeof t === "string" && t.trim().length > 0) : [];
+    const required = strings(requiredSkills);
+    const optional = strings(optionalSkills);
+    // PayRanker only matches on tagged skills. Tag now, from the employer's
+    // own list, so workers see the job at once instead of after the next
+    // tagging run. If nothing maps, leave it for that run.
+    const { tags } = jobTagsFromEmployerSkills(required, optional);
+
+    // One nested write: a job can never be saved without its skills.
     const created = await prisma.job.create({
       data: {
         title: role,
-        employer: employer || "Your Company",
+        // From the verified profile, never the request: jobseekers see it.
+        employer: who.companyName,
+        source: "employer",
         location,
         vertical: vertical || "other",
         description: description || "",
@@ -176,20 +189,30 @@ export async function POST(req: Request) {
         shiftType: shiftType || "full_time",
         isActive: true,
         recruiterEmail: who.email,
-        optionalSkills: Array.isArray(optionalSkills) ? optionalSkills : [],
+        optionalSkills: optional,
+        ...(tags.length > 0
+          ? { taggedVersion: TAGGER_VERSION * 1000 + DICTIONARY_VERSION, taggedAt: new Date() }
+          : {}),
+        requiredSkills: {
+          create: [
+            ...required.map((s) => ({
+              normalizedTerm: s,
+              proficiencyLevel: "intermediate",
+              isRequired: true,
+            })),
+            ...tags.map((t) => ({
+              normalizedTerm: t.evidence ?? t.skillId,
+              proficiencyLevel: "unspecified",
+              isRequired: t.importance === "required",
+              skillId: t.skillId,
+              importance: t.importance,
+              evidence: t.evidence,
+              taggerVersion: TAGGER_VERSION,
+            })),
+          ],
+        },
       },
     });
-
-    if (Array.isArray(requiredSkills) && requiredSkills.length > 0) {
-      await prisma.jobSkill.createMany({
-        data: requiredSkills.map((s: string) => ({
-          jobId: created.id,
-          normalizedTerm: s,
-          proficiencyLevel: "intermediate",
-          isRequired: true,
-        })),
-      });
-    }
 
     return NextResponse.json({ ok: true, jobId: created.id });
   } catch (error) {

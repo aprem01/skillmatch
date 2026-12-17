@@ -19,11 +19,14 @@
  */
 import type { PrismaClient } from "@prisma/client";
 import { loadDictionary, type DictionaryIndex } from "../match-engine/dictionary";
-import { mapPersonSkill, mapPersonSkills } from "../match-engine/map-person";
+import { mapPersonSkills } from "../match-engine/map-person";
+import { jobTagsFromEmployerSkills } from "../match-engine/employer-tags";
 import { scoreFit } from "../match-engine/score";
 import { explainFit } from "../match-engine/explain";
 import type { FitResult, Importance, JobTag, RarityWeights, Tier } from "../match-engine/types";
 import { ELIGIBLE_CANDIDATE_WHERE } from "./eligibility";
+
+export { jobTagsFromEmployerSkills };
 
 export interface CandidateInput {
   handle: string;
@@ -61,34 +64,6 @@ export interface JobTagSet {
 }
 
 const UNKNOWN = "—";
-
-/** Employer strings → tags. Required first, so a skill listed in both stays required with the required wording. */
-export function jobTagsFromEmployerSkills(
-  required: string[],
-  optional: string[],
-  idx: DictionaryIndex = loadDictionary(),
-): JobTagSet & { unmapped: string[] } {
-  const tags: JobTag[] = [];
-  const labels = new Map<string, string>();
-  const unmapped: string[] = [];
-  const add = (terms: string[], importance: Importance) => {
-    for (const raw of terms) {
-      const term = String(raw ?? "").trim();
-      if (!term) continue;
-      const id = mapPersonSkill(term, idx);
-      if (!id) {
-        if (!unmapped.includes(term)) unmapped.push(term);
-        continue;
-      }
-      if (labels.has(id)) continue;
-      labels.set(id, term);
-      tags.push({ skillId: id, importance, evidence: term });
-    }
-  };
-  add(required, "required");
-  add(optional, "preferred");
-  return { tags, labels, unmapped };
-}
 
 function skills(n: number): string {
   return n === 1 ? "skill" : "skills";

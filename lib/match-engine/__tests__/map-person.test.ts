@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { buildIndex, loadDictionary } from "../dictionary";
-import { mapPersonSkills } from "../map-person";
+import { mapPersonSkill, mapPersonSkills, mapSkillTerm } from "../map-person";
 import type { Dictionary } from "../types";
 
 const fixture: Dictionary = {
@@ -114,5 +114,32 @@ describe("license implication (strict containment, not partial credit)", () => {
   it("real dictionary: a Class A holder also holds a CDL and a driver's license", () => {
     const { ids } = mapPersonSkills(["Class A CDL"]);
     expect(ids).toEqual(["cdl-class-a", "commercial-drivers-license", "valid-drivers-license"]);
+  });
+});
+
+describe("compound terms (real dictionary)", () => {
+  it("maps each half of a compound the job form writes", () => {
+    expect(mapSkillTerm("Light housekeeping and laundry")).toEqual(["light-housekeeping", "laundry"]);
+    expect(mapSkillTerm("Meal preparation and nutrition support")).toEqual(["meal-preparation", "nutrition"]);
+    expect(mapSkillTerm("Patient transfers and mobility assistance")).toEqual(["patient-transfer", "mobility-assistance"]);
+    expect(mapSkillTerm("Patient safety and fall prevention")).toEqual(["fall-prevention"]);
+    expect(mapSkillTerm("Bathing and personal hygiene support")).toEqual(["bathing-assistance"]);
+  });
+  it("prefers the whole term when the dictionary names it", () => {
+    expect(mapSkillTerm("CPR and first aid certification")).toEqual([mapPersonSkill("CPR and first aid certification")]);
+  });
+  it("never grants a license from half of a compound", () => {
+    const r = mapPersonSkills(["Teamwork and CNA"], idx);
+    expect(r.ids).toEqual([]);
+    expect(r.unmapped).toEqual(["Teamwork and CNA"]);
+  });
+  it("handles odd spacing, and ignores absurdly long input quickly", () => {
+    expect(mapSkillTerm("Light housekeeping   and   laundry")).toEqual(["light-housekeeping", "laundry"]);
+    const t = Date.now();
+    expect(mapSkillTerm("a" + " ".repeat(100_000) + "b")).toEqual([]);
+    expect(Date.now() - t).toBeLessThan(500);
+  });
+  it("leaves alternatives alone: 'Spanish or other' is not Spanish", () => {
+    expect(mapSkillTerm("Spanish or other language proficiency")).toEqual([]);
   });
 });

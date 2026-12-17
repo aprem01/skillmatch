@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { sessionFromCookieHeader } from "@/lib/session";
+import { prisma } from "@/lib/prisma";
 
 /**
  * Who is calling this employer API?
@@ -39,4 +40,32 @@ export function requireRecruiter(
 
 export function isAuthError(x: unknown): x is NextResponse {
   return x instanceof NextResponse;
+}
+
+export type VerifiedRecruiter = { email: string; companyName: string };
+
+/**
+ * A signed-in recruiter who has also finished verification: a confirmed
+ * email plus company details (RecruiterVerification.status "verified").
+ * Required to post a job, choose a plan or contact a candidate. The pages
+ * check this too, but only the server check counts.
+ */
+export async function requireVerifiedRecruiter(
+  req: Request,
+  claimed?: unknown
+): Promise<VerifiedRecruiter | NextResponse> {
+  const who = requireRecruiter(req, claimed);
+  if (isAuthError(who)) return who;
+  const row = await prisma.recruiterVerification.findUnique({
+    where: { workEmail: who.email },
+    select: { status: true, companyName: true },
+  });
+  const companyName = row?.companyName?.trim() ?? "";
+  if (row?.status !== "verified" || !companyName) {
+    return NextResponse.json(
+      { error: "Please finish verifying your company first.", code: "not_verified" },
+      { status: 403 }
+    );
+  }
+  return { email: who.email, companyName };
 }

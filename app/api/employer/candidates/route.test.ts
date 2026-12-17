@@ -49,8 +49,9 @@ describe("POST /api/employer/candidates", () => {
     expect(findMany.mock.calls[0][0].where.user).toEqual({
       anonymousHandle: { not: null },
       email: { not: null },
-      passwordHash: { not: null },
+      OR: [{ emailVerified: { not: null } }, { passwordHash: { not: null } }],
       NOT: [
+        { email: { contains: "+clerk_test@" } },
         { email: { endsWith: "@example.com" } },
         { email: { endsWith: "@example.org" } },
         { email: { endsWith: ".invalid" } },

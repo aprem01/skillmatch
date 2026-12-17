@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { isPersonalEmail } from "@/lib/personal-email";
 import { requireRecruiter, isAuthError } from "@/lib/recruiter-session";
 
 export const dynamic = "force-dynamic";
@@ -33,6 +34,12 @@ export async function POST(req: Request) {
   if (!companyName || !recruiterName || !jobTitle) {
     return NextResponse.json(
       { error: "Company name, your name and job title are required." },
+      { status: 400 }
+    );
+  }
+  if (!companyWebsite && isPersonalEmail(who.email)) {
+    return NextResponse.json(
+      { error: "We need your company website when you use a personal email." },
       { status: 400 }
     );
   }

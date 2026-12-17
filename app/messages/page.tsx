@@ -247,7 +247,7 @@ function MessagesContent() {
   const [newTo, setNewTo] = useState<string | null>(null);
   const [newSubject, setNewSubject] = useState("");
   const [newBody, setNewBody] = useState("");
-  const [sent, setSent] = useState(false);
+  const [notSent, setNotSent] = useState(false);
 
   useEffect(() => {
     const to = searchParams?.get("new");
@@ -256,23 +256,22 @@ function MessagesContent() {
     setNewTo(to);
     setNewSubject(subject);
     setNewBody("");
-    setSent(false);
+    setNotSent(false);
   }, [searchParams]);
 
   function closeNew() {
     setNewTo(null);
     setNewSubject("");
     setNewBody("");
-    setSent(false);
+    setNotSent(false);
     // Clear the query params so reopening this page doesn't reopen the modal
     router.replace("/messages");
   }
 
   function sendNew() {
-    // MVP: no real send. We flag sent so the recruiter sees confirmation,
-    // then auto-close after a beat.
-    setSent(true);
-    setTimeout(closeNew, 1200);
+    // There is no message delivery yet. This used to say "Sent!", so a
+    // recruiter believed they had contacted someone who never heard from them.
+    setNotSent(true);
   }
 
   // Caroline 8/26 Round 8: FPO threads must not be shown as real
@@ -319,9 +318,6 @@ function MessagesContent() {
               style={{ color: TEAL }}
             >
               <span>Messages</span>
-              <span className="bg-gray-200 text-gray-700 rounded-full px-2 py-0.5 text-xs font-semibold">
-                21
-              </span>
               <span
                 className="absolute left-0 right-0 -bottom-0.5 h-0.5 rounded-full"
                 style={{ background: TEAL }}
@@ -530,9 +526,10 @@ function MessagesContent() {
                   placeholder="Write your question or message…"
                 />
               </div>
-              {sent && (
-                <p className="text-sm font-semibold text-skGreen">
-                  Sent! The candidate will see this in their inbox.
+              {notSent && (
+                <p role="alert" className="text-sm font-semibold text-red-600">
+                  Messaging isn&apos;t available yet, so this was not sent. To reach
+                  this candidate, use Invite to Interview on the candidates page.
                 </p>
               )}
             </div>
@@ -545,7 +542,7 @@ function MessagesContent() {
               </button>
               <button
                 onClick={sendNew}
-                disabled={!newBody.trim() || sent}
+                disabled={!newBody.trim() || notSent}
                 className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-sm font-bold text-white bg-skTeal hover:opacity-90 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 Send <ArrowRight size={14} />

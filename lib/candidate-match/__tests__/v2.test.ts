@@ -153,7 +153,7 @@ describe("queryCandidatesV2 (db stubbed)", () => {
     expect(r.notUsedForMatching).toEqual(["Juggling Flaming Torches"]);
     expect(r.candidates.map((c) => c.handle)).toEqual(["a"]);
     const where = (findMany.mock.calls[0] as unknown as [{ where: { user: Record<string, unknown> } }])[0].where.user;
-    expect(where).toMatchObject({ anonymousHandle: { not: null }, email: { not: null }, passwordHash: { not: null } });
+    expect(where).toMatchObject({ anonymousHandle: { not: null }, email: { not: null }, OR: [{ emailVerified: { not: null } }, { passwordHash: { not: null } }] });
   });
 
   it("returns nothing (and runs no queries) for an empty basket with no job", async () => {
