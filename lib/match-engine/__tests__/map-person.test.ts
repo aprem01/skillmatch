@@ -133,6 +133,12 @@ describe("compound terms (real dictionary)", () => {
     expect(r.ids).toEqual([]);
     expect(r.unmapped).toEqual(["Teamwork and CNA"]);
   });
+  it("handles odd spacing, and ignores absurdly long input quickly", () => {
+    expect(mapSkillTerm("Light housekeeping   and   laundry")).toEqual(["light-housekeeping", "laundry"]);
+    const t = Date.now();
+    expect(mapSkillTerm("a" + " ".repeat(100_000) + "b")).toEqual([]);
+    expect(Date.now() - t).toBeLessThan(500);
+  });
   it("leaves alternatives alone: 'Spanish or other' is not Spanish", () => {
     expect(mapSkillTerm("Spanish or other language proficiency")).toEqual([]);
   });

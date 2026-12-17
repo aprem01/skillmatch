@@ -59,8 +59,14 @@ export function mapPersonSkill(term: string, idx: DictionaryIndex = loadDictiona
 /** Trailing words that describe a half of a compound without naming a skill. */
 const FILLER = /\s+(assistance|support)$/;
 
+/** Longer than any real skill; anything past this is not split. */
+const MAX_COMPOUND_CHARS = 200;
+
 function mapCompound(term: string, idx: DictionaryIndex): string[] {
-  const halves = term.split(/\s+and\s+|\s*[&,]\s*/i).map((h) => h.trim()).filter(Boolean);
+  // Terms come from public forms: bound the length and collapse spaces first,
+  // so the split can't backtrack on a long run of whitespace.
+  if (term.length > MAX_COMPOUND_CHARS) return [];
+  const halves = term.replace(/\s+/g, " ").split(/ and |[&,]/i).map((h) => h.trim()).filter(Boolean);
   if (halves.length < 2) return [];
   const out: string[] = [];
   for (const h of halves) {

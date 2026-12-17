@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const db = vi.hoisted(() => ({
   recruiterVerification: { findUnique: vi.fn() },
-  job: { create: vi.fn(), findFirst: vi.fn() },
+  job: { create: vi.fn(), findFirst: vi.fn(), findUnique: vi.fn(), update: vi.fn() },
   user: { findFirst: vi.fn() },
   application: { findFirst: vi.fn(), create: vi.fn(), update: vi.fn() },
   subscription: { findUnique: vi.fn() },
@@ -15,6 +15,8 @@ vi.mock("@/lib/session", () => ({
 vi.mock("@/lib/safety", () => ({ screenInput: vi.fn(async () => ({ verdict: "allow" })), BLOCK_MESSAGE_EMPLOYER: "no" }));
 
 import { POST as postJob } from "./jobs/route";
+import { PATCH } from "./jobs/[id]/route";
+import { screenInput } from "@/lib/safety";
 import { POST as interview } from "./interview-request/route";
 import { POST as checkout } from "../billing/checkout/route";
 
@@ -69,4 +71,23 @@ it("an interview can only go to a candidate employers are allowed to see", async
   db.user.findFirst.mockResolvedValue(null);
   expect((await call(interview, { handle: "demo", jobId: "j1" })).status).toBe(404);
   expect(JSON.stringify(db.user.findFirst.mock.calls[0][0].where)).toContain("emailVerified");
+});
+
+describe("changing a job", () => {
+  const patch = (body: unknown) => call((r) => PATCH(r, { params: Promise.resolve({ id: "j1" }) }), body);
+  beforeEach(() => { db.job.findFirst.mockResolvedValue({ id: "j1" }); });
+
+  it("unverified: may close, may not reopen or edit", async () => {
+    db.recruiterVerification.findUnique.mockResolvedValue({ status: "pending", companyName: "X" });
+    expect((await patch({ action: "reopen" })).status).toBe(403);
+    expect((await patch({ title: "New" })).status).toBe(403);
+    expect(db.job.update).not.toHaveBeenCalled();
+    expect((await patch({ action: "close", reason: "Hiring Paused" })).status).toBe(200);
+  });
+  it("screens an edited title like a new post", async () => {
+    vi.mocked(screenInput).mockResolvedValueOnce({ verdict: "block" } as Awaited<ReturnType<typeof screenInput>>);
+    expect((await patch({ title: "bad" })).status).toBe(422);
+    expect(db.job.update).not.toHaveBeenCalled();
+    expect((await patch({ title: "Caregiver" })).status).toBe(200);
+  });
 });

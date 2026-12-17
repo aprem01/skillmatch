@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { requireRecruiter, isAuthError } from "@/lib/recruiter-session";
+import { requireRecruiter, requireVerifiedRecruiter, isAuthError } from "@/lib/recruiter-session";
+import { screenInput, BLOCK_MESSAGE_EMPLOYER } from "@/lib/safety";
 
 export const dynamic = "force-dynamic";
 
@@ -28,7 +29,12 @@ export async function PATCH(
     // edited jobs by id with no ownership check at all, so anyone could
     // close another employer's posting. Every write is now scoped to the
     // owner, and a non-owner gets the same 404 as a missing job.
-    const who = requireRecruiter(req, recruiterEmail);
+    // Anyone signed in may close their own job. Reopening or editing puts
+    // content in front of jobseekers, so it needs the same gate as posting.
+    const who =
+      action === "close"
+        ? requireRecruiter(req, recruiterEmail)
+        : await requireVerifiedRecruiter(req, recruiterEmail);
     if (isAuthError(who)) return who;
     const owner = who.email;
     const owned = await prisma.job.findFirst({
@@ -91,6 +97,30 @@ export async function PATCH(
     }
     if (Object.keys(allowed).length === 0) {
       return NextResponse.json({ error: "no editable fields" }, { status: 400 });
+    }
+    // Same screening as a new post, or an edit could slip past it.
+    if (allowed.title !== undefined || allowed.description !== undefined) {
+      const current = await prisma.job.findUnique({
+        where: { id },
+        select: { title: true, description: true },
+      });
+      const screen = await screenInput({
+        input: String(allowed.title ?? current?.title ?? ""),
+        context: [String(allowed.description ?? current?.description ?? "").slice(0, 400)].filter(Boolean),
+        surface: "employer_role",
+      });
+      if (screen.verdict !== "allow") {
+        return NextResponse.json(
+          {
+            error: screen.verdict === "block" ? "prohibited_activity" : "needs_clarification",
+            message:
+              screen.verdict === "block"
+                ? BLOCK_MESSAGE_EMPLOYER
+                : screen.clarifyPrompt || "Please clarify the legitimate work this role describes.",
+          },
+          { status: 422 }
+        );
+      }
     }
     await prisma.job.update({ where: { id: id }, data: allowed });
     return NextResponse.json({ ok: true });

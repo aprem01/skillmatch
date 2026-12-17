@@ -17,6 +17,8 @@ export function normalizeTerm(s: string): string {
     .replace(/[̀-ͯ]/g, "")
     .replace(/[‘’ʼ]/g, "'")
     .toLowerCase()
+    // Before the parenthetical strip: that pattern is quadratic on long runs of spaces.
+    .replace(/\s+/g, " ")
     .trim();
   const stripped = t.replace(/\s*\([^()]*\)$/, "");
   if (stripped.trim() !== "") t = stripped;
