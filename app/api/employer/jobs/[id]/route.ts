@@ -1,3 +1,4 @@
+import { payProblem } from "@/lib/job-pay";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireRecruiter, requireVerifiedRecruiter, isAuthError } from "@/lib/recruiter-session";
@@ -97,6 +98,14 @@ export async function PATCH(
     }
     if (Object.keys(allowed).length === 0) {
       return NextResponse.json({ error: "no editable fields" }, { status: 400 });
+    }
+    // An edit can change the pay but never remove it.
+    if (allowed.payMin !== undefined || allowed.payMax !== undefined) {
+      const now = await prisma.job.findUnique({ where: { id }, select: { payMin: true, payMax: true } });
+      const min = allowed.payMin !== undefined ? allowed.payMin : now?.payMin;
+      const max = allowed.payMax !== undefined ? allowed.payMax : now?.payMax;
+      const badPay = payProblem(min, max);
+      if (badPay) return NextResponse.json({ error: "pay_required", message: badPay }, { status: 400 });
     }
     // Same screening as a new post, or an edit could slip past it.
     if (allowed.title !== undefined || allowed.description !== undefined) {

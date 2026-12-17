@@ -1,5 +1,6 @@
 "use client";
 
+import { parsePay, payProblem, PAY_REQUIRED_MESSAGE } from "@/lib/job-pay";
 import { Suspense, useState, useRef, useEffect, useCallback } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ChevronDown, Share2, ArrowRight } from "lucide-react";
@@ -563,6 +564,18 @@ function PostJobContent() {
       alert("Please enter the city or ZIP code where this job is located.");
       return;
     }
+    // PayRanker's city filter reads this, so a blank can't become a guess.
+    if (!resolvedJobLocation) {
+      alert("Please choose whether this job is on-site, hybrid or remote.");
+      return;
+    }
+    const parsedPay = parsePay(pay, payPeriod);
+    const badPay = payProblem(parsedPay?.payMin, parsedPay?.payMax);
+    if (!parsedPay || badPay) {
+      alert(badPay ?? PAY_REQUIRED_MESSAGE);
+      document.getElementById("job-pay")?.focus();
+      return;
+    }
     const jobData = {
       role: selectedRole || roleInput,
       selectedRole: selectedRole || roleInput,
@@ -590,15 +603,6 @@ function PostJobContent() {
     } catch {}
 
     if (recruiterEmail) {
-      // Convert pay to hourly cents (Adzuna-compatible).
-      const payNum = parseFloat((pay || "").replace(/[^0-9.]/g, "")) || 0;
-      const hourly =
-        payPeriod === "hour"
-          ? payNum
-          : payPeriod === "month"
-          ? payNum / 160
-          : payNum / 2080;
-      const cents = Math.round(hourly * 100);
       try {
         const res = await fetch("/api/employer/jobs", {
           method: "POST",
@@ -606,16 +610,16 @@ function PostJobContent() {
           body: JSON.stringify({
             recruiterEmail,
             role: jobData.role,
-            location: resolvedJobLocation || "Chicago, IL",
+            location: resolvedJobLocation,
             shiftType: employment,
             payType: payPeriod === "hour" ? "hourly" : "salary",
             // Caroline 9/20: she entered $24/hour and the job was stored as
             // $23.80-$32.20, a range spread +/-15% around her number that
             // she never typed. A wage is the single most consequential
             // figure on a posting for this audience. One number in, one
-            // number out.
-            payMin: cents > 0 ? cents : null,
-            payMax: cents > 0 ? cents : null,
+            // number out; a typed range stays that range.
+            payMin: parsedPay.payMin,
+            payMax: parsedPay.payMax,
             requiredSkills,
             optionalSkills,
           }),
@@ -1011,10 +1015,15 @@ function PostJobContent() {
 
             {/* Pay */}
             <fieldset>
-              <legend className="text-sm font-semibold text-skGray mb-2">Pay</legend>
+              <legend className="text-sm font-semibold text-skGray mb-2">
+                Base pay <span className="text-red-600">(required)</span>
+              </legend>
               <div className="flex gap-2">
                 <input
+                  id="job-pay"
                   type="text"
+                  aria-label="Base pay"
+                  aria-required="true"
                   value={pay}
                   onChange={(e) => setPay(e.target.value)}
                   placeholder="ex: $80,000"
@@ -1036,6 +1045,9 @@ function PostJobContent() {
                   />
                 </div>
               </div>
+              <p className="mt-1.5 text-xs text-skGray-desc">
+                PayRanker ranks jobs by pay, so every job needs it. For a range, we rank by the lower number.
+              </p>
             </fieldset>
           </div>
         )}
