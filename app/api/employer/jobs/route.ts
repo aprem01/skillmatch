@@ -1,3 +1,4 @@
+import { payProblem } from "@/lib/job-pay";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireRecruiter, requireVerifiedRecruiter, isAuthError } from "@/lib/recruiter-session";
@@ -117,6 +118,10 @@ export async function POST(req: Request) {
         { status: 400 }
       );
     }
+    const badPay = payProblem(payMin, payMax);
+    if (badPay) {
+      return NextResponse.json({ error: "pay_required", message: badPay }, { status: 400 });
+    }
 
     // Caroline 9/4 Round 9: prohibited-activity screening via the shared
     // safety module (fast-path + protective allowlist + AI context).
@@ -180,11 +185,9 @@ export async function POST(req: Request) {
         location,
         vertical: vertical || "other",
         description: description || "",
-        // No invented wages. A missing figure stays null and renders as
-        // "Pay not specified"; defaulting to $15-$25 told jobseekers a
-        // number the employer never gave.
-        payMin: typeof payMin === "number" && payMin > 0 ? payMin : null,
-        payMax: typeof payMax === "number" && payMax > 0 ? payMax : null,
+        // Exactly what the employer entered, checked by payProblem above.
+        payMin: Math.round(payMin),
+        payMax: Math.round(payMax ?? payMin),
         payType: payType || "hourly",
         shiftType: shiftType || "full_time",
         isActive: true,

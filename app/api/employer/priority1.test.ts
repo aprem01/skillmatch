@@ -50,6 +50,25 @@ describe("posting a job", () => {
   });
 });
 
+describe("base pay", () => {
+  it("is mandatory on a new post", async () => {
+    for (const pay of [{ payMin: null, payMax: null }, { payMin: undefined }, { payMin: 1, payMax: 1 }]) {
+      const res = await call(postJob, { ...jobBody, ...pay });
+      expect(res.status).toBe(400);
+      expect((await res.json()).message).toMatch(/pay/);
+    }
+    expect(db.job.create).not.toHaveBeenCalled();
+  });
+  it("can be changed but not removed by an edit", async () => {
+    db.job.findFirst.mockResolvedValue({ id: "j1" });
+    db.job.findUnique.mockResolvedValue({ payMin: 3400, payMax: 3400 });
+    const patch = (body: unknown) => call((r) => PATCH(r, { params: Promise.resolve({ id: "j1" }) }), body);
+    expect((await patch({ payMin: null, payMax: null })).status).toBe(400);
+    expect(db.job.update).not.toHaveBeenCalled();
+    expect((await patch({ payMin: 3600, payMax: 3600 })).status).toBe(200);
+  });
+});
+
 describe("unverified recruiters", () => {
   for (const [name, fn] of [["post a job", postJob], ["request an interview", interview], ["choose a plan", checkout]] as const) {
     it(`cannot ${name}`, async () => {
