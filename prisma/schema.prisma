@@ -158,6 +158,9 @@ model Job {
   sourceUrl       String?
   externalId      String?
   lastSeenAt      DateTime?
+  // Set by the match-engine tagger (column owned by PayRanker's migration).
+  taggedVersion   Int?
+  taggedAt        DateTime?
   applications    Application[]
 
   @@index([recruiterEmail])
@@ -173,6 +176,15 @@ model JobSkill {
   normalizedTerm   String
   proficiencyLevel String
   isRequired       Boolean @default(true)
+
+  // Match engine v2 columns. They already exist: PayRanker owns the
+  // migration (workpath prisma/sql/2026-12-13-jobskill-v2.sql). Rows with
+  // skillId null are the employer's own words; rows with skillId set are
+  // the tags PayRanker matches on.
+  skillId          String?
+  importance       String?
+  evidence         String?
+  taggerVersion    Int?
 }
 
 // =====================

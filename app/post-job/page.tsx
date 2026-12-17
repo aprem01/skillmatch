@@ -544,10 +544,6 @@ function PostJobContent() {
 
   // --- computed stats ---
   const totalSkills = requiredSkills.length + optionalSkills.length;
-  const candidateCount = totalSkills > 0 ? Math.max(20, 200 - totalSkills * 8) : 0;
-  const payNum = parseFloat(pay.replace(/[^0-9.]/g, "")) || 0;
-  const hourlyLow = payPeriod === "hour" ? payNum * 0.8 : payPeriod === "month" ? (payNum / 160) * 0.8 : (payNum / 2080) * 0.8;
-  const hourlyHigh = payPeriod === "hour" ? payNum * 1.2 : payPeriod === "month" ? (payNum / 160) * 1.2 : (payNum / 2080) * 1.2;
 
   // --- submit ---
   const handleSubmit = async () => {
@@ -632,6 +628,11 @@ function PostJobContent() {
           return;
         }
         const created = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          // Say so. Moving on to /candidates here looked like a posted job.
+          alert(created.message || "We couldn't post this job. Please try again.");
+          return;
+        }
         const newId = created?.jobId || created?.job?.id || created?.id || "";
         if (newId) {
           // Carry the real job id forward. Previously this POST was
@@ -647,7 +648,8 @@ function PostJobContent() {
           return;
         }
       } catch {
-        // Fall through to the un-scoped candidates view below.
+        alert("We couldn't reach the server, so this job isn't posted yet. Please try again.");
+        return;
       }
     }
 
@@ -669,7 +671,7 @@ function PostJobContent() {
 
   return (
     <div className="min-h-screen bg-coolgray-50">
-      <SkillmatchHeader messageCount={21} />
+      <SkillmatchHeader />
 
       <main className="max-w-5xl mx-auto px-6 pb-16">
         {/* Headline + subhead sit directly on the gray page background */}
@@ -948,7 +950,7 @@ function PostJobContent() {
                   className="w-full px-4 py-2.5 rounded-xl border-2 border-skTeal-bright focus:border-[3px] focus:border-skTeal-bright focus:outline-none text-gray-900 placeholder:text-skTeal bg-white"
                 />
                 <p className="mt-1.5 text-xs text-skGray-desc">
-                  Candidate matching uses this location, not your own.
+                  Jobseekers see this on your posting.
                 </p>
               </fieldset>
             )}
@@ -1036,18 +1038,6 @@ function PostJobContent() {
               </div>
             </fieldset>
           </div>
-        )}
-
-        {/* ---- Stats line ---- */}
-        {totalSkills > 0 && candidateCount > 0 && (
-          <p className="max-w-2xl text-sm text-skGray-desc mb-5">
-            ~{candidateCount} candidates
-            {payNum > 0 && (
-              <span>
-                {" "}&bull; avg ${Math.round(hourlyLow)}&ndash;${Math.round(hourlyHigh)}/hr
-              </span>
-            )}
-          </p>
         )}
 
         {/* ---- CTA ---- */}

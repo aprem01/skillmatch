@@ -8,6 +8,11 @@
  *   3. the same with the last word's number flipped ("services" ↔ "service")
  *   4. for "Parent: Detail" terms, the detail, then the parent, each via 1–3
  *      ("TV Mounting: Fireplace Mounting" → TV Mounting)
+ *   5. for a compound term, each half on its own ("Light housekeeping and
+ *      laundry" → Light Housekeeping + Laundry). Skill lists written by the
+ *      job form's AI are mostly compounds: 9 of the 15 skills on the first
+ *      real employer job missed everything above (2026-12-16). Halves never
+ *      yield a license: a credential must be named outright.
  * A term that misses everything is reported in `unmapped`, exactly as
  * given, so callers can show "not used for matching yet" and log it.
  *
@@ -51,6 +56,28 @@ export function mapPersonSkill(term: string, idx: DictionaryIndex = loadDictiona
   return null;
 }
 
+/** Trailing words that describe a half of a compound without naming a skill. */
+const FILLER = /\s+(assistance|support)$/;
+
+function mapCompound(term: string, idx: DictionaryIndex): string[] {
+  const halves = term.split(/\s+and\s+|\s*[&,]\s*/i).map((h) => h.trim()).filter(Boolean);
+  if (halves.length < 2) return [];
+  const out: string[] = [];
+  for (const h of halves) {
+    const bare = h.replace(FILLER, "");
+    // "Bathing and grooming" → "bathing assistance", how the dictionary names it.
+    const id = lookup(h, idx) ?? lookup(bare, idx) ?? lookup(`${bare} assistance`, idx);
+    if (id && idx.byId.get(id)?.kind !== "license" && !out.includes(id)) out.push(id);
+  }
+  return out;
+}
+
+/** Every dictionary id one term names: one for a plain term, possibly several for a compound. */
+export function mapSkillTerm(term: string, idx: DictionaryIndex = loadDictionary()): string[] {
+  const id = mapPersonSkill(term, idx);
+  return id ? [id] : mapCompound(term, idx);
+}
+
 export function mapPersonSkills(
   terms: string[],
   idx: DictionaryIndex = loadDictionary(),
@@ -61,9 +88,10 @@ export function mapPersonSkills(
   const seenUnmapped = new Set<string>();
   for (const term of terms) {
     if (!normalizeTerm(term)) continue;
-    const id = mapPersonSkill(term, idx);
-    if (id) {
-      if (!seenIds.has(id)) {
+    const mapped = mapSkillTerm(term, idx);
+    if (mapped.length > 0) {
+      for (const id of mapped) {
+        if (seenIds.has(id)) continue;
         seenIds.add(id);
         ids.push(id);
       }

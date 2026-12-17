@@ -11,8 +11,11 @@ import type { Prisma } from "@prisma/client";
  * nobody.
  *
  * profileComplete is NOT a usable filter: the fixtures were seeded with it set
- * to true. Reachability is the real test — an email to send to, and a
- * password, meaning a person actually registered.
+ * to true. Reachability is the real test — an email to send to, and proof a
+ * person registered: a Clerk-verified email (since 2026-12-11) or, for
+ * accounts older than that, a password. Requiring the password alone hid
+ * everyone who signed in after passwords were dropped, including existing
+ * workers, whose old hash is cleared on their first code sign-in.
  *
  * example.com / .invalid / .test are IANA-reserved and can never belong to a
  * real person, so a seeded fixture that happens to carry credentials still
@@ -23,8 +26,9 @@ import type { Prisma } from "@prisma/client";
 export const ELIGIBLE_CANDIDATE_WHERE = {
   anonymousHandle: { not: null },
   email: { not: null },
-  passwordHash: { not: null },
+  OR: [{ emailVerified: { not: null } }, { passwordHash: { not: null } }],
   NOT: [
+    { email: { contains: "+clerk_test@" } },
     { email: { endsWith: "@example.com" } },
     { email: { endsWith: "@example.org" } },
     { email: { endsWith: ".invalid" } },

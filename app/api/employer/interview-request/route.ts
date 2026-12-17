@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { requireRecruiter, isAuthError } from "@/lib/recruiter-session";
+import { requireVerifiedRecruiter, isAuthError } from "@/lib/recruiter-session";
+
+import { ELIGIBLE_CANDIDATE_WHERE } from "@/lib/candidate-match/eligibility";
 
 export const dynamic = "force-dynamic";
 
@@ -17,14 +19,13 @@ export const dynamic = "force-dynamic";
  * Body:
  *   { recruiterEmail: string, handle: string, jobId: string, message?: string }
  *
- * We do NOT yet require a real auth handshake — this MVP endpoint
- * trusts the recruiterEmail bound to the Job row. That's a temporary
- * shortcut noted in the follow-up list.
+ * Only a verified recruiter may call it, only for their own job, and only
+ * for a candidate employers are allowed to see.
  */
 export async function POST(req: Request) {
   try {
     const { recruiterEmail: claimed, handle, jobId, message } = await req.json();
-    const who = requireRecruiter(req, claimed);
+    const who = await requireVerifiedRecruiter(req, claimed);
     if (isAuthError(who)) return who;
     const recruiterEmail = who.email;
     if (!handle || !jobId) {
@@ -45,8 +46,8 @@ export async function POST(req: Request) {
         { status: 404 }
       );
     }
-    const candidate = await prisma.user.findUnique({
-      where: { anonymousHandle: handle as string },
+    const candidate = await prisma.user.findFirst({
+      where: { AND: [{ anonymousHandle: String(handle) }, ELIGIBLE_CANDIDATE_WHERE] },
     });
     if (!candidate) {
       return NextResponse.json({ error: "candidate not found" }, { status: 404 });

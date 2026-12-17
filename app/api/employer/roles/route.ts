@@ -93,8 +93,7 @@ Return ONLY valid JSON (no markdown):
       "requiredSkills": ["8-12 core skills that are MUST-HAVE for this role"],
       "optionalSkills": ["5-8 nice-to-have skills"],
       "avgPayMin": hourly rate in cents (e.g. 3400 for $34/hr),
-      "avgPayMax": hourly rate in cents (e.g. 6200 for $62/hr),
-      "estimatedCandidates": rough number of candidates who might match
+      "avgPayMax": hourly rate in cents (e.g. 6200 for $62/hr)
     }
   ]
 }
@@ -105,8 +104,7 @@ Rules:
 - E.g. "Nurse" → "Registered Nurse — ICU", "Registered Nurse — Pediatrics", "Licensed Practical Nurse", "Nurse Practitioner"
 - Required skills should be industry-standard terms
 - Optional skills should be differentiators
-- Pay estimates should be realistic US market rates
-- estimatedCandidates: realistic number (50-500 range)`,
+- Pay estimates should be realistic US market rates`,
         },
       ],
     });

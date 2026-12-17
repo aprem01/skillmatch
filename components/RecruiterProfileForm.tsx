@@ -2,12 +2,9 @@
 
 import { useState } from "react";
 import { ArrowRight, Loader2 } from "lucide-react";
+import { isPersonalEmail } from "@/lib/personal-email";
 import { writeRecruiterBlob, type RecruiterProfile } from "@/lib/recruiter-client";
 
-const PERSONAL_EMAIL_DOMAINS = [
-  "gmail.com", "yahoo.com", "outlook.com", "hotmail.com", "icloud.com",
-  "aol.com", "live.com", "proton.me", "protonmail.com",
-];
 const JOB_TITLES = [
   "Recruiter", "HR Manager", "Hiring Manager", "Talent Acquisition Manager", "CEO / Founder", "Other",
 ];
@@ -39,8 +36,7 @@ export default function RecruiterProfileForm({
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const domain = email.split("@")[1]?.toLowerCase() || "";
-  const requiresWebsite = PERSONAL_EMAIL_DOMAINS.includes(domain);
+  const requiresWebsite = isPersonalEmail(email);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();

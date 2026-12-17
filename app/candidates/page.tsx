@@ -578,7 +578,7 @@ function CandidatesContent() {
       {/* Teal top bar */}
       <div className="h-1 bg-skTeal" />
 
-      <SkillmatchHeader messageCount={21} />
+      <SkillmatchHeader />
       <div className="max-w-5xl mx-auto px-4 pt-4">
         <button
           onClick={() => router.push("/post-job?edit=1")}

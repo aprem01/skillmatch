@@ -129,7 +129,7 @@ export async function GET(
     if (isAuthError(who)) return who;
     const job = await prisma.job.findFirst({
       where: { id, recruiterEmail: who.email },
-      include: { requiredSkills: { select: { normalizedTerm: true } } },
+      include: { requiredSkills: { where: { skillId: null }, select: { normalizedTerm: true } } },
     });
     if (!job) {
       // Same response whether the job is absent or owned by someone else,

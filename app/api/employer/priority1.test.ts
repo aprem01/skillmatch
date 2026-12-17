@@ -1,0 +1,72 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+const db = vi.hoisted(() => ({
+  recruiterVerification: { findUnique: vi.fn() },
+  job: { create: vi.fn(), findFirst: vi.fn() },
+  user: { findFirst: vi.fn() },
+  application: { findFirst: vi.fn(), create: vi.fn(), update: vi.fn() },
+  subscription: { findUnique: vi.fn() },
+  analyticsEvent: { create: vi.fn(async () => ({})) },
+}));
+vi.mock("@/lib/prisma", () => ({ prisma: db }));
+vi.mock("@/lib/session", () => ({
+  sessionFromCookieHeader: (c: string | null) => (c ? { email: "owner@agency.com" } : null),
+}));
+vi.mock("@/lib/safety", () => ({ screenInput: vi.fn(async () => ({ verdict: "allow" })), BLOCK_MESSAGE_EMPLOYER: "no" }));
+
+import { POST as postJob } from "./jobs/route";
+import { POST as interview } from "./interview-request/route";
+import { POST as checkout } from "../billing/checkout/route";
+
+const call = (fn: (r: Request) => Promise<Response>, body: unknown, signedIn = true) =>
+  fn(new Request("http://x/api", { method: "POST", headers: signedIn ? { cookie: "s=1" } : {}, body: JSON.stringify(body) }));
+const jobBody = {
+  role: "Home Health Aide — Personal Care", location: "60130", payMin: 3400, payMax: 3400, employer: "Spoofed Inc",
+  requiredSkills: ["Light housekeeping and laundry", "Client dignity and privacy"], optionalSkills: ["Dementia care"],
+};
+
+beforeEach(() => {
+  vi.clearAllMocks();
+  db.recruiterVerification.findUnique.mockResolvedValue({ status: "verified", companyName: "Hello Green Fairy" });
+  db.job.create.mockResolvedValue({ id: "j1" });
+});
+
+describe("posting a job", () => {
+  it("is published under the verified company, tagged so PayRanker can match it at once", async () => {
+    expect((await call(postJob, jobBody)).status).toBe(200);
+    const { data } = db.job.create.mock.calls[0][0];
+    expect(data).toMatchObject({ employer: "Hello Green Fairy", source: "employer", isActive: true, payMin: 3400, taggedVersion: 2001 });
+    const rows = data.requiredSkills.create as Array<{ normalizedTerm: string; skillId?: string; importance?: string }>;
+    expect(rows.filter((r) => !r.skillId).map((r) => r.normalizedTerm)).toEqual(jobBody.requiredSkills);
+    expect(rows.filter((r) => r.skillId).map((r) => [r.skillId, r.importance])).toEqual([
+      ["light-housekeeping", "required"], ["laundry", "required"], ["dementia-care", "preferred"],
+    ]);
+  });
+  it("is left for the tagging run when no skill maps", async () => {
+    await call(postJob, { ...jobBody, requiredSkills: ["Zorbing"], optionalSkills: [] });
+    expect(db.job.create.mock.calls[0][0].data.taggedVersion).toBeUndefined();
+  });
+});
+
+describe("unverified recruiters", () => {
+  for (const [name, fn] of [["post a job", postJob], ["request an interview", interview], ["choose a plan", checkout]] as const) {
+    it(`cannot ${name}`, async () => {
+      expect((await call(fn, jobBody, false)).status).toBe(401);
+      for (const row of [null, { status: "pending", companyName: "X" }, { status: "verified", companyName: " " }]) {
+        db.recruiterVerification.findUnique.mockResolvedValue(row);
+        const res = await call(fn, { ...jobBody, handle: "h", jobId: "j", plan: "starter" });
+        expect(res.status).toBe(403);
+        expect((await res.json()).code).toBe("not_verified");
+      }
+      expect(db.job.create).not.toHaveBeenCalled();
+      expect(db.application.create).not.toHaveBeenCalled();
+    });
+  }
+});
+
+it("an interview can only go to a candidate employers are allowed to see", async () => {
+  db.job.findFirst.mockResolvedValue({ id: "j1" });
+  db.user.findFirst.mockResolvedValue(null);
+  expect((await call(interview, { handle: "demo", jobId: "j1" })).status).toBe(404);
+  expect(JSON.stringify(db.user.findFirst.mock.calls[0][0].where)).toContain("emailVerified");
+});
