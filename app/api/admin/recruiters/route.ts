@@ -9,7 +9,10 @@ export const dynamic = "force-dynamic";
  * jobs, pay and contact candidates only after an admin approves them here.
  *
  * GET  → every employer with company details, pending first.
- * POST { email, action: "approve" | "reject" }
+ * POST { email, action: "approve" | "reject", reviewedAt }
+ *      reviewedAt = the row's updatedAt as the admin saw it. Approving
+ *      only lands if the employer hasn't changed their details since
+ *      (409 otherwise), so an approval is for what was reviewed.
  *      reject also closes that employer's open jobs, so PayRanker stops
  *      showing them; approving later does not reopen them.
  */
@@ -45,6 +48,7 @@ export async function POST(req: Request) {
   }
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
   const action = body.action;
+  const reviewedAt = typeof (body as { reviewedAt?: unknown }).reviewedAt === "string" ? new Date((body as { reviewedAt: string }).reviewedAt) : null;
   if (!email || (action !== "approve" && action !== "reject")) {
     return NextResponse.json({ error: "email and action (approve|reject) required" }, { status: 400 });
   }
@@ -54,7 +58,16 @@ export async function POST(req: Request) {
   }
   let jobsClosed = 0;
   if (action === "approve") {
-    await prisma.recruiterVerification.update({ where: { workEmail: email }, data: { status: "verified", verifiedAt: new Date() } });
+    if (!reviewedAt || Number.isNaN(reviewedAt.getTime())) {
+      return NextResponse.json({ error: "reviewedAt required to approve" }, { status: 400 });
+    }
+    const { count } = await prisma.recruiterVerification.updateMany({
+      where: { workEmail: email, updatedAt: reviewedAt },
+      data: { status: "verified", verifiedAt: new Date() },
+    });
+    if (count === 0) {
+      return NextResponse.json({ error: "This employer changed their details. Reload and review again." }, { status: 409 });
+    }
   } else {
     await prisma.recruiterVerification.update({ where: { workEmail: email }, data: { status: "rejected", verifiedAt: null } });
     ({ count: jobsClosed } = await prisma.job.updateMany({
