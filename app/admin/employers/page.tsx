@@ -45,17 +45,18 @@ export default function EmployerApprovals() {
     }
   }, [load]);
 
-  async function act(email: string, action: "approve" | "reject") {
+  async function act(email: string, action: "approve" | "reject", reviewedAt: string) {
     if (action === "reject" && !confirm(`Reject ${email}? Their open jobs will be closed.`)) return;
     setBusy(email);
     const r = await fetch("/api/admin/recruiters", {
       method: "POST",
       headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
-      body: JSON.stringify({ email, action }),
+      body: JSON.stringify({ email, action, reviewedAt }),
     }).catch(() => null);
     setBusy(null);
     if (!r || !r.ok) {
-      setError(`Couldn't ${action} ${email}`);
+      setError(r?.status === 409 ? `${email} changed their details. The list is reloaded; review again.` : `Couldn't ${action} ${email}`);
+      await load(key);
       return;
     }
     await load(key);
@@ -119,12 +120,12 @@ export default function EmployerApprovals() {
                   </div>
                   <div className="flex gap-2">
                     {r.status !== "verified" && (
-                      <button disabled={busy === r.workEmail} onClick={() => act(r.workEmail, "approve")} className="px-4 py-2 rounded-full bg-teal text-white text-sm font-bold disabled:opacity-50">
+                      <button disabled={busy === r.workEmail} onClick={() => act(r.workEmail, "approve", r.updatedAt)} className="px-4 py-2 rounded-full bg-teal text-white text-sm font-bold disabled:opacity-50">
                         Approve
                       </button>
                     )}
                     {r.status !== "rejected" && (
-                      <button disabled={busy === r.workEmail} onClick={() => act(r.workEmail, "reject")} className="px-4 py-2 rounded-full border border-gray-300 text-gray-700 text-sm font-bold disabled:opacity-50">
+                      <button disabled={busy === r.workEmail} onClick={() => act(r.workEmail, "reject", r.updatedAt)} className="px-4 py-2 rounded-full border border-gray-300 text-gray-700 text-sm font-bold disabled:opacity-50">
                         {r.status === "verified" ? "Revoke" : "Reject"}
                       </button>
                     )}

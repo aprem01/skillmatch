@@ -53,7 +53,6 @@ export async function POST(req: Request) {
     select: { status: true, companyName: true, companyWebsite: true },
   });
   const status = statusAfterProfileSave(current, { companyName, companyWebsite });
-  const verifiedAt = status === "verified" ? undefined : null;
   const row = await prisma.recruiterVerification.upsert({
     where: { workEmail: who.email },
     create: {
@@ -62,9 +61,14 @@ export async function POST(req: Request) {
       recruiterName,
       jobTitle,
       companyWebsite,
-      status,
+      status: "pending",
     },
-    update: { companyName, recruiterName, jobTitle, companyWebsite, status, verifiedAt },
+    // This path may lower a status, never raise one: an unchanged company
+    // leaves status alone, so it can't undo an admin's revoke mid-save.
+    update: {
+      companyName, recruiterName, jobTitle, companyWebsite,
+      ...(status === "verified" ? {} : { status: "pending", verifiedAt: null }),
+    },
     select: { companyName: true, recruiterName: true, jobTitle: true, companyWebsite: true, status: true },
   });
   return NextResponse.json({ ok: true, email: who.email, profile: row });

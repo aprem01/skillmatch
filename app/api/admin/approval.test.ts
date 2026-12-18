@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const db = vi.hoisted(() => ({
-  recruiterVerification: { findUnique: vi.fn(), upsert: vi.fn(), update: vi.fn(), findMany: vi.fn() },
+  recruiterVerification: { findUnique: vi.fn(), upsert: vi.fn(), update: vi.fn(), updateMany: vi.fn(), findMany: vi.fn() },
   job: { updateMany: vi.fn(), groupBy: vi.fn() },
   analyticsEvent: { create: vi.fn(async () => ({})) },
 }));
@@ -58,11 +58,23 @@ describe("admin approval", () => {
     expect((await decide(req({ email: "a@b.co", action: "approve" }, { authorization: "Bearer " }))).status).toBe(401);
     expect(db.recruiterVerification.update).not.toHaveBeenCalled();
   });
-  it("approves", async () => {
+  it("approves exactly the details that were reviewed", async () => {
+    const seen = "2026-12-17T10:00:00.000Z";
     db.recruiterVerification.findUnique.mockResolvedValue({ companyName: "X" });
-    expect((await decide(req({ email: "A@B.co", action: "approve" }, ADMIN))).status).toBe(200);
-    expect(db.recruiterVerification.update.mock.calls[0][0]).toMatchObject({ where: { workEmail: "a@b.co" }, data: { status: "verified" } });
+    db.recruiterVerification.updateMany.mockResolvedValue({ count: 1 });
+    expect((await decide(req({ email: "A@B.co", action: "approve", reviewedAt: seen }, ADMIN))).status).toBe(200);
+    expect(db.recruiterVerification.updateMany.mock.calls[0][0]).toMatchObject({ where: { workEmail: "a@b.co", updatedAt: new Date(seen) }, data: { status: "verified" } });
     expect(db.job.updateMany).not.toHaveBeenCalled();
+    db.recruiterVerification.updateMany.mockResolvedValue({ count: 0 });
+    expect((await decide(req({ email: "a@b.co", action: "approve", reviewedAt: seen }, ADMIN))).status).toBe(409);
+    expect((await decide(req({ email: "a@b.co", action: "approve" }, ADMIN))).status).toBe(400);
+  });
+  it("an employer's save never writes approved, and keeps an approval it didn't touch", async () => {
+    db.recruiterVerification.findUnique.mockResolvedValue({ status: "verified", companyName: profile.companyName, companyWebsite: profile.companyWebsite });
+    await saveProfile(req(profile));
+    const { create, update } = db.recruiterVerification.upsert.mock.calls[0][0];
+    expect(update.status).toBeUndefined();
+    expect(create.status).toBe("pending");
   });
   it("rejecting closes the employer's open jobs", async () => {
     db.recruiterVerification.findUnique.mockResolvedValue({ companyName: "X" });
