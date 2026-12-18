@@ -58,7 +58,7 @@ interface Props {
   onVerified: () => void;
 }
 
-type Step = "checking" | "login" | "profile" | "error";
+type Step = "checking" | "login" | "profile" | "waiting" | "error";
 
 export default function RecruiterVerificationModal({ open, onClose, onVerified }: Props) {
   const [step, setStep] = useState<Step>("checking");
@@ -86,7 +86,8 @@ export default function RecruiterVerificationModal({ open, onClose, onVerified }
         }
         setEmail(data.email);
         setInitial(data.profile);
-        setStep("profile");
+        // Details saved, approval pending (or refused): an admin decides.
+        setStep(data.profile?.companyName && data.status !== "verified" ? "waiting" : "profile");
       } catch {
         if (!cancelled) setStep("error");
       }
@@ -117,8 +118,8 @@ export default function RecruiterVerificationModal({ open, onClose, onVerified }
               Only verified recruiters can contact candidates.
             </h2>
             <p className="text-sm text-gray-600 mb-6">
-              Log in with your work email. We&apos;ll send you a 6-digit code, and
-              that verifies you. Takes about a minute.
+              Log in with your work email and we&apos;ll send you a 6-digit code.
+              The Skilmatch team then approves your company.
             </p>
             <div className="flex items-center justify-center gap-3">
               <button type="button" onClick={onClose} className="px-5 py-2.5 rounded-full text-sm font-bold text-gray-600 bg-gray-200 hover:bg-gray-300 transition-colors">
@@ -137,8 +138,21 @@ export default function RecruiterVerificationModal({ open, onClose, onVerified }
             <p className="text-sm text-gray-600 mb-6">
               Candidates see your company name when you contact them.
             </p>
-            <RecruiterProfileForm email={email} initial={initial} onCancel={onClose} onSaved={() => onVerified()} />
+            <RecruiterProfileForm email={email} initial={initial} onCancel={onClose} onSaved={(p) => (p.status === "verified" ? onVerified() : setStep("waiting"))} />
           </>
+        )}
+
+        {step === "waiting" && (
+          <div className="text-center">
+            <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">Waiting for approval</h2>
+            <p className="text-sm text-gray-600 mb-6">
+              The Skilmatch team reviews every employer before they can contact candidates.
+              We&apos;ll approve your company as soon as we&apos;ve checked it.
+            </p>
+            <button type="button" onClick={onClose} className="px-5 py-2.5 rounded-full text-sm font-bold text-gray-600 bg-gray-200 hover:bg-gray-300">
+              Close
+            </button>
+          </div>
         )}
 
         {step === "error" && (

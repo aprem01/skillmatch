@@ -73,11 +73,16 @@ describe("unverified recruiters", () => {
   for (const [name, fn] of [["post a job", postJob], ["request an interview", interview], ["choose a plan", checkout]] as const) {
     it(`cannot ${name}`, async () => {
       expect((await call(fn, jobBody, false)).status).toBe(401);
-      for (const row of [null, { status: "pending", companyName: "X" }, { status: "verified", companyName: " " }]) {
+      for (const [row, code] of [
+        [null, "not_verified"],
+        [{ status: "verified", companyName: " " }, "not_verified"],
+        [{ status: "pending", companyName: "X" }, "pending_approval"],
+        [{ status: "rejected", companyName: "X" }, "not_approved"],
+      ] as const) {
         db.recruiterVerification.findUnique.mockResolvedValue(row);
         const res = await call(fn, { ...jobBody, handle: "h", jobId: "j", plan: "starter" });
         expect(res.status).toBe(403);
-        expect((await res.json()).code).toBe("not_verified");
+        expect((await res.json()).code).toBe(code);
       }
       expect(db.job.create).not.toHaveBeenCalled();
       expect(db.application.create).not.toHaveBeenCalled();

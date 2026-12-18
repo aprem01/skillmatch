@@ -51,7 +51,8 @@ export async function POST() {
       ok: true,
       email,
       profile: row,
-      needsProfile: row?.status !== "verified",
+      // Details saved once are enough; approval itself is an admin's job.
+      needsProfile: !row?.companyName?.trim(),
     });
     res.cookies.set(SESSION_COOKIE, value, { ...SESSION_COOKIE_OPTIONS, expires });
     return res;

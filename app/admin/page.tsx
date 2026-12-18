@@ -90,7 +90,8 @@ export default function AdminDashboard() {
           </span>
         </h1>
         <p className="text-sm text-gray-500 mb-6">
-          Employer-side production analytics &amp; debugging.
+          Employer-side production analytics &amp; debugging.{" "}
+          <a href="/admin/employers" className="underline font-semibold">Employer approvals</a>
         </p>
 
         {/* Auth */}
