@@ -68,7 +68,7 @@ export default function AccountPage() {
             <Row label="Work email" value={identity.email} />
             <Row
               label="Verification"
-              value={loading ? "Checking…" : remote?.status === "verified" ? "Verified" : "Not verified"}
+              value={loading ? "Checking…" : remote?.status === "verified" ? "Approved" : remote?.status === "pending" ? "Waiting for approval" : remote?.status === "rejected" ? "Not approved" : "Not verified"}
             />
             {/* Only render a plan when the server actually reports one.
                 A blank is honest; a guessed tier is not. */}

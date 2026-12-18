@@ -1,5 +1,6 @@
 "use client";
 
+import ApprovalNotice from "@/components/ApprovalNotice";
 import { parsePay, payProblem, PAY_REQUIRED_MESSAGE } from "@/lib/job-pay";
 import { Suspense, useState, useRef, useEffect, useCallback } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -624,6 +625,13 @@ function PostJobContent() {
             optionalSkills,
           }),
         });
+        if (res.status === 403) {
+          const why = await res.clone().json().catch(() => ({}));
+          if (why.code === "pending_approval" || why.code === "not_approved") {
+            alert(why.error);
+            return;
+          }
+        }
         if (res.status === 401 || res.status === 403) {
           // Not signed in (or signed in as someone else): the job would
           // not be saved. Send them to log in and back to this form.
@@ -678,6 +686,7 @@ function PostJobContent() {
       <SkillmatchHeader />
 
       <main className="max-w-5xl mx-auto px-6 pb-16">
+        <ApprovalNotice />
         {/* Headline + subhead sit directly on the gray page background */}
         <div className="pt-6 pb-8">
           <h1

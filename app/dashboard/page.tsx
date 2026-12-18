@@ -1,5 +1,6 @@
 "use client";
 
+import ApprovalNotice from "@/components/ApprovalNotice";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -622,6 +623,7 @@ export default function DashboardPage() {
 
       {/* Body */}
       <main className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+        <ApprovalNotice />
         {/* Caroline 7/28 Round 7: company identification banner so recruiters
             managing multiple companies always know which one they're posting for. */}
         {companyName && (

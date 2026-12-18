@@ -2,15 +2,17 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { isPersonalEmail } from "@/lib/personal-email";
 import { requireRecruiter, isAuthError } from "@/lib/recruiter-session";
+import { statusAfterProfileSave } from "@/lib/recruiter-approval";
 
 export const dynamic = "force-dynamic";
 
 /**
  * POST /api/auth/profile — save the signed-in recruiter's company details.
  *
- * Replaces the write /api/recruiter/send-verification used to do. The
- * email comes from the session cookie, never the body, and it is already
- * verified (Clerk), so the row is written as verified.
+ * The email comes from the session cookie, never the body, and Clerk has
+ * proved it. That proves the address, not the company: since 2026-12-17
+ * only an admin approves an employer (/api/admin/recruiters), so a new or
+ * changed company is saved as "pending".
  *
  * Body: { companyName, recruiterName, jobTitle, companyWebsite? }
  */
@@ -46,7 +48,12 @@ export async function POST(req: Request) {
   if (companyWebsite && !/^https?:\/\/[^\s/$.?#].[^\s]*$/i.test(companyWebsite)) {
     return NextResponse.json({ error: "Company website must start with http:// or https://" }, { status: 400 });
   }
-  const now = new Date();
+  const current = await prisma.recruiterVerification.findUnique({
+    where: { workEmail: who.email },
+    select: { status: true, companyName: true, companyWebsite: true },
+  });
+  const status = statusAfterProfileSave(current, { companyName, companyWebsite });
+  const verifiedAt = status === "verified" ? undefined : null;
   const row = await prisma.recruiterVerification.upsert({
     where: { workEmail: who.email },
     create: {
@@ -55,10 +62,9 @@ export async function POST(req: Request) {
       recruiterName,
       jobTitle,
       companyWebsite,
-      status: "verified",
-      verifiedAt: now,
+      status,
     },
-    update: { companyName, recruiterName, jobTitle, companyWebsite, status: "verified", verifiedAt: now },
+    update: { companyName, recruiterName, jobTitle, companyWebsite, status, verifiedAt },
     select: { companyName: true, recruiterName: true, jobTitle: true, companyWebsite: true, status: true },
   });
   return NextResponse.json({ ok: true, email: who.email, profile: row });
